@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero-banner.svg" alt="Dell Latitude 7410 — macOS Tahoe OpenCore EFI" width="100%" />
+</p>
+
 # Dell Latitude 7410 — macOS Tahoe (26.x) OpenCore EFI
 
 <p align="center">
@@ -14,6 +18,9 @@
   <img alt="OpenCore" src="https://img.shields.io/badge/Bootloader-OpenCore-1D1D1F?style=for-the-badge" />
   <img alt="CPU" src="https://img.shields.io/badge/CPU-Intel%20i7--10610U%20(Comet%20Lake--U)-0071C5?style=for-the-badge&logo=intel&logoColor=white" />
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
+    <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/aleramosdev/Dell-Latitude-7410-macOS-Tahoe?style=for-the-badge&color=30D158&logo=github" /></a>
+  <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/total?style=for-the-badge&color=BF5AF2" /></a>
+  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-7%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
   <a href="../../releases"><img alt="Download EFI" src="https://img.shields.io/badge/Download-EFI%20Release-FF9500?style=for-the-badge&logo=github" /></a>
 </p>
 
@@ -21,7 +28,7 @@
 > **Download the ready-to-use `EFI` folder exclusively from [GitHub Releases](../../releases).**
 > The `main` branch intentionally contains **only multilingual documentation** (zero bloat, logs, or temporary files). Each Release archive contains **only the clean, SMBIOS-sanitized `EFI/` folder (`EFI/BOOT` + `EFI/OC`)**.
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## Table of Contents
 
@@ -38,7 +45,7 @@
 11. [Troubleshooting FAQ](#11-troubleshooting-faq)
 12. [Credits](#12-credits)
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 1. Hardware Specifications & Identifiers
 
@@ -60,9 +67,13 @@
 | **USB / TB3** | Intel Comet Lake-LP xHCI + Thunderbolt 3 | `SSDT-XHUB` + `SSDT-EC-USBX` + `XHCI-unsupported` | Mapped USB 2.0/3.x & USB-C |
 | **macOS Tested** | **macOS Tahoe 26.7.3** (Build `25G342`) | `MinKernel=25.0.0` / `MaxKernel=25.99.99` guards | Daily-Driver Stable |
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 2. Feature Status Matrix (What Works)
+
+<p align="center">
+  <img src="assets/architecture-cards.svg" alt="Engineering Highlights" width="100%" />
+</p>
 
 | Feature | Status | Notes |
 | :--- | :---: | :--- |
@@ -82,7 +93,7 @@
 | **macOS OTA Software Updates** | ✅ | `revpatch=sbvmm` + Safe Mode (`-x`) & Installer (`root-dmg`) guards in all custom kexts |
 | **DRM (Safari Netflix / Apple TV+)** | ⚠️ | Intel iGPU limitation in Safari (works in Chrome/Firefox via Widevine) |
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 3. Boot Architecture & Load Order
 
@@ -99,7 +110,7 @@ flowchart LR
     S0IX --> SCW["[35] SharedCacheWire.kext<br/>(MUST BE LAST)"]
 ```
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 4. Zero-Boot-Args Philosophy & OTA Update Safety
 
@@ -115,7 +126,7 @@ revpatch=sbvmm darkwake=0
   - Every Lilu plugin (`BTLEAdvFixup`, `SMCDellSensors`, `CASyncFix`, `SharedCacheWire`, `DeepIdleInputWake`) registers with **`LiluAPI::AllowNormal`** (automatically skipped in Safe Mode, Single-User Mode, and macOS Installer).
   - Standalone IOKit kexts (`ForbiddenItlwm` P2P, `IOAudioHDA`, `S0ixStandby`) explicitly check `PE_parse_boot_argn("-x", ...)` and `PE_parse_boot_argn("root-dmg", ...)` so macOS upgrades and recovery boots can never panic or stall.
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 5. Complete Kext Inventory, Custom Forks & Upstream PRs
 
@@ -155,7 +166,7 @@ Exact load order in `EFI/OC/config.plist -> Kernel -> Add`:
 
 *(Disabled legacy entries kept for reference only: `SMCSuperIO`, `AppleALC`, `SimpleHDA`.)*
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 6. Deep-Dive Engineering Changelog (Per Subsystem)
 
@@ -189,6 +200,10 @@ Exact load order in `EFI/OC/config.plist -> Kernel -> Add`:
   - Routed `interruptOccured()` through `command_gate->runAction`, hardened `reset_completed` synchronization, fixed S3 sleep/wake ordering + `_PS0`, fixed `setReport` report ID `>= 0x0F`, deferred `registerService()` until after `parseElements()`, and verified Precision Touchpad mode after wake.
 
 ### 6.4 Internal PS/2 Keyboard (`VoodooPS2` — [PR #70](https://github.com/acidanthera/VoodooPS2/pull/70))
+
+<p align="center">
+  <img src="assets/keyboard-abnt2-fn.svg" alt="Dell Latitude 7410 ABNT2 ISO Apple Fn Keymap" width="100%" />
+</p>
 - **Dell Latitude 7410 ABNT2 ISO Profile (applied in `Default` so OpenCore `"Acidanthera"` SMBIOS never overrides it):**
   - `Use ISO layout keyboard = true` (fixes ABNT2 `/ ? °` and `\|` keys).
   - Maps **`Insert` (`e052`)** and **`Menu` (`Fn + ?/°`, `e05d`)** to native Apple **`Fn` (`0x3f`)** while keeping **`Alt Gr`** 100% intact for ABNT2 symbols.
@@ -217,7 +232,7 @@ Exact load order in `EFI/OC/config.plist -> Kernel -> Add`:
 - **`S0ixStandby.kext`** (hardened with our Safe Mode `-x` / Installer `root-dmg` guard) drives the `PEPD` `LPS0 _DSM` entry/exit sequence and logs per-sleep telemetry (`SLP_S0 %`, `PC10 %`, `S0i2.0`/`S0i3.0`, active PCH blocks).
 - **`DeepIdleInputWake.kext`** re-opens the PS/2 keyboard (`VoodooPS2`) and I2C touchpad (`TPD1`, automatically prioritized over `TPL0`) IOAPIC lines for one-key/one-click full wake from Deep Idle.
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 7. Complete ACPI SSDT Reference
 
@@ -242,7 +257,7 @@ All 14 enabled SSDTs in `EFI/OC/ACPI/`:
 
 *(Note: `SSDT-DMAR.aml` is present in `EFI/OC/ACPI/` but kept `Enabled = False` by default.)*
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 8. Sleep Modes: Native ACPI S3 vs Experimental S0ix (Modern Standby)
 
@@ -264,7 +279,7 @@ sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 powernap 0 proximitywake 
   3. `Kernel -> Add -> DeepIdleInputWake.kext`
   Reboot — the Dell Latitude 7410 immediately returns to pure native ACPI S3 (`IOSleepSupported = Yes`).
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 9. Complete Dell Latitude 7410 BIOS Settings
 
@@ -285,7 +300,7 @@ sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 powernap 0 proximitywake 
 | **POST Behavior → Fastboot** | Fastboot | **Thorough** (or Minimal; avoid aggressive Fast Boot if USB fails) |
 | **Virtualization Support** | Virtualization / VT for Direct I/O (VT-d) | **Enabled** (`DisableIoMapper` handled by OpenCore) |
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 10. Installation, GenSMBIOS & Post-Install Verification
 
@@ -321,7 +336,7 @@ pmset -g custom
 ioreg -rd1 -c IOPMrootDomain | grep -E "IOSleepSupported|IOPMDeepIdleSupported"
 ```
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 11. Troubleshooting FAQ
 
@@ -334,7 +349,7 @@ ioreg -rd1 -c IOPMrootDomain | grep -E "IOSleepSupported|IOPMDeepIdleSupported"
 - **macOS OTA Update shows an error or stalls:**
   Ensure `RestrictEvents.kext` is enabled and `revpatch=sbvmm` is in `boot-args`. All custom kexts automatically disable themselves inside the macOS Installer (`root-dmg`).
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 12. Credits
 

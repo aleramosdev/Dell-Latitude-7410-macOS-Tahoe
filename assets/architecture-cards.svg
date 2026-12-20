@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-label="Dell Latitude 7410 Engineering Highlights Bento Grid">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#11192C"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#64D2FF" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif">
+    <!-- Row 1, Card 1: Graphics -->
+    <g transform="translate(8, 8)">
+      <rect width="384" height="148" rx="18" fill="url(#cardBg)" stroke="url(#stroke)" stroke-width="1.2"/>
+      <rect x="20" y="20" width="40" height="40" rx="12" fill="#0A84FF" fill-opacity="0.18" stroke="#0A84FF" stroke-opacity="0.5"/>
+      <text x="40" y="46" text-anchor="middle" fill="#64D2FF" font-size="18" font-weight="700">60</text>
+      <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">Liquid Glass 60fps</text>
+      <text x="74" y="55" fill="#64D2FF" font-size="12" font-weight="600">CASyncFix + SharedCacheWire</text>
+      <text x="20" y="88" fill="#A8B8D0" font-size="13">Eliminates WindowServer &amp; CoreAnimation</text>
+      <text x="20" y="108" fill="#A8B8D0" font-size="13">stutters on Intel UHD 630 (0x3E9B) under</text>
+      <text x="20" y="128" fill="#D5E5F7" font-size="13" font-weight="600">macOS Tahoe 26.6 – 26.7.4 (Metal + QuickSync)</text>
+    </g>
+
+    <!-- Row 1, Card 2: Wi-Fi & BT -->
+    <g transform="translate(408, 8)">
+      <rect width="384" height="148" rx="18" fill="url(#cardBg)" stroke="url(#stroke)" stroke-width="1.2"/>
+      <rect x="20" y="20" width="40" height="40" rx="12" fill="#30D158" fill-opacity="0.18" stroke="#30D158" stroke-opacity="0.5"/>
+      <text x="40" y="46" text-anchor="middle" fill="#5CE682" font-size="16" font-weight="700">6E</text>
+      <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">AX201 Wi-Fi 6 + Miracast</text>
+      <text x="74" y="55" fill="#5CE682" font-size="12" font-weight="600">ForbiddenItlwm PR #177 + BTLEAdvFixup</text>
+      <text x="20" y="88" fill="#A8B8D0" font-size="13">Native IO80211Family Wi-Fi, bidirectional</text>
+      <text x="20" y="108" fill="#A8B8D0" font-size="13">AirDrop, Continuity, Handoff &amp; AX201 P2P</text>
+      <text x="20" y="128" fill="#D5E5F7" font-size="13" font-weight="600">Zero boot-args • Safe Mode / Installer guard</text>
+    </g>
+
+    <!-- Row 1, Card 3: Audio -->
+    <g transform="translate(808, 8)">
+      <rect width="384" height="148" rx="18" fill="url(#cardBg)" stroke="url(#stroke)" stroke-width="1.2"/>
+      <rect x="20" y="20" width="40" height="40" rx="12" fill="#BF5AF2" fill-opacity="0.18" stroke="#BF5AF2" stroke-opacity="0.5"/>
+      <text x="40" y="46" text-anchor="middle" fill="#DA8FFF" font-size="15" font-weight="700">Hi-Fi</text>
+      <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">192 kHz MSI/IOC Audio</text>
+      <text x="74" y="55" fill="#DA8FFF" font-size="12" font-weight="600">IOAudioHDA 1.0.9+ • PR #8</text>
+      <text x="20" y="88" fill="#A8B8D0" font-size="13">Hardware MSI/IOC DMA + lock-free seqlock,</text>
+      <text x="20" y="108" fill="#A8B8D0" font-size="13">Dell ALC295 Dual-ADC, HDMI wake pin fix,</text>
+      <text x="20" y="128" fill="#D5E5F7" font-size="13" font-weight="600">EAPD anti-pop &amp; 500 ms jack debounce</text>
+    </g>
+
+    <!-- Row 2, Card 4: Touchpad & Touchscreen -->
+    <g transform="translate(8, 174)">
+      <rect width="384" height="148" rx="18" fill="url(#cardBg)" stroke="url(#stroke)" stroke-width="1.2"/>
+      <rect x="20" y="20" width="40" height="40" rx="12" fill="#FF9F0A" fill-opacity="0.18" stroke="#FF9F0A" stroke-opacity="0.5"/>
+      <text x="40" y="46" text-anchor="middle" fill="#FFB340" font-size="15" font-weight="700">I2C</text>
+      <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">Touchpad + Touchscreen</text>
+      <text x="74" y="55" fill="#FFB340" font-size="12" font-weight="600">VoodooI2C PR #604 + VoodooI2CHID PR #88</text>
+      <text x="20" y="88" fill="#A8B8D0" font-size="13">Direct APIC mode without -vi2c-force-apic,</text>
+      <text x="20" y="108" fill="#A8B8D0" font-size="13">ELAN900C TPL0 short HID report zero-pad fix,</text>
+      <text x="20" y="128" fill="#D5E5F7" font-size="13" font-weight="600">runAction safety &amp; full multi-touch gestures</text>
+    </g>
+
+    <!-- Row 2, Card 5: Power & C-States -->
+    <g transform="translate(408, 174)">
+      <rect width="384" height="148" rx="18" fill="url(#cardBg)" stroke="url(#stroke)" stroke-width="1.2"/>
+      <rect x="20" y="20" width="40" height="40" rx="12" fill="#64D2FF" fill-opacity="0.18" stroke="#64D2FF" stroke-opacity="0.5"/>
+      <text x="40" y="46" text-anchor="middle" fill="#70D6FF" font-size="15" font-weight="700">C10</text>
+      <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">Deep C-States &amp; Low SMI</text>
+      <text x="74" y="55" fill="#70D6FF" font-size="12" font-weight="600">RealtekCardReader PR #67 + VirtualSMC PR #86</text>
+      <text x="20" y="88" fill="#A8B8D0" font-size="13">Fixed inverted RTS525A L1SS/CLKREQ check</text>
+      <text x="20" y="108" fill="#A8B8D0" font-size="13">unlocking PCIe L1.1/L1.2 &amp; CPU C8/C10, plus</text>
+      <text x="20" y="128" fill="#D5E5F7" font-size="13" font-weight="600">~75% fewer Dell SMM interrupts (1000 ms)</text>
+    </g>
+
+    <!-- Row 2, Card 6: Sleep & Keyboard -->
+    <g transform="translate(808, 174)">
+      <rect width="384" height="148" rx="18" fill="url(#cardBg)" stroke="url(#stroke)" stroke-width="1.2"/>
+      <rect x="20" y="20" width="40" height="40" rx="12" fill="#FF375F" fill-opacity="0.18" stroke="#FF375F" stroke-opacity="0.5"/>
+      <text x="40" y="46" text-anchor="middle" fill="#FF6482" font-size="15" font-weight="700">S0ix</text>
+      <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">S3 / S0ix + Apple Fn Keys</text>
+      <text x="74" y="55" fill="#FF6482" font-size="12" font-weight="600">S0ixStandby + DeepIdleInputWake + VoodooPS2 PR #70</text>
+      <text x="20" y="88" fill="#A8B8D0" font-size="13">Native ACPI S3 &amp; reversible S0ix Deep Idle</text>
+      <text x="20" y="108" fill="#A8B8D0" font-size="13">via PEPD (PNP0D80), plus ABNT2 ISO layout</text>
+      <text x="20" y="128" fill="#D5E5F7" font-size="13" font-weight="600">with native Fn+E Emoji &amp; Fn+Arrows combos</text>
+    </g>
+  </g>
+</svg>

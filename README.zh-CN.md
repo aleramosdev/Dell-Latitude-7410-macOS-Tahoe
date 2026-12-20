@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero-banner.svg" alt="Dell Latitude 7410 — macOS Tahoe OpenCore EFI" width="100%" />
+</p>
+
 # Dell Latitude 7410 — macOS Tahoe (26.x) OpenCore EFI
 
 <p align="center">
@@ -14,6 +18,9 @@
   <img alt="OpenCore" src="https://img.shields.io/badge/Bootloader-OpenCore-1D1D1F?style=for-the-badge" />
   <img alt="CPU" src="https://img.shields.io/badge/CPU-Intel%20i7--10610U%20(Comet%20Lake--U)-0071C5?style=for-the-badge&logo=intel&logoColor=white" />
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
+    <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/aleramosdev/Dell-Latitude-7410-macOS-Tahoe?style=for-the-badge&color=30D158&logo=github" /></a>
+  <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/total?style=for-the-badge&color=BF5AF2" /></a>
+  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-7%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
   <a href="../../releases"><img alt="下载 EFI" src="https://img.shields.io/badge/Download-EFI%20Release-FF9500?style=for-the-badge&logo=github" /></a>
 </p>
 
@@ -21,7 +28,7 @@
 > **请仅从 [GitHub Releases](../../releases) 下载可直接使用的 `EFI` 文件夹。**
 > `main` 分支仅保留**多语言说明文档**（无多余文件或日志）。每个 Release 压缩包中**仅包含干净且已清除三码的 `EFI/` 文件夹 (`EFI/BOOT` + `EFI/OC`)**。
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 目录
 
@@ -38,7 +45,7 @@
 11. [常见问题解答 (FAQ)](#11-常见问题解答-faq)
 12. [致谢](#12-致谢)
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 1. 硬件配置与设备标识
 
@@ -58,9 +65,13 @@
 | **睡眠 / 唤醒** | ACPI S3 与 `PEPD` (`INT33A1` / `PNP0D80`, `_STA=15`) | 原生 S3 + `S0ixStandby` + `DeepIdleInputWake` | S3 与实验性 S0ix Deep Idle |
 | **测试系统** | **macOS Tahoe 26.7.3** (Build `25G342`) | `MinKernel=25.0.0` / `MaxKernel=25.99.99` | 日用稳定 |
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 2. 功能支持矩阵
+
+<p align="center">
+  <img src="assets/architecture-cards.svg" alt="Engineering Highlights" width="100%" />
+</p>
 
 - ✅ **Metal 加速、QuickSync 与 Liquid Glass 60fps**（`WhateverGreen` + `CASyncFix 0.9.0` + `SharedCacheWire 0.1.1`）
 - ✅ **原生 Wi-Fi 6、隔空投送、接力与 Miracast P2P**（`ForbiddenItlwm 0.8.0` + `BTLEAdvFixup 0.9.14`）
@@ -71,7 +82,7 @@
 - ✅ **原生 ACPI S3 与实验性 S0ix Deep Idle**（`S0ixStandby` + `DeepIdleInputWake`，可随时一键切回 S3）
 - ⚠️ **Safari DRM (Netflix / Apple TV+)**：Intel 核显限制（Chrome/Firefox 通过 Widevine 正常播放）
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 3. 启动架构与加载顺序
 
@@ -88,7 +99,7 @@ flowchart LR
     S0IX --> SCW["[35] SharedCacheWire.kext<br/>(必须位于最后)"]
 ```
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 4. 零 `boot-args` 理念与 OTA 升级安全
 
@@ -100,7 +111,7 @@ revpatch=sbvmm darkwake=0
 
 所有 Lilu 插件均使用 **`LiluAPI::AllowNormal`**，独立 IOKit 驱动均显式检测 `-x`（安全模式）与 `root-dmg`（macOS 安装器），确保系统 OTA 升级顺畅无阻。
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 5. 完整 Kext 清单、自定义分支与上游 Pull Requests
 
@@ -119,9 +130,13 @@ revpatch=sbvmm darkwake=0
 | `33–34` | `S0ixStandby.kext` + `DeepIdleInputWake.kext` | `20.0.0–25.99.99` | [labrouss/S0ixStandby](https://github.com/labrouss/S0ixStandby) | [Fork](https://github.com/aleramosdev/S0ixStandby/tree/feat/dell7410-cometlake-s0ix) |
 | `35` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire)（**必须位于最后**） |
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 6. 各子系统深度修改说明
+
+<p align="center">
+  <img src="assets/keyboard-abnt2-fn.svg" alt="Dell Latitude 7410 ABNT2 ISO Apple Fn Keymap" width="100%" />
+</p>
 
 - **Wi-Fi 6 与蓝牙（`ForbiddenItlwm` [PR #177](https://github.com/retropineaple/ForbiddenItlwm/pull/177)、`BTLEAdvFixup`）：** 内置默认参数无需 `boot-args`，AX201 Wi-Fi Direct (P2P/Miracast) 固件引擎，生命周期/retain/SysAssert 修复，原子计数器与 `0x202d` 自动重试。
 - **高清音频（`IOAudioHDA` [PR #8](https://github.com/chris1111/IOAudioHDA/pull/8)）：** MSI/IOC DMA 硬件中断与无锁 seqlock，44.1–192 kHz 16/24-bit 与 24-bit 热插拔修复，Dell ALC295 Dual-ADC 适配，唤醒恢复 HDMI，EAPD 防爆音与 500 ms 耳机孔防抖。
@@ -129,13 +144,13 @@ revpatch=sbvmm darkwake=0
 - **键盘（`VoodooPS2` [PR #70](https://github.com/acidanthera/VoodooPS2/pull/70)）：** ISO 布局配置（`Insert`/`Menu` → Apple `Fn 0x3f`），`Fn+E`/`Fn+Backspace`/`Fn+方向键`，以及 6 项 i8042/睡眠内核稳定性修复。
 - **电源管理、图形与睡眠：** 修复 `RealtekCardReader` 中反转的 L1SS/CLKREQ 条件（`&&` → `||`，[PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67)）解锁 C8/C10；`SMCDellSensors`（[PR #86](https://github.com/acidanthera/VirtualSMC/pull/86)）减少约 75% SMI 并支持 Tahoe；`CASyncFix` + `SharedCacheWire` 修复 Liquid Glass 掉帧；`S0ixStandby` + `DeepIdleInputWake` + `SSDT-DEEPIDLE.aml` 利用原生 `PEPD` (`PNP0D80`) 实现 S0ix。
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 7. 完整 ACPI SSDT 参考
 
 `SSDT-PLUG`、`SSDT-EC-USBX`、`SSDT-AWAC`、`SSDT-XOSI`、`SSDT-GPI0`、`SSDT-I2C`、`SSDT-PNLF`、`SSDT-SBUS-MCHC`、`SSDT-ALSD`、`SSDT-GPRW`、`SSDT-FixShutdown`、`SSDT-DMAC-XSPI`、`SSDT-XHUB` 与 `SSDT-DEEPIDLE`。
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 8. 睡眠模式：原生 ACPI S3 与实验性 S0ix (Modern Standby)
 
@@ -145,14 +160,14 @@ sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 powernap 0 proximitywake 
 
 如需随时切回经典 **原生 ACPI S3**，只需在 `EFI/OC/config.plist` 中禁用 `SSDT-DEEPIDLE.aml`、`S0ixStandby.kext` 和 `DeepIdleInputWake.kext` 即可。
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 9. Dell Latitude 7410 完整 BIOS 设置
 
 - **开启：** UEFI、SATA AHCI、Thunderbolt (*No Security* / *User Authorization*)、音频/摄像头/SD 卡、SpeedStep、C-States、TurboBoost、HyperThread、Virtualization/VT-d。
 - **关闭：** Secure Boot、Intel SGX、TPM 2.0、Absolute/Computrace、Wake on AC/LAN/Dock、**Block Sleep (S3 State) = Disabled**。
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 10. 安装步骤、GenSMBIOS 与开机验证命令
 
@@ -165,7 +180,7 @@ nvram boot-args
 ioreg -rd1 -c IOPMrootDomain | grep -E "IOSleepSupported|IOPMDeepIdleSupported"
 ```
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 11. 常见问题解答 (FAQ)
 
@@ -173,7 +188,7 @@ ioreg -rd1 -c IOPMrootDomain | grep -E "IOSleepSupported|IOPMDeepIdleSupported"
 - **iMessage / iCloud 无法登录：** 请确保已使用 `GenSMBIOS` 替换占位序列号（`C02XXXXXXXXX`）。
 - **切回 S3 睡眠：** 在 `config.plist` 中禁用 `SSDT-DEEPIDLE.aml`、`S0ixStandby.kext` 与 `DeepIdleInputWake.kext`。
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 12. 致谢
 

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Dell Latitude 7410 macOS Tahoe OpenCore EFI">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B16"/>
+      <stop offset="48%" stop-color="#0D172E"/>
+      <stop offset="100%" stop-color="#091122"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="22%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#0A84FF" stop-opacity="0.42"/>
+      <stop offset="60%" stop-color="#0A84FF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0A84FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="80%" cy="68%" r="45%">
+      <stop offset="0%" stop-color="#5AC8FA" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#64D2FF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#5AC8FA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="62%" cy="18%" r="38%">
+      <stop offset="0%" stop-color="#BF5AF2" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#BF5AF2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="glassBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#64D2FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#D8EEFF"/>
+      <stop offset="100%" stop-color="#70D6FF"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E6BFF"/>
+      <stop offset="50%" stop-color="#5E5CE6"/>
+      <stop offset="100%" stop-color="#30D158"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3A4254"/>
+      <stop offset="100%" stop-color="#1B202C"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="340" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="340" rx="24" fill="url(#glowBlue)"/>
+  <rect width="1200" height="340" rx="24" fill="url(#glowCyan)"/>
+  <rect width="1200" height="340" rx="24" fill="url(#glowPurple)"/>
+
+  <!-- Subtle grid dots -->
+  <g fill="#FFFFFF" fill-opacity="0.06">
+    <circle cx="60" cy="48" r="1.5"/><circle cx="100" cy="48" r="1.5"/><circle cx="140" cy="48" r="1.5"/>
+    <circle cx="60" cy="88" r="1.5"/><circle cx="100" cy="88" r="1.5"/><circle cx="140" cy="88" r="1.5"/>
+    <circle cx="1060" cy="252" r="1.5"/><circle cx="1100" cy="252" r="1.5"/><circle cx="1140" cy="252" r="1.5"/>
+    <circle cx="1060" cy="292" r="1.5"/><circle cx="1100" cy="292" r="1.5"/><circle cx="1140" cy="292" r="1.5"/>
+  </g>
+
+  <!-- Outer glass rim -->
+  <rect x="1.5" y="1.5" width="1197" height="337" rx="23" fill="none" stroke="url(#glassBorder)" stroke-width="1.5"/>
+
+  <!-- Left Content -->
+  <g transform="translate(56, 54)">
+    <!-- Eyebrow Pill -->
+    <rect x="0" y="0" width="278" height="30" rx="15" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
+    <circle cx="16" cy="15" r="5" fill="#30D158"/>
+    <text x="30" y="19.5" fill="#E5F2FF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.4">MACOS TAHOE 26.7.3 • BUILD 25G342</text>
+
+    <!-- Main Title -->
+    <text x="0" y="92" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">Dell Latitude 7410</text>
+
+    <!-- Subtitle -->
+    <text x="2" y="130" fill="#A6C1DF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="500">Custom-Engineered OpenCore EFI • Zero-Boot-Args • 7 Upstream PRs</text>
+
+    <!-- Feature Pills Row 1 -->
+    <g transform="translate(0, 162)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600">
+      <rect x="0" y="0" width="142" height="30" rx="10" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
+      <text x="71" y="19.5" text-anchor="middle" fill="#D8EEFF">Intel i7-10610U</text>
+
+      <rect x="152" y="0" width="150" height="30" rx="10" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
+      <text x="227" y="19.5" text-anchor="middle" fill="#70D6FF">Liquid Glass 60fps</text>
+
+      <rect x="312" y="0" width="178" height="30" rx="10" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
+      <text x="401" y="19.5" text-anchor="middle" fill="#A8F0C6">AX201 Wi-Fi 6 + P2P</text>
+
+      <rect x="500" y="0" width="150" height="30" rx="10" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
+      <text x="575" y="19.5" text-anchor="middle" fill="#E3C8FF">192 kHz MSI Audio</text>
+    </g>
+
+    <!-- Feature Pills Row 2 -->
+    <g transform="translate(0, 202)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600">
+      <rect x="0" y="0" width="196" height="30" rx="10" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
+      <text x="98" y="19.5" text-anchor="middle" fill="#FFE2A8">ELAN Touchpad + Touch</text>
+
+      <rect x="206" y="0" width="166" height="30" rx="10" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
+      <text x="289" y="19.5" text-anchor="middle" fill="#B8F2E6">ABNT2 + Apple Fn</text>
+
+      <rect x="382" y="0" width="162" height="30" rx="10" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
+      <text x="463" y="19.5" text-anchor="middle" fill="#9FD3FF">S3 + S0ix Standby</text>
+
+      <rect x="554" y="0" width="96" height="30" rx="10" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
+      <text x="602" y="19.5" text-anchor="middle" fill="#FFD1DC">C8 / C10</text>
+    </g>
+  </g>
+
+  <!-- Right Stylized Laptop Illustration -->
+  <g transform="translate(785, 58)" filter="url(#softShadow)">
+    <!-- Display lid -->
+    <rect x="26" y="0" width="318" height="202" rx="14" fill="url(#chassis)" stroke="#5B677E" stroke-width="1.5"/>
+    <!-- Screen wallpaper -->
+    <rect x="36" y="10" width="298" height="182" rx="8" fill="url(#screenGrad)"/>
+    <!-- Liquid Glass overlay wave on screen -->
+    <path d="M36 125 Q120 75 190 120 T334 100 L334 192 L36 192 Z" fill="#0B132B" fill-opacity="0.42"/>
+    <path d="M36 148 Q135 110 215 148 T334 136 L334 192 L36 192 Z" fill="#FFFFFF" fill-opacity="0.14"/>
+
+    <!-- Top macOS menu bar -->
+    <rect x="36" y="10" width="298" height="18" rx="8" fill="#0A0F1D" fill-opacity="0.55"/>
+    <circle cx="48" cy="19" r="3" fill="#FF5F57"/>
+    <circle cx="58" cy="19" r="3" fill="#FEBC2E"/>
+    <circle cx="68" cy="19" r="3" fill="#28C840"/>
+    <text x="290" y="22.5" fill="#E5F2FF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" font-weight="600">macOS 26</text>
+
+    <!-- Floating Liquid Glass card on screen -->
+    <rect x="82" y="54" width="206" height="84" rx="12" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="185" y="84" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="700">MacBookPro16,2</text>
+    <text x="185" y="104" text-anchor="middle" fill="#E8F4FF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500">revpatch=sbvmm darkwake=0</text>
+    <rect x="122" y="114" width="126" height="15" rx="7.5" fill="#30D158" fill-opacity="0.88"/>
+    <text x="185" y="124.5" text-anchor="middle" fill="#06210E" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="700">ALL SYSTEMS ACTIVE</text>
+
+    <!-- macOS Dock -->
+    <rect x="115" y="170" width="140" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.25" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="0.8"/>
+    <circle cx="133" cy="178" r="4.5" fill="#0A84FF"/>
+    <circle cx="149" cy="178" r="4.5" fill="#30D158"/>
+    <circle cx="165" cy="178" r="4.5" fill="#FF9F0A"/>
+    <circle cx="181" cy="178" r="4.5" fill="#BF5AF2"/>
+    <circle cx="197" cy="178" r="4.5" fill="#64D2FF"/>
+    <circle cx="213" cy="178" r="4.5" fill="#FF375F"/>
+    <circle cx="229" cy="178" r="4.5" fill="#FFD60A"/>
+
+    <!-- Laptop base -->
+    <path d="M0 204 L370 204 L356 220 Q352 224 344 224 L26 224 Q18 224 14 220 Z" fill="url(#chassis)" stroke="#5B677E" stroke-width="1.2"/>
+    <rect x="155" y="206" width="60" height="4" rx="2" fill="#8E9AB0" fill-opacity="0.55"/>
+  </g>
+</svg>

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero-banner.svg" alt="Dell Latitude 7410 — macOS Tahoe OpenCore EFI" width="100%" />
+</p>
+
 # Dell Latitude 7410 — macOS Tahoe (26.x) OpenCore EFI
 
 <p align="center">
@@ -14,6 +18,9 @@
   <img alt="OpenCore" src="https://img.shields.io/badge/Bootloader-OpenCore-1D1D1F?style=for-the-badge" />
   <img alt="CPU" src="https://img.shields.io/badge/CPU-Intel%20i7--10610U%20(Comet%20Lake--U)-0071C5?style=for-the-badge&logo=intel&logoColor=white" />
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
+    <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/aleramosdev/Dell-Latitude-7410-macOS-Tahoe?style=for-the-badge&color=30D158&logo=github" /></a>
+  <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/total?style=for-the-badge&color=BF5AF2" /></a>
+  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-7%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
   <a href="../../releases"><img alt="Descargar EFI" src="https://img.shields.io/badge/Download-EFI%20Release-FF9500?style=for-the-badge&logo=github" /></a>
 </p>
 
@@ -21,7 +28,7 @@
 > **Descarga la carpeta `EFI` lista para usar exclusivamente desde [GitHub Releases](../../releases).**
 > La rama `main` contiene intencionalmente **solo documentación multilingüe** (sin archivos innecesarios). Cada Release incluye **únicamente la carpeta `EFI/` limpia y sanitizada (`EFI/BOOT` + `EFI/OC`)**.
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## Tabla de Contenidos
 
@@ -38,7 +45,7 @@
 11. [Solución de Problemas (FAQ)](#11-solución-de-problemas-faq)
 12. [Créditos](#12-créditos)
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 1. Especificaciones de Hardware e Identificadores
 
@@ -59,9 +66,13 @@
 | **Suspensión / Wake** | ACPI S3 y `PEPD` (`INT33A1` / `PNP0D80`, `_STA=15`) | S3 Nativo + `S0ixStandby` + `DeepIdleInputWake` | S3 y S0ix Deep Idle Experimental |
 | **macOS Probado** | **macOS Tahoe 26.7.3** (Build `25G342`) | Guardas `MinKernel=25.0.0` / `MaxKernel=25.99.99` | Estable para Uso Diario |
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 2. Matriz de Funciones (Qué Funciona)
+
+<p align="center">
+  <img src="assets/architecture-cards.svg" alt="Engineering Highlights" width="100%" />
+</p>
 
 | Función | Estado | Detalles |
 | :--- | :---: | :--- |
@@ -79,7 +90,7 @@
 | **Actualizaciones OTA de macOS** | ✅ | `revpatch=sbvmm` + guardas de Modo Seguro (`-x`) e Instalador (`root-dmg`) |
 | **DRM (Netflix / Apple TV+ en Safari)** | ⚠️ | Limitación de iGPU Intel en Safari (funciona en Chrome/Firefox vía Widevine) |
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 3. Arquitectura de Arranque y Orden de Carga
 
@@ -96,7 +107,7 @@ flowchart LR
     S0IX --> SCW["[35] SharedCacheWire.kext<br/>(DEBE IR ÚLTIMA)"]
 ```
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 4. Filosofía Zero-Boot-Args y Seguridad en Actualizaciones OTA
 
@@ -108,7 +119,7 @@ revpatch=sbvmm darkwake=0
 
 Todos los plugins Lilu usan **`LiluAPI::AllowNormal`** y las kexts IOKit personalizadas verifican `-x` (Modo Seguro) y `root-dmg` (Instalador), garantizando actualizaciones OTA sin errores ni kernel panics.
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 5. Inventário Completo de Kexts, Forks y Pull Requests Upstream
 
@@ -130,9 +141,13 @@ Todos los plugins Lilu usan **`LiluAPI::AllowNormal`** y las kexts IOKit persona
 | `33–34` | `S0ixStandby.kext` + `DeepIdleInputWake.kext` | `20.0.0–25.99.99` | [labrouss/S0ixStandby](https://github.com/labrouss/S0ixStandby) | [Fork](https://github.com/aleramosdev/S0ixStandby/tree/feat/dell7410-cometlake-s0ix) |
 | `35` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire) (**ÚLTIMA**) |
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 6. Registro Técnico Detallado (Por Subsistema)
+
+<p align="center">
+  <img src="assets/keyboard-abnt2-fn.svg" alt="Dell Latitude 7410 ABNT2 ISO Apple Fn Keymap" width="100%" />
+</p>
 
 - **Wi-Fi 6 & Bluetooth (`ForbiddenItlwm` [PR #177](https://github.com/retropineaple/ForbiddenItlwm/pull/177), `BTLEAdvFixup`):** Región `BR`, 802.11ax HE, WPA3, AWDL y motor P2P/Miracast AX201 integrados sin `boot-args`; correcciones de ciclo de vida/retain/SysAssert en `ItlP2PService`; contadores atómicos, reset de `irkResolutionOn` y reintento `0x202d` en `BTLEAdvFixup`.
 - **Audio HD (`IOAudioHDA` [PR #8](https://github.com/chris1111/IOAudioHDA/pull/8)):** Interrupciones DMA MSI/IOC con seqlock lock-free, DPIB `dpibSeenNonZero`, 44.1–192 kHz 16/24-bit + fix hotplug 24-bit, quirk Dual-ADC para Dell ALC295, restauración HDMI tras wake, anti-pop EAPD con caché y debounce de 500 ms.
@@ -140,13 +155,13 @@ Todos los plugins Lilu usan **`LiluAPI::AllowNormal`** y las kexts IOKit persona
 - **Teclado (`VoodooPS2` [PR #70](https://github.com/acidanthera/VoodooPS2/pull/70)):** Perfil ABNT2 ISO aplicado en `Default` (`Insert`/`Menu` → Apple `Fn 0x3f` conservando `Alt Gr`), combos `Fn+E`, `Fn+Backspace`, `Fn+Flechas`, y 6 correcciones de estabilidad en i8042/sleep.
 - **Energía, Gráficos y Suspensión:** Fix L1SS/CLKREQ (`&&` → `||`) en `RealtekCardReader` ([PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67)) desbloqueando C8/C10; reducción de ~75% de SMIs y soporte Tahoe en `SMCDellSensors` ([PR #86](https://github.com/acidanthera/VirtualSMC/pull/86)); `CASyncFix` + `SharedCacheWire` para animaciones fluidas en Tahoe; y `S0ixStandby` + `DeepIdleInputWake` + `SSDT-DEEPIDLE.aml` aprovechando `PEPD` (`INT33A1`/`PNP0D80`).
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 7. Referencia Completa de SSDTs ACPI
 
 `SSDT-PLUG`, `SSDT-EC-USBX`, `SSDT-AWAC`, `SSDT-XOSI`, `SSDT-GPI0`, `SSDT-I2C`, `SSDT-PNLF`, `SSDT-SBUS-MCHC`, `SSDT-ALSD`, `SSDT-GPRW`, `SSDT-FixShutdown`, `SSDT-DMAC-XSPI`, `SSDT-XHUB` (mapa USB completo Dell 7410) y `SSDT-DEEPIDLE` (`_SB.LPS0` + `_GPE.LXEN`, solo Darwin).
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 8. Modos de Suspensión: ACPI S3 Nativo vs S0ix Experimental (Modern Standby)
 
@@ -156,14 +171,14 @@ sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 powernap 0 proximitywake 
 
 Para volver en cualquier momento al **ACPI S3 nativo clásico**, desactiva en `EFI/OC/config.plist`: `SSDT-DEEPIDLE.aml`, `S0ixStandby.kext` y `DeepIdleInputWake.kext`.
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 9. Configuración Completa de la BIOS del Dell Latitude 7410
 
 - **Activar:** Boot List = **UEFI**, SATA = **AHCI**, Thunderbolt (*No Security* / *User Authorization*), Audio/Mic/Cámara/SD, SpeedStep, C-States, TurboBoost, HyperThread, Virtualization/VT-d.
 - **Desactivar:** Secure Boot, Intel SGX, TPM 2.0 Security, Absolute/Computrace, Wake on AC/LAN/USB-C Dock, **Block Sleep (S3 State) = Disabled**.
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 10. Instalación, GenSMBIOS y Comandos de Verificación
 
@@ -176,7 +191,7 @@ nvram boot-args
 ioreg -rd1 -c IOPMrootDomain | grep -E "IOSleepSupported|IOPMDeepIdleSupported"
 ```
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 11. Solución de Problemas (FAQ)
 
@@ -184,7 +199,7 @@ ioreg -rd1 -c IOPMrootDomain | grep -E "IOSleepSupported|IOPMDeepIdleSupported"
 - **iMessage/iCloud:** Asegúrate de haber generado tu propio SMBIOS `MacBookPro16,2` (no uses `C02XXXXXXXXX`).
 - **Volver a S3 clásico:** Desactiva `SSDT-DEEPIDLE.aml`, `S0ixStandby.kext` y `DeepIdleInputWake.kext` en `config.plist`.
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 12. Créditos
 
