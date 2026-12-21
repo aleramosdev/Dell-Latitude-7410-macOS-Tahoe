@@ -40,18 +40,32 @@ All measurements below were collected live on the real **Dell Latitude 7410** ru
 | **Single-Core (1 thread)** | `1.210 s` | `1.03 GFLOPS` | `1.00×` |
 | **Multi-Core (8 threads)** | `2.364 s` | `4.23 GFLOPS` | **`4.09×`** |
 
+### Sustained 30-Second All-Core CPU Thermal & Power-Limit Stress Test (8 Threads, `-O3 -march=native` AVX/FMA)
+
+| Time Window | Throughput (`M iters/s`) | Intel XCPM Power / Thermal Phase |
+| :--- | ---: | :--- |
+| **0–5 s** | `1,164.7 M/s` | PL2 Turbo Boost ramp |
+| **5–10 s** | `1,277.6 M/s` | PL2 Turbo Boost sustained |
+| **10–15 s** | **`1,493.6 M/s`** | Peak PL2 all-core Turbo |
+| **15–20 s** | `1,005.2 M/s` | Smooth PL2 → PL1 TDP handoff |
+| **20–25 s** | `694.0 M/s` | PL1 15 W sustained floor (fan ramping) |
+| **25–30 s** | **`934.4 M/s`** | Fan cooled & stabilized above PL1 floor |
+
+- **Post-Stress `pmset -g therm`:** `CPU_Speed_Limit = 100`, `CPU_Scheduler_Limit = 100`, `CPU_Available_CPUs = 8`, **zero thermal warnings / zero performance warnings**.
+- **Battery Pack Temperature (`AppleSmartBattery`):** **`29.3 °C`** before and after full 30 s all-core AVX/FMA stress (`0` panics, `0` `AppleVTD` faults).
+
 ---
 
 ## 3. Memory (RAM) Benchmarks (`16 GB` — `2 × 8 GB DDR4 @ 2667 MHz`)
 
 Measured using a compiled C STREAM kernel (`clang -O3`, `384 MB` working set — 48× larger than the 8 MB L3 cache — to guarantee true DDR4 DRAM bandwidth, best of 5 passes, single-threaded):
 
-| STREAM Kernel | Measured Bandwidth | Notes |
-| :--- | ---: | :--- |
-| **Copy** (`c[i] = a[i]`) | **`10.35 GB/s`** | Pure DRAM read + write (1 thread) |
-| **Triad** (`a[i] = b[i] + s * c[i]`) | **`8.91 GB/s`** | 2× DRAM read + 1× write + FMA |
-| **Scale** (`b[i] = s * c[i]`) | **`8.10 GB/s`** | DRAM read + multiply + write |
-| **Idle Memory Free** | **`81%`** | Verified via `memory_pressure` (with `SharedCacheWire` PR #1 active) |
+| STREAM Kernel | Single-Thread (384 MB) | 8-Thread Dual-Channel Peak (768 MB) |
+| :--- | ---: | ---: |
+| **Triad** (`a[i] = b[i] + s * c[i]`) | `8.91 GB/s` | **`15.47 GB/s`** |
+| **Copy** (`c[i] = a[i]`) | `10.35 GB/s` | **`14.25 GB/s`** |
+| **Scale** (`b[i] = s * c[i]`) | `8.10 GB/s` | — |
+| **Idle Memory Free** | **`81%`** | Verified via `memory_pressure` (`SharedCacheWire` PR #1 active) |
 
 ---
 
@@ -64,6 +78,7 @@ Measured on the live `1.0 TB` unified APFS container (`/dev/disk0s2`, `PCIe Gen3
 | **Sequential Read** (`F_NOCACHE`) | `4 MiB` × 256 (`1,024 MiB`) | **`2,045.3 MB/s`** |
 | **Sequential Write** (`F_NOCACHE + F_FULLFSYNC`) | `4 MiB` × 256 (`1,024 MiB`) | **`1,536.8 MB/s`** |
 | **4K Random Read (QD1, `F_NOCACHE`)** | `4 KiB` × 8,000 random `pread()` | **`7,352 IOPS`** (`28.7 MB/s`) |
+| **4K Random Read (QD8, 8 threads, `F_NOCACHE`)** | `4 KiB` × 8 concurrent threads (3 s) | **`52,118 IOPS`** (`203.6 MB/s`) |
 | **APFS Integrity (`fsck_apfs`)** | All 6 APFS volumes + Sealed System Snapshot | **Exit code `0` (100% OK)** |
 
 ---

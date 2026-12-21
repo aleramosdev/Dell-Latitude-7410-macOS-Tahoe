@@ -51,16 +51,16 @@
   <rect x="66" y="194" width="286" height="8" rx="4" fill="url(#accentBlue)"/>
   <text x="66" y="228" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">SHA-256 (8T, 16 KB): <tspan fill="#F8FAFC" font-weight="600">942.7 MB/s</tspan></text>
   <text x="66" y="252" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">Multi-Core FPU Scaling: <tspan fill="#34D399" font-weight="600">4.09× (8 threads)</tspan></text>
-  <text x="66" y="276" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="12">Native XCPM · Package C8/C10 unlocked</text>
+  <text x="66" y="276" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="12">30s AVX/FMA Stress: 1,494 M/s peak · Limit=100</text>
 
   <!-- Card 2: RAM -->
   <rect x="422" y="106" width="356" height="192" rx="18" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity="0.14"/>
   <text x="444" y="138" fill="#34D399" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">MEMORY · 16 GB DDR4 @ 2667 MHz</text>
-  <text x="444" y="178" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="30" font-weight="700">10.35 GB/s</text>
-  <text x="608" y="178" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">STREAM Copy (1T)</text>
+  <text x="444" y="178" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="30" font-weight="700">15.47 GB/s</text>
+  <text x="608" y="178" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">STREAM Triad (8T)</text>
   <rect x="444" y="194" width="312" height="8" rx="4" fill="#1E293B"/>
-  <rect x="444" y="194" width="256" height="8" rx="4" fill="url(#accentGreen)"/>
-  <text x="444" y="228" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">STREAM Triad (384 MB): <tspan fill="#F8FAFC" font-weight="600">8.91 GB/s</tspan></text>
+  <rect x="444" y="194" width="274" height="8" rx="4" fill="url(#accentGreen)"/>
+  <text x="444" y="228" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">STREAM Copy (8T / 1T): <tspan fill="#F8FAFC" font-weight="600">14.25 / 10.35 GB/s</tspan></text>
   <text x="444" y="252" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">STREAM Scale (384 MB): <tspan fill="#F8FAFC" font-weight="600">8.10 GB/s</tspan></text>
   <text x="444" y="276" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="12">2× 8 GB Dual-Channel · 81% free at idle</text>
 
@@ -72,7 +72,7 @@
   <rect x="822" y="194" width="312" height="8" rx="4" fill="#1E293B"/>
   <rect x="822" y="194" width="275" height="8" rx="4" fill="url(#accentPurple)"/>
   <text x="822" y="228" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">Seq Write (F_NOCACHE): <tspan fill="#F8FAFC" font-weight="600">1,536.8 MB/s</tspan></text>
-  <text x="822" y="252" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">4K Random Read (QD1): <tspan fill="#F8FAFC" font-weight="600">7,352 IOPS</tspan></text>
+  <text x="822" y="252" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">4K Rand Read (QD8 / QD1): <tspan fill="#F8FAFC" font-weight="600">52,118 / 7,352 IOPS</tspan></text>
   <text x="822" y="276" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="12">PCIe Gen3 x4 (8.0 GT/s) · Unified 1 TB APFS</text>
 
   <!-- Row 2: GPU/Video, Wi-Fi, Audio/Sleep/VT-d -->

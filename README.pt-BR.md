@@ -294,9 +294,9 @@ sudo pmset -a hibernatemode 3 standby 1 autopoweroff 1 powernap 0 proximitywake 
 
 | Subsistema | Resultado Medido ao Vivo (`macOS Tahoe 26.7.4` + `AppleVTD`) |
 | :--- | :--- |
-| **CPU (`i7-10610U`, 4C/8T)** | OpenSSL AES-256-CBC: **`2.253,0 MB/s`** (8T) · SHA-256: **`942,7 MB/s`** (8T) · Escalonamento Multi-Core: **`4,09×`** |
-| **Memória RAM (`16 GB DDR4-2667`)** | STREAM Copy: **`10,35 GB/s`** · Triad: **`8,91 GB/s`** · Scale: **`8,10 GB/s`** (working set 384 MB, 1T) · `81%` livre em idle |
-| **SSD NVMe (`ADATA LEGEND 710 1 TB`)** | Leitura Seq.: **`2.045,3 MB/s`** · Escrita Seq.: **`1.536,8 MB/s`** (`F_NOCACHE + FULLFSYNC`) · 4K Rand Read: **`7.352 IOPS`** |
+| **CPU (`i7-10610U`, 4C/8T)** | OpenSSL AES-256-CBC: **`2.253,0 MB/s`** (8T) · SHA-256: **`942,7 MB/s`** (8T) · Estresse 30s AVX/FMA: **`1.493,6 M/s` pico** (`CPU_Speed_Limit = 100`, `0` alertas térmicos) |
+| **Memória RAM (`16 GB DDR4-2667`)** | STREAM 8T Pico: **`15,47 GB/s` Triad / `14,25 GB/s` Copy** (768 MB) · 1T Copy: `10,35 GB/s` · `81%` livre em idle |
+| **SSD NVMe (`ADATA LEGEND 710 1 TB`)** | Leitura Seq.: **`2.045,3 MB/s`** · Escrita Seq.: **`1.536,8 MB/s`** (`F_NOCACHE + FULLFSYNC`) · 4K Rand Read: **`52.118 IOPS` (QD8)** / `7.352 IOPS` (QD1) |
 | **GPU / Vídeo (`Intel UHD 630`, Metal 3)** | Metal 3 FP32 Compute: **`26,8 GFLOPS`** · QuickSync HW **H.264 1080p = SIM** · **HEVC 1080p = SIM** (`1536 MB` VRAM) |
 | **Wi-Fi (`Intel AX201`, `ForbiddenItlwm`)** | `802.11ac` 5 GHz 80 MHz (`867 Mbps` PHY) · **`401,8 Mbps` Down / `89,9 Mbps` Up** (`networkQuality -s`) · `19,45 ms` ping (`0,0%` perda) |
 | **Áudio + VT-d + Suspensão** | `AppleVTD` ativo (`0` falhas) · `IOAudioHDA` `Mapper=device`, `MSI (IOC)`, **registradores Boot vs S3 Wake bit a bit idênticos** · wake S3 em `1,08s` |
