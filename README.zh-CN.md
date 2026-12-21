@@ -196,3 +196,9 @@ ioreg -rd1 -c IOPMrootDomain | grep -E "IOSleepSupported|IOPMDeepIdleSupported"
 
 > [!TIP]
 > **v1.0.2 新特性：** 通过精简 RMRR 后的 `SSDT-DMAR.aml`（`104 B`，保留双 DRHD `0xFED90000`/`0xFED91000`，`DisableIoMapper = False`）启用原生 **Intel VT-d（`AppleVTD` / IOMMU）**，为 `IOAudioHDA` 增加 **`AppleVTDDeviceMapper`** 支持（[PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)）与 `ICISBusy` 恢复 + Power Well 2 防护（[PR #9](https://github.com/chris1111/IOAudioHDA/pull/9)），实现 S3/S4 唤醒后音频 100% 正常。
+
+## 实机硬件基准测试 (Benchmarks)
+
+<p align="center"><img src="assets/benchmarks-dashboard.svg" alt="Benchmarks" width="100%" /></p>
+
+> 📊 **CPU (`2,253 MB/s` AES-256 / `4.09×` 8T) · 内存 (`10.35 GB/s` STREAM) · 固态硬盘 (`2,045 MB/s` 读 / `1,537 MB/s` 写) · 核显 (`Metal 3` + QuickSync H.264/HEVC) · Wi-Fi (`401.8 Mbps` 下载) · `AppleVTD` (`0` 错误)：** 完整报告见 **[`BENCHMARKS.md`](BENCHMARKS.md)**。

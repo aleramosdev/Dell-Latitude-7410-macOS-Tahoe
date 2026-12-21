@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="Dell Latitude 7410 macOS Tahoe 26.7.4 Live Benchmarks Dashboard">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="50%" stop-color="#111A30"/>
+      <stop offset="100%" stop-color="#0A1324"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="accentGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="accentPurple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="accentAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="24" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="540" rx="24" fill="url(#bg)"/>
+  <circle cx="160" cy="90" r="140" fill="#38BDF8" opacity="0.08"/>
+  <circle cx="1040" cy="460" r="160" fill="#A855F7" opacity="0.08"/>
+
+  <!-- Header -->
+  <text x="44" y="54" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="26" font-weight="700">Dell Latitude 7410 — Live Hardware Benchmarks</text>
+  <text x="44" y="80" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif" font-size="14">macOS Tahoe 26.7.4 (25G429) · OpenCore 1.0.9 · Intel i7-10610U · 16 GB DDR4-2667 · ADATA LEGEND 710 1 TB · Native AppleVTD</text>
+  <rect x="970" y="34" width="186" height="32" rx="16" fill="#10B981" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.5"/>
+  <text x="1063" y="55" text-anchor="middle" fill="#6EE7B7" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">AppleVTD · 0 Faults</text>
+
+  <!-- Row 1: CPU, RAM, SSD -->
+  <!-- Card 1: CPU -->
+  <rect x="44" y="106" width="356" height="192" rx="18" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <text x="66" y="138" fill="#38BDF8" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">CPU · INTEL CORE i7-10610U (4C/8T)</text>
+  <text x="66" y="178" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="30" font-weight="700">2,253 MB/s</text>
+  <text x="238" y="178" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">AES-256 (8T)</text>
+  <rect x="66" y="194" width="312" height="8" rx="4" fill="#1E293B"/>
+  <rect x="66" y="194" width="286" height="8" rx="4" fill="url(#accentBlue)"/>
+  <text x="66" y="228" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">SHA-256 (8T, 16 KB): <tspan fill="#F8FAFC" font-weight="600">942.7 MB/s</tspan></text>
+  <text x="66" y="252" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">Multi-Core FPU Scaling: <tspan fill="#34D399" font-weight="600">4.09× (8 threads)</tspan></text>
+  <text x="66" y="276" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="12">Native XCPM · Package C8/C10 unlocked</text>
+
+  <!-- Card 2: RAM -->
+  <rect x="422" y="106" width="356" height="192" rx="18" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <text x="444" y="138" fill="#34D399" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">MEMORY · 16 GB DDR4 @ 2667 MHz</text>
+  <text x="444" y="178" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="30" font-weight="700">10.35 GB/s</text>
+  <text x="608" y="178" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">STREAM Copy (1T)</text>
+  <rect x="444" y="194" width="312" height="8" rx="4" fill="#1E293B"/>
+  <rect x="444" y="194" width="256" height="8" rx="4" fill="url(#accentGreen)"/>
+  <text x="444" y="228" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">STREAM Triad (384 MB): <tspan fill="#F8FAFC" font-weight="600">8.91 GB/s</tspan></text>
+  <text x="444" y="252" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">STREAM Scale (384 MB): <tspan fill="#F8FAFC" font-weight="600">8.10 GB/s</tspan></text>
+  <text x="444" y="276" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="12">2× 8 GB Dual-Channel · 81% free at idle</text>
+
+  <!-- Card 3: SSD -->
+  <rect x="800" y="106" width="356" height="192" rx="18" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <text x="822" y="138" fill="#C084FC" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">NVMe SSD · ADATA LEGEND 710 (1 TB)</text>
+  <text x="822" y="178" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="30" font-weight="700">2,045 MB/s</text>
+  <text x="996" y="178" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">Seq Read</text>
+  <rect x="822" y="194" width="312" height="8" rx="4" fill="#1E293B"/>
+  <rect x="822" y="194" width="275" height="8" rx="4" fill="url(#accentPurple)"/>
+  <text x="822" y="228" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">Seq Write (F_NOCACHE): <tspan fill="#F8FAFC" font-weight="600">1,536.8 MB/s</tspan></text>
+  <text x="822" y="252" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">4K Random Read (QD1): <tspan fill="#F8FAFC" font-weight="600">7,352 IOPS</tspan></text>
+  <text x="822" y="276" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="12">PCIe Gen3 x4 (8.0 GT/s) · Unified 1 TB APFS</text>
+
+  <!-- Row 2: GPU/Video, Wi-Fi, Audio/Sleep/VT-d -->
+  <!-- Card 4: GPU & Video -->
+  <rect x="44" y="318" width="356" height="192" rx="18" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <text x="66" y="350" fill="#FBBF24" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">GPU &amp; VIDEO · INTEL UHD 630 (METAL 3)</text>
+  <text x="66" y="390" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="28" font-weight="700">QuickSync HW</text>
+  <text x="274" y="390" fill="#34D399" font-family="-apple-system, sans-serif" font-size="14" font-weight="600">H.264 + HEVC</text>
+  <rect x="66" y="406" width="312" height="8" rx="4" fill="#1E293B"/>
+  <rect x="66" y="406" width="268" height="8" rx="4" fill="url(#accentAmber)"/>
+  <text x="66" y="440" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">Metal 3 FP32 Compute: <tspan fill="#F8FAFC" font-weight="600">26.8 GFLOPS</tspan></text>
+  <text x="66" y="464" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">VRAM / Panel: <tspan fill="#F8FAFC" font-weight="600">1536 MB · 1920×1080 eDP</tspan></text>
+  <text x="66" y="488" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="12">CASyncFix · Liquid Glass smooth animations</text>
+
+  <!-- Card 5: Wi-Fi -->
+  <rect x="422" y="318" width="356" height="192" rx="18" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <text x="444" y="350" fill="#38BDF8" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">WI-FI · INTEL AX201 (FORBIDDENITLWM)</text>
+  <text x="444" y="390" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="30" font-weight="700">401.8 Mbps</text>
+  <text x="618" y="390" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">Downlink</text>
+  <rect x="444" y="406" width="312" height="8" rx="4" fill="#1E293B"/>
+  <rect x="444" y="406" width="290" height="8" rx="4" fill="url(#accentBlue)"/>
+  <text x="444" y="440" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">Uplink / PHY Rate: <tspan fill="#F8FAFC" font-weight="600">89.9 / 867 Mbps (ac 80MHz)</tspan></text>
+  <text x="444" y="464" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">1.1.1.1 Ping / Loss: <tspan fill="#34D399" font-weight="600">19.45 ms · 0.0% loss</tspan></text>
+  <text x="444" y="488" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="12">ItlwmDMAMapper = device · AirDrop &amp; Miracast</text>
+
+  <!-- Card 6: Audio, Sleep & VT-d -->
+  <rect x="800" y="318" width="356" height="192" rx="18" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <text x="822" y="350" fill="#34D399" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">AUDIO · SLEEP · THUNDERBOLT 3</text>
+  <text x="822" y="390" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="28" font-weight="700">1.08s S3 Wake</text>
+  <text x="1032" y="390" fill="#34D399" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">S3 + S4 OK</text>
+  <rect x="822" y="406" width="312" height="8" rx="4" fill="#1E293B"/>
+  <rect x="822" y="406" width="312" height="8" rx="4" fill="url(#accentGreen)"/>
+  <text x="822" y="440" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">IOAudioHDA: <tspan fill="#F8FAFC" font-weight="600">MSI (IOC) · Mapper=device</tspan></text>
+  <text x="822" y="464" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">Boot vs S3 Wake Regs: <tspan fill="#34D399" font-weight="600">Bit-for-Bit Identical</tspan></text>
+  <text x="822" y="488" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="12">TB3 IOMMU · BT 0 crashes · I2C APIC TPD1/TPL0</text>
+</svg>

@@ -196,3 +196,9 @@ ioreg -rd1 -c IOPMrootDomain | grep -E "IOSleepSupported|IOPMDeepIdleSupported"
 
 > [!TIP]
 > **Nouveau dans v1.0.2 :** Intel **VT-d natif (`AppleVTD` / IOMMU)** activé via `SSDT-DMAR.aml` (`104 o`, RMRR supprimés, deux DRHD `0xFED90000`/`0xFED91000` conservés, `DisableIoMapper = False`), support **`AppleVTDDeviceMapper`** dans `IOAudioHDA` ([PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)) et récupération `ICISBusy` + garde Power Well 2 ([PR #9](https://github.com/chris1111/IOAudioHDA/pull/9)) pour un audio parfait après veille S3/S4.
+
+## Benchmarks Matériels Réels
+
+<p align="center"><img src="assets/benchmarks-dashboard.svg" alt="Benchmarks" width="100%" /></p>
+
+> 📊 **CPU (`2 253 Mo/s` AES-256 / `4.09×` 8T) · RAM (`10.35 Go/s` STREAM) · SSD (`2 045 Mo/s` R / `1 537 Mo/s` W) · GPU (`Metal 3` + QuickSync H.264/HEVC) · Wi-Fi (`401.8 Mbps` Down) · `AppleVTD` (`0` fautes) :** rapport complet dans **[`BENCHMARKS.md`](BENCHMARKS.md)**.
