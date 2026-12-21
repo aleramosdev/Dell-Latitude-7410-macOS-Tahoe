@@ -14,13 +14,13 @@
 </p>
 
 <p align="center">
-  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.3%20(25G342)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.4%20(25G429)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
   <img alt="OpenCore" src="https://img.shields.io/badge/Bootloader-OpenCore-1D1D1F?style=for-the-badge" />
   <img alt="CPU" src="https://img.shields.io/badge/CPU-Intel%20i7--10610U%20(Comet%20Lake--U)-0071C5?style=for-the-badge&logo=intel&logoColor=white" />
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
     <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/aleramosdev/Dell-Latitude-7410-macOS-Tahoe?style=for-the-badge&color=30D158&logo=github" /></a>
   <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/total?style=for-the-badge&color=BF5AF2" /></a>
-  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-7%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
+  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-8%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
   <a href="../../releases"><img alt="Télécharger EFI" src="https://img.shields.io/badge/Download-EFI%20Release-FF9500?style=for-the-badge&logo=github" /></a>
 </p>
 
@@ -56,14 +56,14 @@
 | **iGPU** | Intel UHD Graphics (Spoof `0x3E9B` / UHD 630, `IGPU@2`) | `WhateverGreen` + `CASyncFix` + `SharedCacheWire` | Metal, QuickSync, Liquid Glass 60fps |
 | **Wi-Fi** | Intel Wi-Fi 6 AX201 CNVi (`8086:02F0`) | `ForbiddenItlwm 0.8.0` personnalisée (`IO80211Family`) | Wi-Fi 6 Natif, AWDL, AirDrop, Miracast P2P |
 | **Bluetooth** | Intel AX201 Bluetooth 5.1 (`8087:0026`) | `IntelBluetoothFirmware` + `BlueToolFixup` + `BTLEAdvFixup` | AirDrop, Handoff, Continuity, A2DP |
-| **Audio** | Realtek ALC295 + Audio HDMI Intel (`HDEF`) | `IOAudioHDA 1.0.9+` personnalisée | MSI/IOC DMA, 192 kHz 24-bit, Dual-ADC, HDMI |
+| **Audio** | Realtek ALC295 + Audio HDMI Intel (`HDEF`) | `IOAudioHDA 2.0.0+` personnalisée | MSI/IOC DMA, 192 kHz 24-bit, Dual-ADC, HDMI |
 | **Pavé tactile** | ELAN0670 I2C-HID Precision Touchpad (`TPD1`, `0488:120A`, APIC `0x33`) | `VoodooI2C` + `VoodooI2CHID` personnalisées | Gestes Multi-Touch Natifs, Rejet Paume |
 | **Écran tactile** | ELAN900C I2C-HID Touchscreen (`TPL0`, `04F3:2846`, APIC `0x5F`) | `VoodooI2C` + `VoodooI2CHID` personnalisées | Tactile Direct Natif (Correctif Rapports Courts) |
 | **Clavier** | Clavier Interne PS/2 (ABNT2 ISO) | `VoodooPS2Controller` + `VoodooPS2Keyboard` personnalisées | Layout ISO + Raccourcis Apple `Fn` (`0x3f`) |
 | **Lecteur SD** | Realtek RTS525A PCIe SD Card Reader (`10EC:525A`) | `RealtekCardReader` personnalisée + `RealtekCardReaderFriend` | Pleine Vitesse + PCIe L1.1/L1.2 C-States |
 | **Capteurs / Ventilateur** | Contrôleur Thermique Dell SMM | `SMCDellSensors 1.3.9` personnalisée + `VirtualSMC` | Faible SMI (~75 % moins de SMI) |
 | **Veille / Réveil** | ACPI S3 & `PEPD` (`INT33A1` / `PNP0D80`, `_STA=15`) | S3 Natif + `S0ixStandby` + `DeepIdleInputWake` | S3 & S0ix Deep Idle Expérimental |
-| **macOS Testé** | **macOS Tahoe 26.7.3** (Build `25G342`) | Gardes `MinKernel=25.0.0` / `MaxKernel=25.99.99` | Stable au Quotidien |
+| **macOS Testé** | **macOS Tahoe 26.7.4** (Build `25G429`) | Gardes `MinKernel=25.0.0` / `MaxKernel=25.99.99` | Stable au Quotidien |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -75,7 +75,7 @@
 
 - ✅ **Metal, QuickSync & Liquid Glass 60fps** (`WhateverGreen` + `CASyncFix 0.9.0` + `SharedCacheWire 0.1.1`)
 - ✅ **Wi-Fi 6 natif, AirDrop, Handoff, Continuity & Miracast P2P** (`ForbiddenItlwm 0.8.0` + `BTLEAdvFixup 0.9.14`)
-- ✅ **Audio HD 192 kHz MSI/IOC, Dual-ADC ALC295, HDMI post-veille, anti-pop EAPD** (`IOAudioHDA 1.0.9+`)
+- ✅ **Audio HD 192 kHz MSI/IOC, Dual-ADC ALC295, HDMI post-veille, anti-pop EAPD** (`IOAudioHDA 2.0.0+`)
 - ✅ **Pavé tactile Precision Multi-Touch & Écran tactile direct `ELAN900C`** (`VoodooI2C` + `VoodooI2CHID`)
 - ✅ **Clavier ISO + raccourcis Apple `Fn` (`Insert`/`Menu` → `0x3f`)** (`VoodooPS2`)
 - ✅ **Lecteur SD RTS525A & C-States C8/C10** (`RealtekCardReader` L1SS/CLKREQ fix)
@@ -128,7 +128,7 @@ Tous les plugins Lilu utilisent **`LiluAPI::AllowNormal`** et nos kexts IOKit v�
 | `30–31` | `VoodooPS2Controller.kext` + `VoodooPS2Keyboard.kext` | Tous | [acidanthera/VoodooPS2](https://github.com/acidanthera/VoodooPS2) | [Fork](https://github.com/aleramosdev/VoodooPS2/tree/feat/dell7410-applefn-and-fixes) · [PR #70](https://github.com/acidanthera/VoodooPS2/pull/70) |
 | `32` | `IOAudioHDA.kext` | Tous | [chris1111/IOAudioHDA](https://github.com/chris1111/IOAudioHDA) | [Fork](https://github.com/aleramosdev/IOAudioHDA) · [PR #8](https://github.com/chris1111/IOAudioHDA/pull/8) |
 | `33–34` | `S0ixStandby.kext` + `DeepIdleInputWake.kext` | `20.0.0–25.99.99` | [labrouss/S0ixStandby](https://github.com/labrouss/S0ixStandby) | [Fork](https://github.com/aleramosdev/S0ixStandby/tree/feat/dell7410-cometlake-s0ix) |
-| `35` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire) (**DERNIÈRE**) |
+| `35` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire/tree/fix/skip-non-shared-cache-vnodes) · [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1) (**DERNIÈRE**) |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 

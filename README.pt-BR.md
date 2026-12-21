@@ -14,13 +14,13 @@
 </p>
 
 <p align="center">
-  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.3%20(25G342)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.4%20(25G429)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
   <img alt="OpenCore" src="https://img.shields.io/badge/Bootloader-OpenCore-1D1D1F?style=for-the-badge" />
   <img alt="CPU" src="https://img.shields.io/badge/CPU-Intel%20i7--10610U%20(Comet%20Lake--U)-0071C5?style=for-the-badge&logo=intel&logoColor=white" />
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
     <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/aleramosdev/Dell-Latitude-7410-macOS-Tahoe?style=for-the-badge&color=30D158&logo=github" /></a>
   <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/total?style=for-the-badge&color=BF5AF2" /></a>
-  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-7%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
+  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-8%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
   <a href="../../releases"><img alt="Baixar EFI" src="https://img.shields.io/badge/Download-EFI%20Release-FF9500?style=for-the-badge&logo=github" /></a>
 </p>
 
@@ -56,7 +56,7 @@
 | **iGPU** | Intel UHD Graphics (Spoof `0x3E9B` / UHD 630, `IGPU@2`) | `WhateverGreen` + `CASyncFix` + `SharedCacheWire` | Metal, QuickSync, Liquid Glass 60fps |
 | **Wi-Fi** | Intel Wi-Fi 6 AX201 CNVi (`8086:02F0`) | `ForbiddenItlwm 0.8.0` customizada (`IO80211Family`) | Wi-Fi 6 Nativo, AWDL, AirDrop, Miracast P2P |
 | **Bluetooth** | Intel AX201 Bluetooth 5.1 (`8087:0026`) | `IntelBluetoothFirmware` + `BlueToolFixup` + `BTLEAdvFixup` customizada | AirDrop, Handoff, Continuity, A2DP |
-| **Áudio** | Realtek ALC295 + Áudio HDMI Intel (`HDEF`) | `IOAudioHDA 1.0.9+` customizada | MSI/IOC DMA, 192 kHz 24-bit, Dual-ADC, HDMI |
+| **Áudio** | Realtek ALC295 + Áudio HDMI Intel (`HDEF`) | `IOAudioHDA 2.0.0+` customizada | MSI/IOC DMA, 192 kHz 24-bit, Dual-ADC, HDMI |
 | **Touchpad** | ELAN0670 I2C-HID Precision Touchpad (`TPD1`, `0488:120A`, APIC `0x33`) | `VoodooI2C` + `VoodooI2CHID` customizadas | Gestos Multi-Touch Nativos, Rejeição de Palma |
 | **Touchscreen** | ELAN900C I2C-HID Touchscreen (`TPL0`, `04F3:2846`, APIC `0x5F`) | `VoodooI2C` + `VoodooI2CHID` customizadas | Toque Direto Nativo (Fix de Reports Curtos) |
 | **Teclado** | Teclado Interno PS/2 (Layout ABNT2 ISO) | `VoodooPS2Controller` + `VoodooPS2Keyboard` customizadas | Layout ISO + Combos Apple `Fn` (`0x3f`) |
@@ -65,7 +65,7 @@
 | **Luz Ambiente** | Sensor de Luz Ambiente ACPI (`ALSD` / `ACPI0008`) | `SSDT-ALSD` + `SMCLightSensor` | Funcionando |
 | **Suspensão / Wake** | ACPI S3 e `PEPD` (`INT33A1` / `PNP0D80`, `_STA=15`) | S3 Nativo + `S0ixStandby` + `DeepIdleInputWake` | S3 e S0ix Deep Idle Experimental |
 | **USB / TB3** | Intel Comet Lake-LP xHCI + Thunderbolt 3 | `SSDT-XHUB` + `SSDT-EC-USBX` + `XHCI-unsupported` | USB 2.0/3.x e USB-C Mapeados |
-| **macOS Testado** | **macOS Tahoe 26.7.3** (Build `25G342`) | Guardas `MinKernel=25.0.0` / `MaxKernel=25.99.99` | Estável para Uso Diário |
+| **macOS Testado** | **macOS Tahoe 26.7.4** (Build `25G429`) | Guardas `MinKernel=25.0.0` / `MaxKernel=25.99.99` | Estável para Uso Diário |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -162,7 +162,7 @@ Ordem exata em `EFI/OC/config.plist -> Kernel -> Add`:
 | `32` | `IOAudioHDA.kext` | Todos | [chris1111/IOAudioHDA](https://github.com/chris1111/IOAudioHDA) | [Fork](https://github.com/aleramosdev/IOAudioHDA) · [PR #8](https://github.com/chris1111/IOAudioHDA/pull/8) |
 | `33` | `S0ixStandby.kext` | Todos | [labrouss/S0ixStandby](https://github.com/labrouss/S0ixStandby) | [Fork](https://github.com/aleramosdev/S0ixStandby/tree/feat/dell7410-cometlake-s0ix) |
 | `34` | `DeepIdleInputWake.kext` | `20.0.0–25.99.99` | [labrouss/S0ixStandby](https://github.com/labrouss/S0ixStandby) | Compilada de [aleramosdev/S0ixStandby](https://github.com/aleramosdev/S0ixStandby/tree/feat/dell7410-cometlake-s0ix) |
-| `35` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire) (**DEVE SER A ÚLTIMA**) |
+| `35` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire/tree/fix/skip-non-shared-cache-vnodes) · [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1) (**DEVE SER A ÚLTIMA**) |
 
 *(Entradas legadas desabilitadas mantidas apenas como referência: `SMCSuperIO`, `AppleALC`, `SimpleHDA`.)*
 
@@ -179,7 +179,7 @@ Ordem exata em `EFI/OC/config.plist -> Kernel -> Add`:
 - **Blindagem do `BTLEAdvFixup`:**
   - Restrito a `LiluAPI::AllowNormal`, contadores e `interruptPipe` atômicos, reset de `irkResolutionOn` ao re-enumerar USB e retry automático do comando HCI `0x202d` (verificado: `BTLEAdvIrkPatches=4`, `BTLEAdvIrkResolutionStatus=0`, `BTLEAdvVerifyRescueFailures=0`).
 
-### 6.2 Áudio HD Nativo (`IOAudioHDA 1.0.9+` — [PR #8](https://github.com/chris1111/IOAudioHDA/pull/8))
+### 6.2 Áudio HD Nativo (`IOAudioHDA 2.0.0+` — [PR #8](https://github.com/chris1111/IOAudioHDA/pull/8))
 - **Interrupções DMA via MSI / IOC:** Substituído polling por interrupções reais de hardware MSI + IOC com seqlock lock-free para timestamps precisos no CoreAudio + validação DPIB `dpibSeenNonZero`.
 - **Áudio Hi-Res (44.1 – 192 kHz, 16-bit e 24-bit):** Suporte completo a múltiplas taxas e correção do bug de hotplug 24-bit (`supports24Bit`) ao plugar/desplugar fones.
 - **Quirks específicos para Dell ALC295:**

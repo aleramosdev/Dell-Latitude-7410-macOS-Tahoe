@@ -17,7 +17,7 @@
       <rect x="20" y="20" width="40" height="40" rx="12" fill="#0A84FF" fill-opacity="0.18" stroke="#0A84FF" stroke-opacity="0.5"/>
       <text x="40" y="46" text-anchor="middle" fill="#64D2FF" font-size="18" font-weight="700">60</text>
       <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">Liquid Glass 60fps</text>
-      <text x="74" y="55" fill="#64D2FF" font-size="12" font-weight="600">CASyncFix + SharedCacheWire</text>
+      <text x="74" y="55" fill="#64D2FF" font-size="12" font-weight="600">CASyncFix + SharedCacheWire PR #1</text>
       <text x="20" y="88" fill="#A8B8D0" font-size="13">Eliminates WindowServer &amp; CoreAnimation</text>
       <text x="20" y="108" fill="#A8B8D0" font-size="13">stutters on Intel UHD 630 (0x3E9B) under</text>
       <text x="20" y="128" fill="#D5E5F7" font-size="13" font-weight="600">macOS Tahoe 26.6 – 26.7.4 (Metal + QuickSync)</text>
@@ -41,7 +41,7 @@
       <rect x="20" y="20" width="40" height="40" rx="12" fill="#BF5AF2" fill-opacity="0.18" stroke="#BF5AF2" stroke-opacity="0.5"/>
       <text x="40" y="46" text-anchor="middle" fill="#DA8FFF" font-size="15" font-weight="700">Hi-Fi</text>
       <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">192 kHz MSI/IOC Audio</text>
-      <text x="74" y="55" fill="#DA8FFF" font-size="12" font-weight="600">IOAudioHDA 1.0.9+ • PR #8</text>
+      <text x="74" y="55" fill="#DA8FFF" font-size="12" font-weight="600">IOAudioHDA 2.0.0+ • PR #8</text>
       <text x="20" y="88" fill="#A8B8D0" font-size="13">Hardware MSI/IOC DMA + lock-free seqlock,</text>
       <text x="20" y="108" fill="#A8B8D0" font-size="13">Dell ALC295 Dual-ADC, HDMI wake pin fix,</text>
       <text x="20" y="128" fill="#D5E5F7" font-size="13" font-weight="600">EAPD anti-pop &amp; 500 ms jack debounce</text>
@@ -76,10 +76,10 @@
       <rect width="384" height="148" rx="18" fill="url(#cardBg)" stroke="url(#stroke)" stroke-width="1.2"/>
       <rect x="20" y="20" width="40" height="40" rx="12" fill="#FF375F" fill-opacity="0.18" stroke="#FF375F" stroke-opacity="0.5"/>
       <text x="40" y="46" text-anchor="middle" fill="#FF6482" font-size="15" font-weight="700">S0ix</text>
-      <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">S3 / S0ix + Apple Fn Keys</text>
-      <text x="74" y="55" fill="#FF6482" font-size="12" font-weight="600">S0ixStandby + DeepIdleInputWake + VoodooPS2 PR #70</text>
-      <text x="20" y="88" fill="#A8B8D0" font-size="13">Native ACPI S3 &amp; reversible S0ix Deep Idle</text>
-      <text x="20" y="108" fill="#A8B8D0" font-size="13">via PEPD (PNP0D80), plus ABNT2 ISO layout</text>
+      <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">S3 / S4 + Apple Fn Keys</text>
+      <text x="74" y="55" fill="#FF6482" font-size="12" font-weight="600">HibernationFixup S3/S4 + VoodooPS2 PR #70</text>
+      <text x="20" y="88" fill="#A8B8D0" font-size="13">Native ACPI S3 (1.08s wake) &amp; S4 Safe Sleep</text>
+      <text x="20" y="108" fill="#A8B8D0" font-size="13">via OpenCore HibernateMode=Auto + ABNT2 ISO</text>
       <text x="20" y="128" fill="#D5E5F7" font-size="13" font-weight="600">with native Fn+E Emoji &amp; Fn+Arrows combos</text>
     </g>
   </g>

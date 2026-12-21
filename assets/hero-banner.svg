@@ -69,13 +69,13 @@
     <!-- Eyebrow Pill -->
     <rect x="0" y="0" width="278" height="30" rx="15" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
     <circle cx="16" cy="15" r="5" fill="#30D158"/>
-    <text x="30" y="19.5" fill="#E5F2FF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.4">MACOS TAHOE 26.7.3 • BUILD 25G342</text>
+    <text x="30" y="19.5" fill="#E5F2FF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.4">MACOS TAHOE 26.7.4 • BUILD 25G429</text>
 
     <!-- Main Title -->
     <text x="0" y="92" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">Dell Latitude 7410</text>
 
     <!-- Subtitle -->
-    <text x="2" y="130" fill="#A6C1DF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="500">Custom-Engineered OpenCore EFI • Zero-Boot-Args • 7 Upstream PRs</text>
+    <text x="2" y="130" fill="#A6C1DF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="500">Custom-Engineered OpenCore EFI • Zero-Boot-Args • 8 Upstream PRs</text>
 
     <!-- Feature Pills Row 1 -->
     <g transform="translate(0, 162)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600">
@@ -101,7 +101,7 @@
       <text x="289" y="19.5" text-anchor="middle" fill="#B8F2E6">ABNT2 + Apple Fn</text>
 
       <rect x="382" y="0" width="162" height="30" rx="10" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
-      <text x="463" y="19.5" text-anchor="middle" fill="#9FD3FF">S3 + S0ix Standby</text>
+      <text x="463" y="19.5" text-anchor="middle" fill="#9FD3FF">S3 + S4 Safe Sleep</text>
 
       <rect x="554" y="0" width="96" height="30" rx="10" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
       <text x="602" y="19.5" text-anchor="middle" fill="#FFD1DC">C8 / C10</text>

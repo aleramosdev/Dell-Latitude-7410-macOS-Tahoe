@@ -14,13 +14,13 @@
 </p>
 
 <p align="center">
-  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.3%20(25G342)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.4%20(25G429)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
   <img alt="OpenCore" src="https://img.shields.io/badge/Bootloader-OpenCore-1D1D1F?style=for-the-badge" />
   <img alt="CPU" src="https://img.shields.io/badge/CPU-Intel%20i7--10610U%20(Comet%20Lake--U)-0071C5?style=for-the-badge&logo=intel&logoColor=white" />
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
     <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/aleramosdev/Dell-Latitude-7410-macOS-Tahoe?style=for-the-badge&color=30D158&logo=github" /></a>
   <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/total?style=for-the-badge&color=BF5AF2" /></a>
-  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-7%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
+  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-8%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
   <a href="../../releases"><img alt="下载 EFI" src="https://img.shields.io/badge/Download-EFI%20Release-FF9500?style=for-the-badge&logo=github" /></a>
 </p>
 
@@ -56,14 +56,14 @@
 | **核显** | Intel UHD Graphics (仿冒 `0x3E9B` / UHD 630, `IGPU@2`) | `WhateverGreen` + `CASyncFix` + `SharedCacheWire` | Metal、QuickSync、Liquid Glass 60fps |
 | **Wi-Fi** | Intel Wi-Fi 6 AX201 CNVi (`8086:02F0`) | 自定义 `ForbiddenItlwm 0.8.0` (`IO80211Family`) | 原生 Wi-Fi 6、AWDL、隔空投送、Miracast P2P |
 | **蓝牙** | Intel AX201 Bluetooth 5.1 (`8087:0026`) | `IntelBluetoothFirmware` + `BlueToolFixup` + `BTLEAdvFixup` | 隔空投送、接力、通用剪贴板、A2DP |
-| **声卡** | Realtek ALC295 + Intel HDMI 音频 (`HDEF`) | 自定义 `IOAudioHDA 1.0.9+` | MSI/IOC DMA、192 kHz 24-bit、Dual-ADC、HDMI |
+| **声卡** | Realtek ALC295 + Intel HDMI 音频 (`HDEF`) | 自定义 `IOAudioHDA 2.0.0+` | MSI/IOC DMA、192 kHz 24-bit、Dual-ADC、HDMI |
 | **触控板** | ELAN0670 I2C-HID Precision Touchpad (`TPD1`, `0488:120A`, APIC `0x33`) | 自定义 `VoodooI2C` + `VoodooI2CHID` | 原生多点触控手势、防误触 |
 | **触控屏** | ELAN900C I2C-HID Touchscreen (`TPL0`, `04F3:2846`, APIC `0x5F`) | 自定义 `VoodooI2C` + `VoodooI2CHID` | 原生直接触控（短报告补零修复） |
 | **键盘** | 内置 PS/2 键盘 (ABNT2 ISO) | 自定义 `VoodooPS2Controller` + `VoodooPS2Keyboard` | ISO 布局 + Apple `Fn` (`0x3f`) 组合键 |
 | **读卡器** | Realtek RTS525A PCIe SD 读卡器 (`10EC:525A`) | 自定义 `RealtekCardReader` + `RealtekCardReaderFriend` | 全速 + PCIe L1.1/L1.2 C-States |
 | **传感器 / 风扇** | Dell SMM 温度与风扇控制器 | 自定义 `SMCDellSensors 1.3.9` + `VirtualSMC` | 低 SMI 轮询（减少约 75% SMI） |
 | **睡眠 / 唤醒** | ACPI S3 与 `PEPD` (`INT33A1` / `PNP0D80`, `_STA=15`) | 原生 S3 + `S0ixStandby` + `DeepIdleInputWake` | S3 与实验性 S0ix Deep Idle |
-| **测试系统** | **macOS Tahoe 26.7.3** (Build `25G342`) | `MinKernel=25.0.0` / `MaxKernel=25.99.99` | 日用稳定 |
+| **测试系统** | **macOS Tahoe 26.7.4** (Build `25G429`) | `MinKernel=25.0.0` / `MaxKernel=25.99.99` | 日用稳定 |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -75,7 +75,7 @@
 
 - ✅ **Metal 加速、QuickSync 与 Liquid Glass 60fps**（`WhateverGreen` + `CASyncFix 0.9.0` + `SharedCacheWire 0.1.1`）
 - ✅ **原生 Wi-Fi 6、隔空投送、接力与 Miracast P2P**（`ForbiddenItlwm 0.8.0` + `BTLEAdvFixup 0.9.14`）
-- ✅ **192 kHz MSI/IOC 高清音频、ALC295 Dual-ADC、唤醒恢复 HDMI、EAPD 防爆音**（`IOAudioHDA 1.0.9+`）
+- ✅ **192 kHz MSI/IOC 高清音频、ALC295 Dual-ADC、唤醒恢复 HDMI、EAPD 防爆音**（`IOAudioHDA 2.0.0+`）
 - ✅ **Precision 触控板多指手势 & ELAN900C 触控屏**（`VoodooI2C` + `VoodooI2CHID`）
 - ✅ **Apple `Fn` 快捷键（`Insert`/`Menu` → `0x3f`）**（`VoodooPS2`）
 - ✅ **SD 读卡器与 CPU 深度节能状态 C8/C10**（`RealtekCardReader` L1SS/CLKREQ 修复）
@@ -128,7 +128,7 @@ revpatch=sbvmm darkwake=0
 | `30–31` | `VoodooPS2Controller.kext` + `VoodooPS2Keyboard.kext` | 全部 | [acidanthera/VoodooPS2](https://github.com/acidanthera/VoodooPS2) | [Fork](https://github.com/aleramosdev/VoodooPS2/tree/feat/dell7410-applefn-and-fixes) · [PR #70](https://github.com/acidanthera/VoodooPS2/pull/70) |
 | `32` | `IOAudioHDA.kext` | 全部 | [chris1111/IOAudioHDA](https://github.com/chris1111/IOAudioHDA) | [Fork](https://github.com/aleramosdev/IOAudioHDA) · [PR #8](https://github.com/chris1111/IOAudioHDA/pull/8) |
 | `33–34` | `S0ixStandby.kext` + `DeepIdleInputWake.kext` | `20.0.0–25.99.99` | [labrouss/S0ixStandby](https://github.com/labrouss/S0ixStandby) | [Fork](https://github.com/aleramosdev/S0ixStandby/tree/feat/dell7410-cometlake-s0ix) |
-| `35` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire)（**必须位于最后**） |
+| `35` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire/tree/fix/skip-non-shared-cache-vnodes) · [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)（**必须位于最后**） |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 

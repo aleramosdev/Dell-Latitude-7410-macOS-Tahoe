@@ -14,13 +14,13 @@
 </p>
 
 <p align="center">
-  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.3%20(25G342)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.4%20(25G429)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
   <img alt="OpenCore" src="https://img.shields.io/badge/Bootloader-OpenCore-1D1D1F?style=for-the-badge" />
   <img alt="CPU" src="https://img.shields.io/badge/CPU-Intel%20i7--10610U%20(Comet%20Lake--U)-0071C5?style=for-the-badge&logo=intel&logoColor=white" />
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
     <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/aleramosdev/Dell-Latitude-7410-macOS-Tahoe?style=for-the-badge&color=30D158&logo=github" /></a>
   <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/total?style=for-the-badge&color=BF5AF2" /></a>
-  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-7%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
+  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-8%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
   <a href="../../releases"><img alt="Download EFI" src="https://img.shields.io/badge/Download-EFI%20Release-FF9500?style=for-the-badge&logo=github" /></a>
 </p>
 
@@ -56,7 +56,7 @@
 | **iGPU** | Intel UHD Graphics (Spoof `0x3E9B` / UHD 630, `IGPU@2`) | `WhateverGreen` + `CASyncFix` + `SharedCacheWire` | Metal, QuickSync, 60fps Liquid Glass |
 | **Wi-Fi** | Intel Wi-Fi 6 AX201 CNVi (`8086:02F0`) | Custom `ForbiddenItlwm 0.8.0` (`IO80211Family`) | Native Wi-Fi 6, AWDL, AirDrop, P2P Miracast |
 | **Bluetooth** | Intel AX201 Bluetooth 5.1 (`8087:0026`) | `IntelBluetoothFirmware` + `BlueToolFixup` + Custom `BTLEAdvFixup` | AirDrop, Handoff, Continuity, A2DP |
-| **Audio** | Realtek ALC295 + Intel HDMI Audio (`HDEF`) | Custom `IOAudioHDA 1.0.9+` | MSI/IOC DMA, 192 kHz 24-bit, Dual-ADC, HDMI |
+| **Audio** | Realtek ALC295 + Intel HDMI Audio (`HDEF`) | Custom `IOAudioHDA 2.0.0+` | MSI/IOC DMA, 192 kHz 24-bit, Dual-ADC, HDMI |
 | **Touchpad** | ELAN0670 I2C-HID Precision Touchpad (`TPD1`, `0488:120A`, APIC `0x33`) | Custom `VoodooI2C` + Custom `VoodooI2CHID` | Native Multi-Touch Gestures, Palm Rejection |
 | **Touchscreen** | ELAN900C I2C-HID Touchscreen (`TPL0`, `04F3:2846`, APIC `0x5F`) | Custom `VoodooI2C` + Custom `VoodooI2CHID` | Pure Direct Touch (Short-Report Fix) |
 | **Keyboard** | Internal PS/2 Keyboard (ABNT2 ISO Layout) | Custom `VoodooPS2Controller` + `VoodooPS2Keyboard` | ISO Layout + Apple `Fn` (`0x3f`) Combos |
@@ -65,7 +65,7 @@
 | **Ambient Light** | ACPI Ambient Light Sensor (`ALSD` / `ACPI0008`) | `SSDT-ALSD` + `SMCLightSensor` | Working |
 | **Sleep / Wake** | ACPI S3 & `PEPD` (`INT33A1` / `PNP0D80`, `_STA=15`) | Native S3 + Custom `S0ixStandby` + `DeepIdleInputWake` | S3 & Experimental S0ix Deep Idle |
 | **USB / TB3** | Intel Comet Lake-LP xHCI + Thunderbolt 3 | `SSDT-XHUB` + `SSDT-EC-USBX` + `XHCI-unsupported` | Mapped USB 2.0/3.x & USB-C |
-| **macOS Tested** | **macOS Tahoe 26.7.3** (Build `25G342`) | `MinKernel=25.0.0` / `MaxKernel=25.99.99` guards | Daily-Driver Stable |
+| **macOS Tested** | **macOS Tahoe 26.7.4** (Build `25G429`) | `MinKernel=25.0.0` / `MaxKernel=25.99.99` guards | Daily-Driver Stable |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -162,7 +162,7 @@ Exact load order in `EFI/OC/config.plist -> Kernel -> Add`:
 | `32` | `IOAudioHDA.kext` | All | [chris1111/IOAudioHDA](https://github.com/chris1111/IOAudioHDA) | [Fork](https://github.com/aleramosdev/IOAudioHDA) · [PR #8](https://github.com/chris1111/IOAudioHDA/pull/8) |
 | `33` | `S0ixStandby.kext` | All | [labrouss/S0ixStandby](https://github.com/labrouss/S0ixStandby) | [Fork](https://github.com/aleramosdev/S0ixStandby/tree/feat/dell7410-cometlake-s0ix) |
 | `34` | `DeepIdleInputWake.kext` | `20.0.0–25.99.99` | [labrouss/S0ixStandby](https://github.com/labrouss/S0ixStandby) | Built from [aleramosdev/S0ixStandby](https://github.com/aleramosdev/S0ixStandby/tree/feat/dell7410-cometlake-s0ix) |
-| `35` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire) (**MUST BE LAST**) |
+| `35` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire/tree/fix/skip-non-shared-cache-vnodes) · [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1) (**MUST BE LAST**) |
 
 *(Disabled legacy entries kept for reference only: `SMCSuperIO`, `AppleALC`, `SimpleHDA`.)*
 
@@ -179,7 +179,7 @@ Exact load order in `EFI/OC/config.plist -> Kernel -> Add`:
 - **`BTLEAdvFixup` hardening:**
   - Restricted to `LiluAPI::AllowNormal`, converted shared counters and `interruptPipe` to atomics, reset `irkResolutionOn` upon USB re-enumeration, and added automatic retry for HCI opcode `0x202d` (verified: `BTLEAdvIrkPatches=4`, `BTLEAdvIrkResolutionStatus=0`, `BTLEAdvVerifyRescueFailures=0`).
 
-### 6.2 Native HD Audio (`IOAudioHDA 1.0.9+` — [PR #8](https://github.com/chris1111/IOAudioHDA/pull/8))
+### 6.2 Native HD Audio (`IOAudioHDA 2.0.0+` — [PR #8](https://github.com/chris1111/IOAudioHDA/pull/8))
 - **MSI / IOC DMA Interrupt Engine:** Replaced timer-only polling with true hardware MSI + IOC interrupts and a lock-free seqlock for sample-accurate CoreAudio timestamps, plus DPIB `dpibSeenNonZero` validation.
 - **Hi-Res Audio (44.1 – 192 kHz, 16-bit & 24-bit):** Full multi-rate/multi-bit support, plus fixed a 24-bit hotplug bug (`supports24Bit` check) when plugging/unplugging headphones.
 - **Dell Latitude 7410 ALC295 Quirks:**
