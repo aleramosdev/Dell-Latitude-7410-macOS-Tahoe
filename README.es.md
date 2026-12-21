@@ -20,7 +20,7 @@
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
     <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/aleramosdev/Dell-Latitude-7410-macOS-Tahoe?style=for-the-badge&color=30D158&logo=github" /></a>
   <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/total?style=for-the-badge&color=BF5AF2" /></a>
-  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-8%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
+  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-14%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
   <a href="../../releases"><img alt="Descargar EFI" src="https://img.shields.io/badge/Download-EFI%20Release-FF9500?style=for-the-badge&logo=github" /></a>
 </p>
 
@@ -39,11 +39,12 @@
 5. [Inventario Completo de Kexts, Forks y Pull Requests Upstream](#5-inventario-completo-de-kexts-forks-y-pull-requests-upstream)
 6. [Registro Técnico Detallado (Por Subsistema)](#6-registro-técnico-detallado-por-subsistema)
 7. [Referencia Completa de SSDTs ACPI](#7-referencia-completa-de-ssdts-acpi)
-8. [Modos de Suspensión: ACPI S3 Nativo vs S0ix Experimental (Modern Standby)](#8-modos-de-suspensión-acpi-s3-nativo-vs-s0ix-experimental-modern-standby)
+8. [Modos de Suspensión: ACPI S3 Nativo + S4 Safe Sleep](#8-modos-de-suspensión-acpi-s3-nativo--s4-safe-sleep)
 9. [Configuración Completa de la BIOS del Dell Latitude 7410](#9-configuración-completa-de-la-bios-del-dell-latitude-7410)
-10. [Instalación, GenSMBIOS y Comandos de Verificación](#10-instalación-gensmbios-y-comandos-de-verificación)
-11. [Solución de Problemas (FAQ)](#11-solución-de-problemas-faq)
-12. [Créditos](#12-créditos)
+10. [Benchmarks Reales de Hardware](#10-benchmarks-reales-de-hardware)
+11. [Instalación, GenSMBIOS y Comandos de Verificación](#11-instalación-gensmbios-y-comandos-de-verificación)
+12. [Solución de Problemas (FAQ)](#12-solución-de-problemas-faq)
+13. [Créditos](#13-créditos)
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -63,7 +64,8 @@
 | **Lector SD** | Realtek RTS525A PCIe SD Card Reader (`10EC:525A`) | `RealtekCardReader` personalizada + `RealtekCardReaderFriend` | Velocidad Completa + PCIe L1.1/L1.2 C-States |
 | **Sensores / Ventilador** | Controlador Térmico Dell SMM | `SMCDellSensors 1.3.9` personalizada + `VirtualSMC` | Bajo SMI (~75% menos SMIs) |
 | **Luz Ambiental** | Sensor de Luz Ambiental ACPI (`ALSD` / `ACPI0008`) | `SSDT-ALSD` + `SMCLightSensor` | Funcionando |
-| **Suspensión / Wake** | ACPI S3 y `PEPD` (`INT33A1` / `PNP0D80`, `_STA=15`) | S3 Nativo + `S0ixStandby` + `DeepIdleInputWake` | S3 y S0ix Deep Idle Experimental |
+| **Suspensión / Wake** | ACPI S3 Nativo + S4 Safe Sleep (`HibernateMode = Auto`) | `SSDT-GPRW` + `HibernationFixup` (`PowerTimeoutKernelPanic = False`) | Wake ~1.08s + S4 Safe Sleep |
+| **VT-d / IOMMU** | Intel VT-d (2× DRHD: `0xFED90000` iGPU + `0xFED91000` PCIe) | `SSDT-DMAR.aml` (sin RMRRs) + `DisableIoMapper = False` | `AppleVTD` Nativo Activo (0 Fallos) |
 | **macOS Probado** | **macOS Tahoe 26.7.4** (Build `25G429`) | Guardas `MinKernel=25.0.0` / `MaxKernel=25.99.99` | Estable para Uso Diario |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
@@ -86,7 +88,8 @@
 | **Pantalla Táctil Directa (`ELAN900C`)** | ✅ | Relleno con ceros para reportes HID cortos + escaneo de todos los slots táctiles |
 | **Atajos Apple `Fn` (Emojis, Delete, etc.)** | ✅ | `Insert` (`e052`) y `Menu` (`e05d`) → Apple `Fn (0x3f)` preservando `Alt Gr` |
 | **Lector SD y Estados C Profundos (C8/C10)** | ✅ | Fix L1SS/CLKREQ en `RealtekCardReader` ([PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67)) |
-| **Suspensión / Despertar (S3 y S0ix)** | ✅ | ACPI S3 nativo verificado; `S0ixStandby` + `DeepIdleInputWake` 100% reversibles |
+| **Intel VT-d Nativo (`AppleVTD` / IOMMU)** | ✅ | `SSDT-DMAR.aml` (`104 B`, sin RMRRs) + `DisableIoMapper = False` + `IOAudioHDA` `AppleVTDDeviceMapper` ([PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)) |
+| **Suspensión / Despertar (S3 + S4 Safe Sleep)** | ✅ | Wake S3 en ~1.08s + S4 Safe Sleep + audio HDA restaurado bit a bit ([PR #9](https://github.com/chris1111/IOAudioHDA/pull/9)) |
 | **Actualizaciones OTA de macOS** | ✅ | `revpatch=sbvmm` + guardas de Modo Seguro (`-x`) e Instalador (`root-dmg`) |
 | **DRM (Netflix / Apple TV+ en Safari)** | ⚠️ | Limitación de iGPU Intel en Safari (funciona en Chrome/Firefox vía Widevine) |
 
@@ -96,15 +99,14 @@
 
 ```mermaid
 flowchart LR
-    OC["OpenCore"] --> ACPI["14 SSDTs ACPI<br/>(PLUG, EC-USBX, I2C, XHUB, DEEPIDLE)"]
+    OC["OpenCore"] --> ACPI["14 SSDTs ACPI<br/>(DMAR, PLUG, EC-USBX, I2C, XHUB)"]
     ACPI --> LILU["[00] Lilu.kext"]
     LILU --> SMC["[01-08] CPUFriend & VirtualSMC<br/>(+ SMCDellSensors Custom)"]
     SMC --> GFX["[09-10] WhateverGreen<br/>+ CASyncFix (Tahoe)"]
     GFX --> UTIL["[13-18] RestrictEvents, FeatureUnlock,<br/>HibernationFixup, NVMeFix, BrightnessKeys"]
     UTIL --> NET["[19-22] IntelBT, BlueToolFixup,<br/>BTLEAdvFixup, ForbiddenItlwm"]
     NET --> IO["[23-32] RealtekCardReader, VoodooI2C/HID,<br/>VoodooPS2, IOAudioHDA"]
-    IO --> S0IX["[33-34] S0ixStandby<br/>+ DeepIdleInputWake"]
-    S0IX --> SCW["[35] SharedCacheWire.kext<br/>(DEBE IR ÚLTIMA)"]
+    IO --> SCW["[33] SharedCacheWire.kext<br/>(DEBE IR ÚLTIMA)"]
 ```
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
@@ -138,8 +140,7 @@ Todos los plugins Lilu usan **`LiluAPI::AllowNormal`** y las kexts IOKit persona
 | `29` | `VoodooI2CHID.kext` | Todos | [VoodooI2C/VoodooI2CHID](https://github.com/VoodooI2C/VoodooI2CHID) | [Fork](https://github.com/aleramosdev/VoodooI2CHID/tree/feat/ptp-wake-and-touchscreen-fixes) · [PR #89](https://github.com/VoodooI2C/VoodooI2CHID/pull/89) · [PR #90](https://github.com/VoodooI2C/VoodooI2CHID/pull/90) · [PR #91](https://github.com/VoodooI2C/VoodooI2CHID/pull/91) |
 | `30–31` | `VoodooPS2Controller.kext` + `VoodooPS2Keyboard.kext` | Todos | [acidanthera/VoodooPS2](https://github.com/acidanthera/VoodooPS2) | [Fork](https://github.com/aleramosdev/VoodooPS2/tree/feat/dell7410-applefn-and-fixes) · [PR #70](https://github.com/acidanthera/VoodooPS2/pull/70) |
 | `32` | `IOAudioHDA.kext` | Todos | [chris1111/IOAudioHDA](https://github.com/chris1111/IOAudioHDA) | [Fork](https://github.com/aleramosdev/IOAudioHDA) · [PR #9](https://github.com/chris1111/IOAudioHDA/pull/9) · [PR #10](https://github.com/chris1111/IOAudioHDA/pull/10) · [PR #11](https://github.com/chris1111/IOAudioHDA/pull/11) · [PR #12](https://github.com/chris1111/IOAudioHDA/pull/12) · [PR #13](https://github.com/chris1111/IOAudioHDA/pull/13) |
-| `33–34` | `S0ixStandby.kext` + `DeepIdleInputWake.kext` | `20.0.0–25.99.99` | [labrouss/S0ixStandby](https://github.com/labrouss/S0ixStandby) | [Fork](https://github.com/aleramosdev/S0ixStandby/tree/feat/dell7410-cometlake-s0ix) |
-| `35` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire/tree/fix/skip-non-shared-cache-vnodes) · [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1) (**ÚLTIMA**) |
+| `33` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire/tree/fix/skip-non-shared-cache-vnodes) · [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1) (**ÚLTIMA**) |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -153,63 +154,62 @@ Todos los plugins Lilu usan **`LiluAPI::AllowNormal`** y las kexts IOKit persona
 - **Audio HD (`IOAudioHDA` [PR #9](https://github.com/chris1111/IOAudioHDA/pull/9) · [PR #10](https://github.com/chris1111/IOAudioHDA/pull/10) · [PR #11](https://github.com/chris1111/IOAudioHDA/pull/11) · [PR #12](https://github.com/chris1111/IOAudioHDA/pull/12) · [PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)):** Interrupciones DMA MSI/IOC con seqlock lock-free, DPIB `dpibSeenNonZero`, 44.1–192 kHz 16/24-bit + fix hotplug 24-bit, quirk Dual-ADC para Dell ALC295, restauración HDMI tras wake, anti-pop EAPD con caché y debounce de 500 ms.
 - **Touchpad & Pantalla Táctil (`VoodooI2C` [PR #604](https://github.com/VoodooI2C/VoodooI2C/pull/604), `VoodooI2CHID` [PR #89](https://github.com/VoodooI2C/VoodooI2CHID/pull/89) · [PR #90](https://github.com/VoodooI2C/VoodooI2CHID/pull/90) · [PR #91](https://github.com/VoodooI2C/VoodooI2CHID/pull/91)):** APIC hardware directo (`>0x2f`) sin `-vi2c-force-apic`; `readI2C` y `interruptOccured` vía `runAction`; relleno con ceros de reportes HID cortos hasta `wMaxInputLength - 2` (revive la pantalla ELAN900C `TPL0`); escaneo de todos los slots táctiles; correcciones de timers, S3/`_PS0` y verificación PTP tras wake.
 - **Teclado (`VoodooPS2` [PR #70](https://github.com/acidanthera/VoodooPS2/pull/70)):** Perfil ABNT2 ISO aplicado en `Default` (`Insert`/`Menu` → Apple `Fn 0x3f` conservando `Alt Gr`), combos `Fn+E`, `Fn+Backspace`, `Fn+Flechas`, y 6 correcciones de estabilidad en i8042/sleep.
-- **Energía, Gráficos y Suspensión:** Fix L1SS/CLKREQ (`&&` → `||`) en `RealtekCardReader` ([PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67)) desbloqueando C8/C10; reducción de ~75% de SMIs y soporte Tahoe en `SMCDellSensors` ([PR #86](https://github.com/acidanthera/VirtualSMC/pull/86)); `CASyncFix` + `SharedCacheWire` para animaciones fluidas en Tahoe; y `S0ixStandby` + `DeepIdleInputWake` + `SSDT-DEEPIDLE.aml` aprovechando `PEPD` (`INT33A1`/`PNP0D80`).
+- **Energía, Gráficos y VT-d:** Fix L1SS/CLKREQ (`&&` → `||`) en `RealtekCardReader` ([PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67)) desbloqueando C8/C10; reducción de ~75% de SMIs y soporte Tahoe en `SMCDellSensors` ([PR #86](https://github.com/acidanthera/VirtualSMC/pull/86)); `CASyncFix` + `SharedCacheWire` ([PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)) para animaciones fluidas sin crashes de `bluetoothd`; y **Intel VT-d nativo (`AppleVTD`)** vía `SSDT-DMAR.aml` (`104 B`, sin RMRRs, `DisableIoMapper = False`).
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 7. Referencia Completa de SSDTs ACPI
 
-`SSDT-PLUG`, `SSDT-EC-USBX`, `SSDT-AWAC`, `SSDT-XOSI`, `SSDT-GPI0`, `SSDT-I2C`, `SSDT-PNLF`, `SSDT-SBUS-MCHC`, `SSDT-ALSD`, `SSDT-GPRW`, `SSDT-FixShutdown`, `SSDT-DMAC-XSPI`, `SSDT-XHUB` (mapa USB completo Dell 7410) y `SSDT-DEEPIDLE` (`_SB.LPS0` + `_GPE.LXEN`, solo Darwin).
+`SSDT-DMAR` (`104 B`, sin RMRRs para `AppleVTD`), `SSDT-PLUG`, `SSDT-EC-USBX`, `SSDT-AWAC`, `SSDT-XOSI`, `SSDT-GPI0`, `SSDT-I2C`, `SSDT-PNLF`, `SSDT-SBUS-MCHC`, `SSDT-ALSD`, `SSDT-GPRW`, `SSDT-FixShutdown`, `SSDT-DMAC-XSPI` y `SSDT-XHUB` (mapa USB completo Dell 7410).
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## 8. Modos de Suspensión: ACPI S3 Nativo vs S0ix Experimental (Modern Standby)
+## 8. Modos de Suspensión: ACPI S3 Nativo + S4 Safe Sleep
+
+Esta EFI utiliza **ACPI S3 nativo + S4 Safe Sleep** (`HibernateMode = Auto`, `HibernateSkipsPicker = True`, `PowerTimeoutKernelPanic = False`), verificado con despertar en **~1.08 s** en batería.
 
 ```bash
-sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 powernap 0 proximitywake 0 tcpkeepalive 0 womp 0 networkoversleep 0 lidwake 1
+sudo pmset -a hibernatemode 3 standby 1 autopoweroff 1 powernap 0 proximitywake 0 tcpkeepalive 0 womp 0 networkoversleep 0 lidwake 1
 ```
-
-Para volver en cualquier momento al **ACPI S3 nativo clásico**, desactiva en `EFI/OC/config.plist`: `SSDT-DEEPIDLE.aml`, `S0ixStandby.kext` y `DeepIdleInputWake.kext`.
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 9. Configuración Completa de la BIOS del Dell Latitude 7410
 
-- **Activar:** Boot List = **UEFI**, SATA = **AHCI**, Thunderbolt (*No Security* / *User Authorization*), Audio/Mic/Cámara/SD, SpeedStep, C-States, TurboBoost, HyperThread, Virtualization/VT-d.
+- **Activar:** Boot List = **UEFI**, SATA = **AHCI**, Thunderbolt (*No Security* / *User Authorization*), Audio/Mic/Cámara/SD, SpeedStep, C-States, TurboBoost, HyperThread, Virtualization/VT-d (**requerido para `AppleVTD`**).
 - **Desactivar:** Secure Boot, Intel SGX, TPM 2.0 Security, Absolute/Computrace, Wake on AC/LAN/USB-C Dock, **Block Sleep (S3 State) = Disabled**.
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## 10. Instalación, GenSMBIOS y Comandos de Verificación
+## 10. Benchmarks Reales de Hardware
+
+<p align="center"><img src="assets/benchmarks-dashboard.svg" alt="Benchmarks" width="100%" /></p>
+
+> 📊 **CPU (`2,253 MB/s` AES-256 / `1,493.6 M/s` estrés 30s AVX/FMA, `0` alertas térmicas) · RAM (`15.47 GB/s` 8T STREAM) · SSD (`2,045 MB/s` R / `1,537 MB/s` W / `52,118 IOPS` QD8) · GPU (`Metal 3` + QuickSync H.264/HEVC) · Wi-Fi (`401.8 Mbps` Down) · `AppleVTD` (`0` fallos):** ver reporte completo en **[`BENCHMARKS.md`](BENCHMARKS.md)**.
+
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
+
+## 11. Instalación, GenSMBIOS y Comandos de Verificación
 
 1. Descarga **`Dell-Latitude-7410-EFI.zip`** desde **[GitHub Releases](../../releases)** y copia `EFI/` a tu partición EFI (FAT32).
 2. Genera tu propio SMBIOS **`MacBookPro16,2`** con [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) (`SystemSerialNumber`, `MLB`, `SystemUUID`, `ROM` fueron sanitizados).
 3. Reinicia, haz Reset NVRAM una vez y verifica:
 ```bash
-kextstat | grep -E "CASyncFix|SharedCacheWire|ForbiddenItlwm|BTLEAdvFixup|IOAudioHDA|VoodooI2C|PS2|SMCDell|Realtek|S0ix|DeepIdle"
+kextstat | grep -E "CASyncFix|SharedCacheWire|ForbiddenItlwm|BTLEAdvFixup|IOAudioHDA|VoodooI2C|PS2|SMCDell|Realtek"
+ioreg -rc AppleVTD -d 1
 nvram boot-args
-ioreg -rd1 -c IOPMrootDomain | grep -E "IOSleepSupported|IOPMDeepIdleSupported"
 ```
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## 11. Solución de Problemas (FAQ)
+## 12. Solución de Problemas (FAQ)
 
 - **Teclado US/ANSI o ES en lugar de ABNT2:** En `VoodooPS2Keyboard.kext/Contents/Info.plist` → `Platform Profile -> Default`, cambia `Use ISO layout keyboard` según tu distribución.
 - **iMessage/iCloud:** Asegúrate de haber generado tu propio SMBIOS `MacBookPro16,2` (no uses `C02XXXXXXXXX`).
-- **Volver a S3 clásico:** Desactiva `SSDT-DEEPIDLE.aml`, `S0ixStandby.kext` y `DeepIdleInputWake.kext` en `config.plist`.
+- **Actualización OTA:** Confirma que `RestrictEvents.kext` está activa y `revpatch=sbvmm` está en `boot-args`.
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## 12. Créditos
+## 13. Créditos
 
-[Acidanthera](https://github.com/acidanthera) · [retropineaple](https://github.com/retropineaple/ForbiddenItlwm) · [chris1111](https://github.com/chris1111/IOAudioHDA) · [VoodooI2C Team](https://github.com/VoodooI2C) · [0xFireWolf](https://github.com/0xFireWolf/RealtekCardReader) · [trungkiengrxer](https://github.com/trungkiengrxer) · [labrouss](https://github.com/labrouss/S0ixStandby) · [OpenIntelWireless](https://github.com/OpenIntelWireless)
-
-> [!TIP]
-> **Novedad en v1.0.2:** Intel **VT-d nativo (`AppleVTD` / IOMMU)** activado mediante `SSDT-DMAR.aml` (`104 B`, sin RMRRs, ambos DRHDs `0xFED90000`/`0xFED91000` preservados, `DisableIoMapper = False`), soporte **`AppleVTDDeviceMapper`** en `IOAudioHDA` ([PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)) y recuperación de `ICISBusy` + guarda Power Well 2 ([PR #9](https://github.com/chris1111/IOAudioHDA/pull/9)) para audio perfecto tras S3/S4 Safe Sleep.
-
-## Benchmarks Reales de Hardware
-
-<p align="center"><img src="assets/benchmarks-dashboard.svg" alt="Benchmarks" width="100%" /></p>
-
-> 📊 **CPU (`2,253 MB/s` AES-256 / `4.09×` 8T) · RAM (`10.35 GB/s` STREAM) · SSD (`2,045 MB/s` R / `1,537 MB/s` W) · GPU (`Metal 3` + QuickSync H.264/HEVC) · Wi-Fi (`401.8 Mbps` Down) · `AppleVTD` (`0` faults):** ver reporte completo en **[`BENCHMARKS.md`](BENCHMARKS.md)**.
+[Acidanthera](https://github.com/acidanthera) · [retropineaple](https://github.com/retropineaple/ForbiddenItlwm) · [chris1111](https://github.com/chris1111/IOAudioHDA) · [VoodooI2C Team](https://github.com/VoodooI2C) · [0xFireWolf](https://github.com/0xFireWolf/RealtekCardReader) · [trungkiengrxer](https://github.com/trungkiengrxer) · [OpenIntelWireless](https://github.com/OpenIntelWireless)

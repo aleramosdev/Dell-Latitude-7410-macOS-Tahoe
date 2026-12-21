@@ -20,7 +20,7 @@
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
     <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/aleramosdev/Dell-Latitude-7410-macOS-Tahoe?style=for-the-badge&color=30D158&logo=github" /></a>
   <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/total?style=for-the-badge&color=BF5AF2" /></a>
-  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-8%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
+  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-14%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
   <a href="../../releases"><img alt="Baixar EFI" src="https://img.shields.io/badge/Download-EFI%20Release-FF9500?style=for-the-badge&logo=github" /></a>
 </p>
 
@@ -39,11 +39,12 @@
 5. [Inventário Completo de Kexts, Forks e Pull Requests Upstream](#5-inventário-completo-de-kexts-forks-e-pull-requests-upstream)
 6. [Changelog Técnico Detalhado (Por Subsistema)](#6-changelog-técnico-detalhado-por-subsistema)
 7. [Referência Completa de SSDTs ACPI](#7-referência-completa-de-ssdts-acpi)
-8. [Modos de Suspensão: ACPI S3 Nativo vs S0ix Experimental (Modern Standby)](#8-modos-de-suspensão-acpi-s3-nativo-vs-s0ix-experimental-modern-standby)
+8. [Modos de Suspensão: ACPI S3 Nativo + S4 Safe Sleep](#8-modos-de-suspensão-acpi-s3-nativo--s4-safe-sleep)
 9. [Configurações Completas da BIOS do Dell Latitude 7410](#9-configurações-completas-da-bios-do-dell-latitude-7410)
-10. [Instalação, GenSMBIOS e Comandos de Verificação Pós-Boot](#10-instalação-gensmbios-e-comandos-de-verificação-pós-boot)
-11. [Perguntas Frequentes e Solução de Problemas](#11-perguntas-frequentes-e-solução-de-problemas)
-12. [Créditos](#12-créditos)
+10. [Benchmarks Reais de Hardware](#10-benchmarks-reais-de-hardware)
+11. [Instalação, GenSMBIOS e Comandos de Verificação Pós-Boot](#11-instalação-gensmbios-e-comandos-de-verificação-pós-boot)
+12. [Perguntas Frequentes e Solução de Problemas](#12-perguntas-frequentes-e-solução-de-problemas)
+13. [Créditos](#13-créditos)
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -101,7 +102,7 @@
 
 ```mermaid
 flowchart LR
-    OC["Bootloader OpenCore"] --> ACPI["14 SSDTs ACPI<br/>(PLUG, EC-USBX, I2C, XHUB, DEEPIDLE)"]
+    OC["Bootloader OpenCore"] --> ACPI["14 SSDTs ACPI<br/>(DMAR, PLUG, EC-USBX, I2C, XHUB)"]
     ACPI --> LILU["[00] Lilu.kext"]
     LILU --> SMC["[01-08] CPUFriend & VirtualSMC<br/>(+ SMCDellSensors Custom)"]
     SMC --> GFX["[09-10] WhateverGreen<br/>+ CASyncFix (Tahoe)"]
@@ -322,39 +323,38 @@ sudo pmset -a hibernatemode 3 standby 1 autopoweroff 1 powernap 0 proximitywake 
 ### Comandos de Verificação Pós-Boot
 ```bash
 # 1. Confirmar que todas as kexts customizadas carregaram
-kextstat | grep -E "CASyncFix|SharedCacheWire|ForbiddenItlwm|BTLEAdvFixup|IOAudioHDA|VoodooI2C|PS2|SMCDell|Realtek|S0ix|DeepIdle"
+kextstat | grep -E "CASyncFix|SharedCacheWire|ForbiddenItlwm|BTLEAdvFixup|IOAudioHDA|VoodooI2C|PS2|SMCDell|Realtek"
 
-# 2. Confirmar boot-args mínimos
+# 2. Confirmar AppleVTD (VT-d) nativo + DMA mappers por dispositivo
+ioreg -rc AppleVTD -d 1
+ioreg -rc IOAudioHDAController -d 1 | grep -E "IOAudioHDADMAMapper|IOAudioHDAInterrupts|IOAudioHDABootRegs|IOAudioHDAWakeRegs"
+# Esperado: IOAudioHDADMAMapper = "device", IOAudioHDAInterrupts = "MSI (IOC)"
+
+# 3. Confirmar boot-args mínimos
 nvram boot-args
 # Esperado: revpatch=sbvmm darkwake=0
 
-# 3. Confirmar Touchpad (TPD1) e Touchscreen (TPL0) anexados
+# 4. Confirmar Touchpad (TPD1) e Touchscreen (TPL0) anexados
 ioreg -r -c VoodooI2CHIDDevice -d 3 | grep -E "\+-o "
 
-# 4. Confirmar perfil ABNT2 ISO + Apple Fn no teclado
+# 5. Confirmar perfil ABNT2 ISO + Apple Fn no teclado
 ioreg -r -c ApplePS2Keyboard -d 1 | grep -E '"Use ISO layout keyboard"|"Make Application key'
-
-# 5. Confirmar modo de suspensão (S3 / S0ix)
-pmset -g custom
-ioreg -rd1 -c IOPMrootDomain | grep -E "IOSleepSupported|IOPMDeepIdleSupported"
 ```
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## 11. Perguntas Frequentes e Solução de Problemas
+## 12. Perguntas Frequentes e Solução de Problemas
 
 - **Meu teclado é US/ANSI (sem tecla `Ç`), e não ABNT2 ISO:**
   Abra `EFI/OC/Kexts/VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Keyboard.kext/Contents/Info.plist`, vá em `IOKitPersonalities -> ApplePS2Keyboard -> Platform Profile -> Default` e altere `Use ISO layout keyboard` de `<true/>` para `<false/>`.
 - **iMessage / FaceTime / iCloud não conectam:**
   Certifique-se de ter gerado valores únicos de `MacBookPro16,2` com o `GenSMBIOS` e **não** usar o serial sanitizado de exemplo (`C02XXXXXXXXX`).
-- **Consumo de bateria em S0ix maior do que em S3:**
-  Desative `SSDT-DEEPIDLE.aml`, `S0ixStandby.kext` e `DeepIdleInputWake.kext` no `config.plist` para retornar imediatamente ao ACPI S3 nativo.
 - **Atualização OTA do macOS travando ou dando erro:**
   Confirme que `RestrictEvents.kext` está habilitada e `revpatch=sbvmm` está nos `boot-args`. Todas as nossas kexts customizadas se desativam automaticamente dentro do Instalador (`root-dmg`).
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## 12. Créditos
+## 13. Créditos
 
 - **[Acidanthera](https://github.com/acidanthera)** — OpenCore, Lilu, VirtualSMC, WhateverGreen, CPUFriend, VoodooPS2, RestrictEvents, FeatureUnlock, HibernationFixup, NVMeFix, BrightnessKeys, BrcmPatchRAM
 - **[retropineaple](https://github.com/retropineaple/ForbiddenItlwm)** — `ForbiddenItlwm` e `BTLEAdvFixup`

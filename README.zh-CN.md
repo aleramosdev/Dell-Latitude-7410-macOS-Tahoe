@@ -20,7 +20,7 @@
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
     <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/aleramosdev/Dell-Latitude-7410-macOS-Tahoe?style=for-the-badge&color=30D158&logo=github" /></a>
   <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/total?style=for-the-badge&color=BF5AF2" /></a>
-  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-8%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
+  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-14%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
   <a href="../../releases"><img alt="下载 EFI" src="https://img.shields.io/badge/Download-EFI%20Release-FF9500?style=for-the-badge&logo=github" /></a>
 </p>
 
@@ -39,11 +39,12 @@
 5. [完整 Kext 清单、自定义分支与上游 Pull Requests](#5-完整-kext-清单自定义分支与上游-pull-requests)
 6. [各子系统深度修改说明](#6-各子系统深度修改说明)
 7. [完整 ACPI SSDT 参考](#7-完整-acpi-ssdt-参考)
-8. [睡眠模式：原生 ACPI S3 与实验性 S0ix (Modern Standby)](#8-睡眠模式原生-acpi-s3-与实验性-s0ix-modern-standby)
+8. [睡眠模式：原生 ACPI S3 + S4 安全睡眠](#8-睡眠模式原生-acpi-s3--s4-安全睡眠)
 9. [Dell Latitude 7410 完整 BIOS 设置](#9-dell-latitude-7410-完整-bios-设置)
-10. [安装步骤、GenSMBIOS 与开机验证命令](#10-安装步骤gensmbios-与开机验证命令)
-11. [常见问题解答 (FAQ)](#11-常见问题解答-faq)
-12. [致谢](#12-致谢)
+10. [实机硬件基准测试 (Benchmarks)](#10-实机硬件基准测试-benchmarks)
+11. [安装步骤、GenSMBIOS 与开机验证命令](#11-安装步骤gensmbios-与开机验证命令)
+12. [常见问题解答 (FAQ)](#12-常见问题解答-faq)
+13. [致谢](#13-致谢)
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -62,7 +63,8 @@
 | **键盘** | 内置 PS/2 键盘 (ABNT2 ISO) | 自定义 `VoodooPS2Controller` + `VoodooPS2Keyboard` | ISO 布局 + Apple `Fn` (`0x3f`) 组合键 |
 | **读卡器** | Realtek RTS525A PCIe SD 读卡器 (`10EC:525A`) | 自定义 `RealtekCardReader` + `RealtekCardReaderFriend` | 全速 + PCIe L1.1/L1.2 C-States |
 | **传感器 / 风扇** | Dell SMM 温度与风扇控制器 | 自定义 `SMCDellSensors 1.3.9` + `VirtualSMC` | 低 SMI 轮询（减少约 75% SMI） |
-| **睡眠 / 唤醒** | ACPI S3 与 `PEPD` (`INT33A1` / `PNP0D80`, `_STA=15`) | 原生 S3 + `S0ixStandby` + `DeepIdleInputWake` | S3 与实验性 S0ix Deep Idle |
+| **睡眠 / 唤醒** | 原生 ACPI S3 + S4 安全睡眠 (`HibernateMode = Auto`) | `SSDT-GPRW` + `HibernationFixup` (`PowerTimeoutKernelPanic = False`) | ~1.08s 唤醒 + S4 安全睡眠 |
+| **VT-d / IOMMU** | Intel VT-d (双 DRHD: `0xFED90000` 核显 + `0xFED91000` PCIe) | `SSDT-DMAR.aml`（去除 RMRR）+ `DisableIoMapper = False` | 原生 `AppleVTD` 已启用（0 错误） |
 | **测试系统** | **macOS Tahoe 26.7.4** (Build `25G429`) | `MinKernel=25.0.0` / `MaxKernel=25.99.99` | 日用稳定 |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
@@ -79,7 +81,8 @@
 - ✅ **Precision 触控板多指手势 & ELAN900C 触控屏**（`VoodooI2C` + `VoodooI2CHID`）
 - ✅ **Apple `Fn` 快捷键（`Insert`/`Menu` → `0x3f`）**（`VoodooPS2`）
 - ✅ **SD 读卡器与 CPU 深度节能状态 C8/C10**（`RealtekCardReader` L1SS/CLKREQ 修复）
-- ✅ **原生 ACPI S3 与实验性 S0ix Deep Idle**（`S0ixStandby` + `DeepIdleInputWake`，可随时一键切回 S3）
+- ✅ **原生 Intel VT-d (`AppleVTD` / IOMMU)**（精简 RMRR 的 `SSDT-DMAR.aml` + `DisableIoMapper = False` + `IOAudioHDA` `AppleVTDDeviceMapper` [PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)）
+- ✅ **原生 ACPI S3 + S4 安全睡眠**（~1.08s 唤醒 + 唤醒后 HDA 寄存器逐位一致 [PR #9](https://github.com/chris1111/IOAudioHDA/pull/9)）
 - ⚠️ **Safari DRM (Netflix / Apple TV+)**：Intel 核显限制（Chrome/Firefox 通过 Widevine 正常播放）
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
@@ -88,15 +91,14 @@
 
 ```mermaid
 flowchart LR
-    OC["OpenCore"] --> ACPI["14 个 ACPI SSDT<br/>(PLUG, EC-USBX, I2C, XHUB, DEEPIDLE)"]
+    OC["OpenCore"] --> ACPI["14 个 ACPI SSDT<br/>(DMAR, PLUG, EC-USBX, I2C, XHUB)"]
     ACPI --> LILU["[00] Lilu.kext"]
     LILU --> SMC["[01-08] CPUFriend & VirtualSMC<br/>(+ 自定义 SMCDellSensors)"]
     SMC --> GFX["[09-10] WhateverGreen<br/>+ CASyncFix (Tahoe)"]
     GFX --> UTIL["[13-18] RestrictEvents, FeatureUnlock,<br/>HibernationFixup, NVMeFix, BrightnessKeys"]
     UTIL --> NET["[19-22] IntelBT, BlueToolFixup,<br/>BTLEAdvFixup, ForbiddenItlwm"]
     NET --> IO["[23-32] RealtekCardReader, VoodooI2C/HID,<br/>VoodooPS2, IOAudioHDA"]
-    IO --> S0IX["[33-34] S0ixStandby<br/>+ DeepIdleInputWake"]
-    S0IX --> SCW["[35] SharedCacheWire.kext<br/>(必须位于最后)"]
+    IO --> SCW["[33] SharedCacheWire.kext<br/>(必须位于最后)"]
 ```
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
@@ -127,8 +129,7 @@ revpatch=sbvmm darkwake=0
 | `29` | `VoodooI2CHID.kext` | 全部 | [VoodooI2C/VoodooI2CHID](https://github.com/VoodooI2C/VoodooI2CHID) | [Fork](https://github.com/aleramosdev/VoodooI2CHID/tree/feat/ptp-wake-and-touchscreen-fixes) · [PR #89](https://github.com/VoodooI2C/VoodooI2CHID/pull/89) · [PR #90](https://github.com/VoodooI2C/VoodooI2CHID/pull/90) · [PR #91](https://github.com/VoodooI2C/VoodooI2CHID/pull/91) |
 | `30–31` | `VoodooPS2Controller.kext` + `VoodooPS2Keyboard.kext` | 全部 | [acidanthera/VoodooPS2](https://github.com/acidanthera/VoodooPS2) | [Fork](https://github.com/aleramosdev/VoodooPS2/tree/feat/dell7410-applefn-and-fixes) · [PR #70](https://github.com/acidanthera/VoodooPS2/pull/70) |
 | `32` | `IOAudioHDA.kext` | 全部 | [chris1111/IOAudioHDA](https://github.com/chris1111/IOAudioHDA) | [Fork](https://github.com/aleramosdev/IOAudioHDA) · [PR #9](https://github.com/chris1111/IOAudioHDA/pull/9) · [PR #10](https://github.com/chris1111/IOAudioHDA/pull/10) · [PR #11](https://github.com/chris1111/IOAudioHDA/pull/11) · [PR #12](https://github.com/chris1111/IOAudioHDA/pull/12) · [PR #13](https://github.com/chris1111/IOAudioHDA/pull/13) |
-| `33–34` | `S0ixStandby.kext` + `DeepIdleInputWake.kext` | `20.0.0–25.99.99` | [labrouss/S0ixStandby](https://github.com/labrouss/S0ixStandby) | [Fork](https://github.com/aleramosdev/S0ixStandby/tree/feat/dell7410-cometlake-s0ix) |
-| `35` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire/tree/fix/skip-non-shared-cache-vnodes) · [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)（**必须位于最后**） |
+| `33` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire/tree/fix/skip-non-shared-cache-vnodes) · [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)（**必须位于最后**） |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -142,63 +143,62 @@ revpatch=sbvmm darkwake=0
 - **高清音频（`IOAudioHDA` [PR #9](https://github.com/chris1111/IOAudioHDA/pull/9) · [PR #10](https://github.com/chris1111/IOAudioHDA/pull/10) · [PR #11](https://github.com/chris1111/IOAudioHDA/pull/11) · [PR #12](https://github.com/chris1111/IOAudioHDA/pull/12) · [PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)）：** MSI/IOC DMA 硬件中断与无锁 seqlock，44.1–192 kHz 16/24-bit 与 24-bit 热插拔修复，Dell ALC295 Dual-ADC 适配，唤醒恢复 HDMI，EAPD 防爆音与 500 ms 耳机孔防抖。
 - **触控板与触控屏（`VoodooI2C` [PR #604](https://github.com/VoodooI2C/VoodooI2C/pull/604)、`VoodooI2CHID` [PR #89](https://github.com/VoodooI2C/VoodooI2CHID/pull/89) · [PR #90](https://github.com/VoodooI2C/VoodooI2CHID/pull/90) · [PR #91](https://github.com/VoodooI2C/VoodooI2CHID/pull/91)）：** 无需 `-vi2c-force-apic` 直接启用硬件 APIC (`>0x2f`)；`readI2C`/`interruptOccured` 改用 `runAction`；将短 HID 报告补零至 `wMaxInputLength - 2`（彻底修复 ELAN900C `TPL0` 触控屏）；扫描所有触控槽位；S3/`_PS0` 唤醒修复。
 - **键盘（`VoodooPS2` [PR #70](https://github.com/acidanthera/VoodooPS2/pull/70)）：** ISO 布局配置（`Insert`/`Menu` → Apple `Fn 0x3f`），`Fn+E`/`Fn+Backspace`/`Fn+方向键`，以及 6 项 i8042/睡眠内核稳定性修复。
-- **电源管理、图形与睡眠：** 修复 `RealtekCardReader` 中反转的 L1SS/CLKREQ 条件（`&&` → `||`，[PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67)）解锁 C8/C10；`SMCDellSensors`（[PR #86](https://github.com/acidanthera/VirtualSMC/pull/86)）减少约 75% SMI 并支持 Tahoe；`CASyncFix` + `SharedCacheWire` 修复 Liquid Glass 掉帧；`S0ixStandby` + `DeepIdleInputWake` + `SSDT-DEEPIDLE.aml` 利用原生 `PEPD` (`PNP0D80`) 实现 S0ix。
+- **电源管理、图形与 VT-d：** 修复 `RealtekCardReader` 中反转的 L1SS/CLKREQ 条件（`&&` → `||`，[PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67)）解锁 C8/C10；`SMCDellSensors`（[PR #86](https://github.com/acidanthera/VirtualSMC/pull/86)）减少约 75% SMI 并支持 Tahoe；`CASyncFix` + `SharedCacheWire`（[PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)）修复 Liquid Glass 掉帧与 `bluetoothd` 崩溃；通过 `SSDT-DMAR.aml`（`104 B`，无 RMRR，`DisableIoMapper = False`）启用原生 **Intel VT-d (`AppleVTD`)**。
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 7. 完整 ACPI SSDT 参考
 
-`SSDT-PLUG`、`SSDT-EC-USBX`、`SSDT-AWAC`、`SSDT-XOSI`、`SSDT-GPI0`、`SSDT-I2C`、`SSDT-PNLF`、`SSDT-SBUS-MCHC`、`SSDT-ALSD`、`SSDT-GPRW`、`SSDT-FixShutdown`、`SSDT-DMAC-XSPI`、`SSDT-XHUB` 与 `SSDT-DEEPIDLE`。
+`SSDT-DMAR`（`104 B`，精简 RMRR 用于 `AppleVTD`）、`SSDT-PLUG`、`SSDT-EC-USBX`、`SSDT-AWAC`、`SSDT-XOSI`、`SSDT-GPI0`、`SSDT-I2C`、`SSDT-PNLF`、`SSDT-SBUS-MCHC`、`SSDT-ALSD`、`SSDT-GPRW`、`SSDT-FixShutdown`、`SSDT-DMAC-XSPI` 与 `SSDT-XHUB`。
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## 8. 睡眠模式：原生 ACPI S3 与实验性 S0ix (Modern Standby)
+## 8. 睡眠模式：原生 ACPI S3 + S4 安全睡眠
+
+本 EFI 采用 **原生 ACPI S3 + S4 安全睡眠**（`HibernateMode = Auto`、`HibernateSkipsPicker = True`、`PowerTimeoutKernelPanic = False`），电池下唤醒仅需 **~1.08 秒**。
 
 ```bash
-sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 powernap 0 proximitywake 0 tcpkeepalive 0 womp 0 networkoversleep 0 lidwake 1
+sudo pmset -a hibernatemode 3 standby 1 autopoweroff 1 powernap 0 proximitywake 0 tcpkeepalive 0 womp 0 networkoversleep 0 lidwake 1
 ```
-
-如需随时切回经典 **原生 ACPI S3**，只需在 `EFI/OC/config.plist` 中禁用 `SSDT-DEEPIDLE.aml`、`S0ixStandby.kext` 和 `DeepIdleInputWake.kext` 即可。
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 9. Dell Latitude 7410 完整 BIOS 设置
 
-- **开启：** UEFI、SATA AHCI、Thunderbolt (*No Security* / *User Authorization*)、音频/摄像头/SD 卡、SpeedStep、C-States、TurboBoost、HyperThread、Virtualization/VT-d。
+- **开启：** UEFI、SATA AHCI、Thunderbolt (*No Security* / *User Authorization*)、音频/摄像头/SD 卡、SpeedStep、C-States、TurboBoost、HyperThread、Virtualization/VT-d（**原生 `AppleVTD` 必需**）。
 - **关闭：** Secure Boot、Intel SGX、TPM 2.0、Absolute/Computrace、Wake on AC/LAN/Dock、**Block Sleep (S3 State) = Disabled**。
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## 10. 安装步骤、GenSMBIOS 与开机验证命令
+## 10. 实机硬件基准测试 (Benchmarks)
+
+<p align="center"><img src="assets/benchmarks-dashboard.svg" alt="Benchmarks" width="100%" /></p>
+
+> 📊 **CPU (`2,253 MB/s` AES-256 / `1,493.6 M/s` 30 秒 AVX/FMA 烤机，`0` 过热警告) · 内存 (`15.47 GB/s` 8T STREAM) · 固态硬盘 (`2,045 MB/s` 读 / `1,537 MB/s` 写 / `52,118 IOPS` QD8) · 核显 (`Metal 3` + QuickSync H.264/HEVC) · Wi-Fi (`401.8 Mbps` 下载) · `AppleVTD` (`0` 错误)：** 完整报告见 **[`BENCHMARKS.md`](BENCHMARKS.md)**。
+
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
+
+## 11. 安装步骤、GenSMBIOS 与开机验证命令
 
 1. 从 **[GitHub Releases](../../releases)** 下载 **`Dell-Latitude-7410-EFI.zip`** 并解压至 FAT32 EFI 分区。
 2. 使用 [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) 生成您自己的 **`MacBookPro16,2`** 三码（`SystemSerialNumber`、`MLB`、`SystemUUID`、`ROM` 已脱敏）。
 3. 重启并重置一次 NVRAM，开机后可用以下命令验证：
 ```bash
-kextstat | grep -E "CASyncFix|SharedCacheWire|ForbiddenItlwm|BTLEAdvFixup|IOAudioHDA|VoodooI2C|PS2|SMCDell|Realtek|S0ix|DeepIdle"
+kextstat | grep -E "CASyncFix|SharedCacheWire|ForbiddenItlwm|BTLEAdvFixup|IOAudioHDA|VoodooI2C|PS2|SMCDell|Realtek"
+ioreg -rc AppleVTD -d 1
 nvram boot-args
-ioreg -rd1 -c IOPMrootDomain | grep -E "IOSleepSupported|IOPMDeepIdleSupported"
 ```
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## 11. 常见问题解答 (FAQ)
+## 12. 常见问题解答 (FAQ)
 
 - **使用美式 ANSI 键盘而非 ISO 键盘：** 在 `VoodooPS2Keyboard.kext/Contents/Info.plist` → `Platform Profile -> Default` 中将 `Use ISO layout keyboard` 改为 `<false/>`。
 - **iMessage / iCloud 无法登录：** 请确保已使用 `GenSMBIOS` 替换占位序列号（`C02XXXXXXXXX`）。
-- **切回 S3 睡眠：** 在 `config.plist` 中禁用 `SSDT-DEEPIDLE.aml`、`S0ixStandby.kext` 与 `DeepIdleInputWake.kext`。
+- **OTA 系统升级异常：** 请确认 `RestrictEvents.kext` 已启用且 `boot-args` 包含 `revpatch=sbvmm`。
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## 12. 致谢
+## 13. 致谢
 
-[Acidanthera](https://github.com/acidanthera) · [retropineaple](https://github.com/retropineaple/ForbiddenItlwm) · [chris1111](https://github.com/chris1111/IOAudioHDA) · [VoodooI2C Team](https://github.com/VoodooI2C) · [0xFireWolf](https://github.com/0xFireWolf/RealtekCardReader) · [trungkiengrxer](https://github.com/trungkiengrxer) · [labrouss](https://github.com/labrouss/S0ixStandby) · [OpenIntelWireless](https://github.com/OpenIntelWireless)
-
-> [!TIP]
-> **v1.0.2 新特性：** 通过精简 RMRR 后的 `SSDT-DMAR.aml`（`104 B`，保留双 DRHD `0xFED90000`/`0xFED91000`，`DisableIoMapper = False`）启用原生 **Intel VT-d（`AppleVTD` / IOMMU）**，为 `IOAudioHDA` 增加 **`AppleVTDDeviceMapper`** 支持（[PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)）与 `ICISBusy` 恢复 + Power Well 2 防护（[PR #9](https://github.com/chris1111/IOAudioHDA/pull/9)），实现 S3/S4 唤醒后音频 100% 正常。
-
-## 实机硬件基准测试 (Benchmarks)
-
-<p align="center"><img src="assets/benchmarks-dashboard.svg" alt="Benchmarks" width="100%" /></p>
-
-> 📊 **CPU (`2,253 MB/s` AES-256 / `4.09×` 8T) · 内存 (`10.35 GB/s` STREAM) · 固态硬盘 (`2,045 MB/s` 读 / `1,537 MB/s` 写) · 核显 (`Metal 3` + QuickSync H.264/HEVC) · Wi-Fi (`401.8 Mbps` 下载) · `AppleVTD` (`0` 错误)：** 完整报告见 **[`BENCHMARKS.md`](BENCHMARKS.md)**。
+[Acidanthera](https://github.com/acidanthera) · [retropineaple](https://github.com/retropineaple/ForbiddenItlwm) · [chris1111](https://github.com/chris1111/IOAudioHDA) · [VoodooI2C Team](https://github.com/VoodooI2C) · [0xFireWolf](https://github.com/0xFireWolf/RealtekCardReader) · [trungkiengrxer](https://github.com/trungkiengrxer) · [OpenIntelWireless](https://github.com/OpenIntelWireless)

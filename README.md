@@ -20,7 +20,7 @@
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
     <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/aleramosdev/Dell-Latitude-7410-macOS-Tahoe?style=for-the-badge&color=30D158&logo=github" /></a>
   <a href="https://github.com/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/aleramosdev/Dell-Latitude-7410-macOS-Tahoe/total?style=for-the-badge&color=BF5AF2" /></a>
-  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-8%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
+  <img alt="Upstream PRs" src="https://img.shields.io/badge/Upstream%20PRs-14%20Submitted-FF9F0A?style=for-the-badge&logo=git&logoColor=white" />
   <a href="../../releases"><img alt="Download EFI" src="https://img.shields.io/badge/Download-EFI%20Release-FF9500?style=for-the-badge&logo=github" /></a>
 </p>
 
@@ -39,11 +39,12 @@
 5. [Complete Kext Inventory, Custom Forks & Upstream PRs](#5-complete-kext-inventory-custom-forks--upstream-prs)
 6. [Deep-Dive Engineering Changelog (Per Subsystem)](#6-deep-dive-engineering-changelog-per-subsystem)
 7. [Complete ACPI SSDT Reference](#7-complete-acpi-ssdt-reference)
-8. [Sleep Modes: Native ACPI S3 vs Experimental S0ix (Modern Standby)](#8-sleep-modes-native-acpi-s3-vs-experimental-s0ix-modern-standby)
+8. [Sleep Modes: Native ACPI S3 + S4 Safe Sleep](#8-sleep-modes-native-acpi-s3--s4-safe-sleep)
 9. [Complete Dell Latitude 7410 BIOS Settings](#9-complete-dell-latitude-7410-bios-settings)
-10. [Installation, GenSMBIOS & Post-Install Verification](#10-installation-gensmbios--post-install-verification)
-11. [Troubleshooting FAQ](#11-troubleshooting-faq)
-12. [Credits](#12-credits)
+10. [Live Hardware Benchmarks](#10-live-hardware-benchmarks)
+11. [Installation, GenSMBIOS & Post-Install Verification](#11-installation-gensmbios--post-install-verification)
+12. [Troubleshooting FAQ](#12-troubleshooting-faq)
+13. [Credits](#13-credits)
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -101,7 +102,7 @@
 
 ```mermaid
 flowchart LR
-    OC["OpenCore Bootloader"] --> ACPI["14 ACPI SSDTs<br/>(PLUG, EC-USBX, I2C, XHUB, DEEPIDLE)"]
+    OC["OpenCore Bootloader"] --> ACPI["14 ACPI SSDTs<br/>(DMAR, PLUG, EC-USBX, I2C, XHUB)"]
     ACPI --> LILU["[00] Lilu.kext"]
     LILU --> SMC["[01-08] CPUFriend & VirtualSMC<br/>(+ Custom SMCDellSensors)"]
     SMC --> GFX["[09-10] WhateverGreen<br/>+ CASyncFix (Tahoe)"]
@@ -342,20 +343,18 @@ ioreg -r -c ApplePS2Keyboard -d 1 | grep -E '"Use ISO layout keyboard"|"Make App
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## 11. Troubleshooting FAQ
+## 12. Troubleshooting FAQ
 
 - **I have an US/ANSI keyboard instead of Brazilian ABNT2 ISO:**
   Open `EFI/OC/Kexts/VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Keyboard.kext/Contents/Info.plist`, go to `IOKitPersonalities -> ApplePS2Keyboard -> Platform Profile -> Default`, and change `Use ISO layout keyboard` from `<true/>` to `<false/>`.
 - **iMessage / FaceTime / iCloud won't sign in:**
   Make sure you generated unique `MacBookPro16,2` SMBIOS values with `GenSMBIOS` and did **not** boot with the sanitized placeholder serial (`C02XXXXXXXXX`).
-- **S0ix battery drain is higher than S3:**
-  Disable `SSDT-DEEPIDLE.aml`, `S0ixStandby.kext`, and `DeepIdleInputWake.kext` in `config.plist` to immediately return to native ACPI S3.
 - **macOS OTA Update shows an error or stalls:**
   Ensure `RestrictEvents.kext` is enabled and `revpatch=sbvmm` is in `boot-args`. All custom kexts automatically disable themselves inside the macOS Installer (`root-dmg`).
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## 12. Credits
+## 13. Credits
 
 - **[Acidanthera](https://github.com/acidanthera)** — OpenCore, Lilu, VirtualSMC, WhateverGreen, CPUFriend, VoodooPS2, RestrictEvents, FeatureUnlock, HibernationFixup, NVMeFix, BrightnessKeys, BrcmPatchRAM
 - **[retropineaple](https://github.com/retropineaple/ForbiddenItlwm)** — `ForbiddenItlwm` & `BTLEAdvFixup`
