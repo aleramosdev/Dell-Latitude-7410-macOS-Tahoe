@@ -63,8 +63,9 @@
 | **Leitor SD** | Realtek RTS525A PCIe SD Card Reader (`10EC:525A`) | `RealtekCardReader` customizada + `RealtekCardReaderFriend` | Velocidade Total + PCIe L1.1/L1.2 C-States |
 | **Sensores / Cooler** | Controlador Térmico e Ventoinha Dell SMM | `SMCDellSensors 1.3.9` customizada + `VirtualSMC` | Polling de Baixo SMI (~75% menos SMIs) |
 | **Luz Ambiente** | Sensor de Luz Ambiente ACPI (`ALSD` / `ACPI0008`) | `SSDT-ALSD` + `SMCLightSensor` | Funcionando |
-| **Suspensão / Wake** | ACPI S3 e `PEPD` (`INT33A1` / `PNP0D80`, `_STA=15`) | S3 Nativo + `S0ixStandby` + `DeepIdleInputWake` | S3 e S0ix Deep Idle Experimental |
-| **USB / TB3** | Intel Comet Lake-LP xHCI + Thunderbolt 3 | `SSDT-XHUB` + `SSDT-EC-USBX` + `XHCI-unsupported` | USB 2.0/3.x e USB-C Mapeados |
+| **Suspensão / Wake** | ACPI S3 Nativo + S4 Safe Sleep (`HibernateMode = Auto`) | `SSDT-GPRW` + `HibernationFixup` (`PowerTimeoutKernelPanic = False`) | Wake ~1.08s + S4 Safe Sleep |
+| **VT-d / IOMMU** | Intel VT-d (2× DRHD: `0xFED90000` iGPU + `0xFED91000` PCIe) | `SSDT-DMAR.aml` (RMRRs removidos) + `DisableIoMapper = False` | `AppleVTD` Nativo Ativo (0 Falhas) |
+| **USB / TB3** | Intel Comet Lake-LP xHCI + Thunderbolt 3 | `SSDT-XHUB` + `SSDT-EC-USBX` + `XHCI-unsupported` + `AppleVTD` | USB 2.0/3.x e TB3 Protegido por IOMMU |
 | **macOS Testado** | **macOS Tahoe 26.7.4** (Build `25G429`) | Guardas `MinKernel=25.0.0` / `MaxKernel=25.99.99` | Estável para Uso Diário |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
@@ -89,7 +90,8 @@
 | **Atalhos `Fn` da Apple (Emojis, Delete, etc.)** | ✅ | `Insert` (`e052`) e `Menu` (`e05d`) mapeados para `Fn (0x3f)` mantendo `Alt Gr` intacto |
 | **Leitor SD e C-States Profundos (C8/C10)** | ✅ | Fix da condição invertida L1SS/CLKREQ no `RealtekCardReader` ([PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67)) |
 | **Bateria, Temperaturas e Ventoinha** | ✅ | `SMCBatteryManager` + `SMCDellSensors` otimizado ([PR #86](https://github.com/acidanthera/VirtualSMC/pull/86)) |
-| **Suspensão / Despertar (S3 e S0ix)** | ✅ | ACPI S3 nativo verificado; `S0ixStandby` + `DeepIdleInputWake` inclusos e 100% reversíveis |
+| **Intel VT-d Nativo (`AppleVTD` / IOMMU)** | ✅ | `SSDT-DMAR.aml` limpa (`104 B`, sem RMRRs) + `DisableIoMapper = False` + `IOAudioHDA` `AppleVTDDeviceMapper` ([PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)) |
+| **Suspensão / Despertar (S3 Nativo + S4 Safe Sleep)** | ✅ | Wake S3 em ~1.08s (AC e bateria) + S4 Safe Sleep + áudio HDA restaurado bit a bit ([PR #9](https://github.com/chris1111/IOAudioHDA/pull/9)) |
 | **Atualizações OTA do macOS** | ✅ | `revpatch=sbvmm` + guardas de Safe Mode (`-x`) e Instalador (`root-dmg`) em todas as kexts |
 | **DRM (Netflix / Apple TV+ no Safari)** | ⚠️ | Limitação da iGPU Intel no Safari (funciona perfeitamente no Chrome/Firefox via Widevine) |
 
@@ -106,8 +108,7 @@ flowchart LR
     GFX --> UTIL["[13-18] RestrictEvents, FeatureUnlock,<br/>HibernationFixup, NVMeFix, BrightnessKeys"]
     UTIL --> NET["[19-22] IntelBT, BlueToolFixup,<br/>BTLEAdvFixup, ForbiddenItlwm"]
     NET --> IO["[23-32] RealtekCardReader, VoodooI2C/HID,<br/>VoodooPS2, IOAudioHDA"]
-    IO --> S0IX["[33-34] S0ixStandby<br/>+ DeepIdleInputWake"]
-    S0IX --> SCW["[35] SharedCacheWire.kext<br/>(DEVE SER A ÚLTIMA)"]
+    IO --> SCW["[33] SharedCacheWire.kext<br/>(DEVE SER A ÚLTIMA)"]
 ```
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
@@ -123,8 +124,8 @@ revpatch=sbvmm darkwake=0
 - **`revpatch=sbvmm`**: Permite atualizações OTA nativas nos Ajustes do Sistema com `RestrictEvents.kext`.
 - **`darkwake=0`**: Garante despertar limpo sem loops de dark-wake.
 - **Proteção embutida para Safe Mode (`-x`) e Instalador (`root-dmg`)**:
-  - Todos os plugins Lilu (`BTLEAdvFixup`, `SMCDellSensors`, `CASyncFix`, `SharedCacheWire`, `DeepIdleInputWake`) usam **`LiluAPI::AllowNormal`** (desligam automaticamente no Modo Seguro e no Instalador do macOS).
-  - Kexts IOKit puras (`ForbiddenItlwm` P2P, `IOAudioHDA`, `S0ixStandby`) verificam explicitamente `-x` e `root-dmg`, impedindo kernel panics ou travamentos durante atualizações do macOS.
+  - Todos os plugins Lilu (`BTLEAdvFixup`, `SMCDellSensors`, `CASyncFix`, `SharedCacheWire`) usam **`LiluAPI::AllowNormal`** (desligam automaticamente no Modo Seguro e no Instalador do macOS).
+  - Kexts IOKit puras (`ForbiddenItlwm` P2P, `IOAudioHDA`) verificam explicitamente `-x` e `root-dmg`, impedindo kernel panics ou travamentos durante atualizações do macOS.
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -157,12 +158,10 @@ Ordem exata em `EFI/OC/config.plist -> Kernel -> Add`:
 | `23` | `RealtekCardReader.kext` | Todos | [0xFireWolf/RealtekCardReader](https://github.com/0xFireWolf/RealtekCardReader) | [Fork](https://github.com/aleramosdev/RealtekCardReader/tree/feat/rts525a-l1ss-dma-sleep-fixes) · [PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67) |
 | `24` | `RealtekCardReaderFriend.kext` | Todos | [0xFireWolf/RealtekCardReaderFriend](https://github.com/0xFireWolf/RealtekCardReaderFriend) | Original |
 | `25–28` | `VoodooI2C.kext` (+ `Services`, `GPIO`, `Input`) | Todos | [VoodooI2C/VoodooI2C](https://github.com/VoodooI2C/VoodooI2C) | [Fork](https://github.com/aleramosdev/VoodooI2C/tree/feat/auto-apic-fallback-zero-bootargs) · [PR #604](https://github.com/VoodooI2C/VoodooI2C/pull/604) |
-| `29` | `VoodooI2CHID.kext` | Todos | [VoodooI2C/VoodooI2CHID](https://github.com/VoodooI2C/VoodooI2CHID) | [Fork](https://github.com/aleramosdev/VoodooI2CHID/tree/feat/ptp-wake-and-touchscreen-fixes) · [PR #88](https://github.com/VoodooI2C/VoodooI2CHID/pull/88) |
+| `29` | `VoodooI2CHID.kext` | Todos | [VoodooI2C/VoodooI2CHID](https://github.com/VoodooI2C/VoodooI2CHID) | [Fork](https://github.com/aleramosdev/VoodooI2CHID/tree/feat/ptp-wake-and-touchscreen-fixes) · [PR #89](https://github.com/VoodooI2C/VoodooI2CHID/pull/89) · [PR #90](https://github.com/VoodooI2C/VoodooI2CHID/pull/90) · [PR #91](https://github.com/VoodooI2C/VoodooI2CHID/pull/91) |
 | `30–31` | `VoodooPS2Controller.kext` + `VoodooPS2Keyboard.kext` | Todos | [acidanthera/VoodooPS2](https://github.com/acidanthera/VoodooPS2) | [Fork](https://github.com/aleramosdev/VoodooPS2/tree/feat/dell7410-applefn-and-fixes) · [PR #70](https://github.com/acidanthera/VoodooPS2/pull/70) |
-| `32` | `IOAudioHDA.kext` | Todos | [chris1111/IOAudioHDA](https://github.com/chris1111/IOAudioHDA) | [Fork](https://github.com/aleramosdev/IOAudioHDA) · [PR #8](https://github.com/chris1111/IOAudioHDA/pull/8) |
-| `33` | `S0ixStandby.kext` | Todos | [labrouss/S0ixStandby](https://github.com/labrouss/S0ixStandby) | [Fork](https://github.com/aleramosdev/S0ixStandby/tree/feat/dell7410-cometlake-s0ix) |
-| `34` | `DeepIdleInputWake.kext` | `20.0.0–25.99.99` | [labrouss/S0ixStandby](https://github.com/labrouss/S0ixStandby) | Compilada de [aleramosdev/S0ixStandby](https://github.com/aleramosdev/S0ixStandby/tree/feat/dell7410-cometlake-s0ix) |
-| `35` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire/tree/fix/skip-non-shared-cache-vnodes) · [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1) (**DEVE SER A ÚLTIMA**) |
+| `32` | `IOAudioHDA.kext` | Todos | [chris1111/IOAudioHDA](https://github.com/chris1111/IOAudioHDA) | [Fork](https://github.com/aleramosdev/IOAudioHDA) · [PR #9](https://github.com/chris1111/IOAudioHDA/pull/9) · [PR #10](https://github.com/chris1111/IOAudioHDA/pull/10) · [PR #11](https://github.com/chris1111/IOAudioHDA/pull/11) · [PR #12](https://github.com/chris1111/IOAudioHDA/pull/12) · [PR #13](https://github.com/chris1111/IOAudioHDA/pull/13) |
+| `33` | `SharedCacheWire.kext` | `25.0.0–25.99.99` | [trungkiengrxer/SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) | [Fork](https://github.com/aleramosdev/SharedCacheWire/tree/fix/skip-non-shared-cache-vnodes) · [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1) (**DEVE SER A ÚLTIMA**) |
 
 *(Entradas legadas desabilitadas mantidas apenas como referência: `SMCSuperIO`, `AppleALC`, `SimpleHDA`.)*
 
@@ -179,16 +178,13 @@ Ordem exata em `EFI/OC/config.plist -> Kernel -> Add`:
 - **Blindagem do `BTLEAdvFixup`:**
   - Restrito a `LiluAPI::AllowNormal`, contadores e `interruptPipe` atômicos, reset de `irkResolutionOn` ao re-enumerar USB e retry automático do comando HCI `0x202d` (verificado: `BTLEAdvIrkPatches=4`, `BTLEAdvIrkResolutionStatus=0`, `BTLEAdvVerifyRescueFailures=0`).
 
-### 6.2 Áudio HD Nativo (`IOAudioHDA 2.0.0+` — [PR #8](https://github.com/chris1111/IOAudioHDA/pull/8))
-- **Interrupções DMA via MSI / IOC:** Substituído polling por interrupções reais de hardware MSI + IOC com seqlock lock-free para timestamps precisos no CoreAudio + validação DPIB `dpibSeenNonZero`.
-- **Áudio Hi-Res (44.1 – 192 kHz, 16-bit e 24-bit):** Suporte completo a múltiplas taxas e correção do bug de hotplug 24-bit (`supports24Bit`) ao plugar/desplugar fones.
-- **Quirks específicos para Dell ALC295:**
-  - **Dual-ADC quirk** para microfone interno duplo e headset P2 funcionarem perfeitamente.
-  - **Restauração do pino HDMI após wake** (S3/S0ix).
-  - **Sequência anti-pop EAPD com cache de pinos** e **debounce de 500 ms no jack P2**, eliminando estalos nos alto-falantes no boot, wake e conexão de fones.
-  - Nomes localizados em `pt-BR` via `Info.plist` (`Alto-falantes Internos`, `Microfone Interno`, `HDMI`) + proteção Safe Mode/Installer.
+### 6.2 Áudio HD Nativo (`IOAudioHDA 2.0.0+` — [PR #9](https://github.com/chris1111/IOAudioHDA/pull/9), [PR #10](https://github.com/chris1111/IOAudioHDA/pull/10), [PR #11](https://github.com/chris1111/IOAudioHDA/pull/11), [PR #12](https://github.com/chris1111/IOAudioHDA/pull/12), [PR #13](https://github.com/chris1111/IOAudioHDA/pull/13))
+- **Suporte nativo a `AppleVTDDeviceMapper` (VT-d / IOMMU) ([PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)):** Ativa `"IOPCIUseDeviceMapper" = True`, abre `pciDevice`, obtém `IOMapper::copyMapperForDevice(pciDevice)`, aloca buffers com `kIOMemoryHostPhysicallyContiguous | kIOMemoryMapperNone` + `prepare()`/`complete()` e passa `dmaMapper` ao `IODMACommand::withSpecification(...)` (`IOAudioHDADMAMapper = "device"`, `HDAS@1F,3` `iommu-selection = <11000000>`).
+- **Proteção Gen9 Power Well 2 e Recuperação de `ICISBusy` ([PR #9](https://github.com/chris1111/IOAudioHDA/pull/9)):** Protege `setupOutputs()`, `restoreAfterWake()` e `routeDisplayAudio()` quando `displayPowerState() == 0`, e limpa `kICISBusy` preso em `sendCommand()` — impedindo que o codec Intel HDMI (`8086:280b`) desligado trave o barramento de comandos do Realtek ALC295. Verificado ao vivo com registradores de boot e pós-S3 **bit a bit idênticos** (`icis=02`, `dac(p=00 a=57 s=00 f=0031)`, `pin14(p=00 c=40 e=02 a=00)`)!
+- **Wake dos Alto-falantes Dell ALC295 ([PR #10](https://github.com/chris1111/IOAudioHDA/pull/10)) e Hotplug Dinâmico de HDMI ([PR #11](https://github.com/chris1111/IOAudioHDA/pull/11)):** Espera de 50 ms do AFG + reafirmação de EAPD/PinControl no S3 wake, e `hotplugHDMI` para exibir saídas HDMI apenas quando um monitor estiver conectado.
+- **Interrupções DMA via MSI / IOC + Hi-Res + Dual-ADC:** Interrupções reais MSI/IOC com seqlock lock-free (`SampleOffset = 256`), áudio 44.1–192 kHz 16/24-bit, Dual-ADC ALC295 para headset P2 (`Pin 0x19 -> Mixer 0x23 -> ADC 0x08`), EAPD anti-pop, guarda Safe Mode (`-x`) / Instalador (`root-dmg`) ([PR #12](https://github.com/chris1111/IOAudioHDA/pull/12)) e nomes em `pt-BR` via `Info.plist`.
 
-### 6.3 Precision Touchpad e Touchscreen (`VoodooI2C` [PR #604](https://github.com/VoodooI2C/VoodooI2C/pull/604) e `VoodooI2CHID` [PR #88](https://github.com/VoodooI2C/VoodooI2CHID/pull/88))
+### 6.3 Precision Touchpad e Touchscreen (`VoodooI2C` [PR #604](https://github.com/VoodooI2C/VoodooI2C/pull/604) e `VoodooI2CHID` [PR #89](https://github.com/VoodooI2C/VoodooI2CHID/pull/89), [PR #90](https://github.com/VoodooI2C/VoodooI2CHID/pull/90), [PR #91](https://github.com/VoodooI2C/VoodooI2CHID/pull/91))
 - **`VoodooI2C` (`VoodooI2CDeviceNub` + `VoodooI2CNativeEngine`):**
   - **APIC direto em hardware (`>0x2f`) sem `-vi2c-force-apic`:** Elimina a latência do `GPIROUTIOXAPIC` em Comet Lake-LP no `TPD1 (0x33)` e `TPL0 (0x5F)` de forma nativa.
   - `readI2C()` roteado via `command_gate->runAction(...)` com proteção `isInactive()` contra corridas no barramento I2C.
@@ -222,24 +218,25 @@ Ordem exata em `EFI/OC/config.plist -> Kernel -> Add`:
   - Removido polling redundante de `TempInfo::CPU` via SMM (já lido sem bloqueio via MSRs pelo `SMCProcessor`) e intervalo ajustado para `1000 ms`, reduzindo interrupções SMM (SMIs) em **~75%**.
   - Sincronização segura no sleep/shutdown (`IOLockSleep`, ack de `IOSleepHandler` após `handlePowerOff` com timeout + espera `!busy`), índice `tempCount`, filtro `I8K_MAX_TEMP`, guarda nula em `properties` e clamp de `minSpeed`.
 
-### 6.6 Fluidez Gráfica no macOS Tahoe (`CASyncFix 0.9.0` + `SharedCacheWire 0.1.1`)
-- **`CASyncFix.kext`:** Corrige a sincronização CoreAnimation / WindowServer em Intel UHD 630 no macOS Tahoe `26.6–26.7.4` (build `25G342`), eliminando engasgos das animações Liquid Glass.
-- **`SharedCacheWire.kext`:** Fixa páginas críticas do dyld shared cache na RAM evitando travadinhas sob pressão de memória (**deve permanecer como última entrada em `Kernel -> Add`**).
+### 6.6 Fluidez Gráfica e Estabilidade do `bluetoothd` no macOS Tahoe (`CASyncFix 0.9.0` + `SharedCacheWire 0.1.1` [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1))
+- **`CASyncFix.kext`:** Corrige a sincronização CoreAnimation / WindowServer em Intel UHD 630 no macOS Tahoe `26.6–26.7.4`, eliminando engasgos das animações Liquid Glass.
+- **`SharedCacheWire.kext` ([PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)):** Filtra `wireChunk()` para fixar **somente** vnodes do `dyld_shared_cache` (pulando binários como `/usr/sbin/bluetoothd`, que sofriam crash loop `CODESIGNING: Invalid Page` no macOS 26.7.4). **Deve permanecer como última entrada em `Kernel -> Add`**.
 
-### 6.7 Suspensão e Modern Standby (`S0ixStandby` + `DeepIdleInputWake`)
-- O Dell Latitude 7410 expõe nativamente **`PEPD` (`INT33A1` / `PNP0D80`, `_STA = 15`)** na ACPI.
-- **`SSDT-DEEPIDLE.aml`** define `\_SB.LPS0` e `\_GPE.LXEN` (apenas sob `_OSI("Darwin")`) para o `AppleACPIPlatform` ativar o **XNU Deep Idle (`SleepType = 7`)**.
-- **`S0ixStandby.kext`** (blindada com nossa proteção Safe Mode `-x` / Instalador `root-dmg`) executa os métodos `LPS0 _DSM` de entrada/saída no `PEPD` e mede telemetria completa (`SLP_S0 %`, `PC10 %`, `S0i2.0`/`S0i3.0`, blocos do PCH acordados).
-- **`DeepIdleInputWake.kext`** reabre as linhas IOAPIC do teclado PS/2 (`VoodooPS2`) e touchpad I2C (`TPD1`, priorizado automaticamente sobre `TPL0`) para despertar completo com 1 tecla ou 1 clique.
+### 6.7 Intel VT-d Nativo (`AppleVTD` / IOMMU via `SSDT-DMAR.aml`)
+- **Tabela `DMAR` original do BIOS (`200 B`):** Contém 2 unidades `DRHD` (`0xFED90000` dedicada à iGPU `00:02.0` + `0xFED91000` `INCLUDE_PCI_ALL` com IOAPIC `1e.7` e HPET `1e.6`) e 3 blocos `RMRR` conflitantes (`14.0` XHCI, `02.0` memória reservada da iGPU, `16.7` ME).
+- **`SSDT-DMAR.aml` limpa (`104 B`, checksum `0x2c`):** Remove os 3 blocos `RMRR` mantendo intactas ambas as unidades `DRHD` e `HostAddrWidth=38` (39-bit) / `Flags=0x05`.
+- **Configuração no OpenCore:** `ACPI -> Delete -> DMAR = True`, `ACPI -> Add -> SSDT-DMAR.aml = True`, `Kernel -> Quirks -> DisableIoMapper = False`, `DisableIoMapperMapping = False`.
+- **Verificado ao vivo:** `AppleVTD` ativo (`2× DRHD` em MSI, **0 falhas no kernel**), `ForbiddenItlwm` (`ItlwmDMAMapper = "device"`), `IOAudioHDA` (`IOAudioHDADMAMapper = "device"`), `RealtekCardReader` (`IODMACommandPool`) e `AppleThunderboltNHIType3` com proteção real de DMA por hardware.
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 7. Referência Completa de SSDTs ACPI
 
-Todas as 14 SSDTs habilitadas em `EFI/OC/ACPI/`:
+Todas as 14 tabelas ACPI habilitadas em `EFI/OC/ACPI/`:
 
-| SSDT | Finalidade |
+| Tabela | Finalidade |
 | :--- | :--- |
+| `SSDT-DMAR.aml` | `DMAR` limpa (`104 B`, sem RMRRs, ambos os DRHDs preservados) para `AppleVTD` (VT-d) nativo |
 | `SSDT-PLUG.aml` | Injeta `plugin-type = 1` em `PR00` para gerenciamento de energia XCPM nativo |
 | `SSDT-EC-USBX.aml` | Cria dispositivo `EC` compatível com macOS e propriedades de energia `USBX` |
 | `SSDT-AWAC.aml` | Habilita relógio legado `RTC0` / desativa incompatibilidade do `AWAC` |
@@ -253,31 +250,18 @@ Todas as 14 SSDTs habilitadas em `EFI/OC/ACPI/`:
 | `SSDT-FixShutdown.aml` | Garante desligamento limpo sem reiniciar o notebook ao desligar |
 | `SSDT-DMAC-XSPI.aml` | Alinha propriedades do controlador DMA e SPI para Comet Lake-LP |
 | `SSDT-XHUB.aml` | Mapeamento completo das portas USB 2.0 / 3.x / Type-C do Dell Latitude 7410 |
-| `SSDT-DEEPIDLE.aml` | Define `\_SB.LPS0` e `\_GPE.LXEN` (apenas Darwin) para XNU S0ix Deep Idle |
-
-*(Nota: `SSDT-DMAR.aml` está na pasta, mas mantida `Enabled = False` por padrão.)*
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## 8. Modos de Suspensão: ACPI S3 Nativo vs S0ix Experimental (Modern Standby)
+## 8. Modos de Suspensão: ACPI S3 Nativo + S4 Safe Sleep
 
-Configuração recomendada de `pmset` (funciona para S3 e S0ix):
+Esta EFI utiliza **ACPI S3 nativo + S4 Safe Sleep** (`HibernateMode = Auto`, `HibernateSkipsPicker = True`, `PowerTimeoutKernelPanic = False`) — verificado com **despertar em ~1.08s na bateria**, zero erros, áudio, Wi-Fi, Bluetooth e Thunderbolt 3 funcionando em ciclos consecutivos.
+
+Configuração recomendada de `pmset` (idêntica a um MacBook Pro real):
 
 ```bash
-sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 powernap 0 proximitywake 0 tcpkeepalive 0 womp 0 networkoversleep 0 lidwake 1
+sudo pmset -a hibernatemode 3 standby 1 autopoweroff 1 powernap 0 proximitywake 0 tcpkeepalive 0 womp 0 networkoversleep 0 lidwake 1
 ```
-
-- **Verificar telemetria S0ix após 2–5 minutos suspenso:**
-  ```bash
-  ioreg -rd1 -c IOPMrootDomain | grep DeepIdle
-  # Deve mostrar: "IOPMDeepIdleSupported" = Yes
-  ```
-- **Voltar para ACPI S3 Clássico (100% reversível em 10 segundos):**
-  No `EFI/OC/config.plist`, basta mudar para `Enabled = False`:
-  1. `ACPI -> Add -> SSDT-DEEPIDLE.aml`
-  2. `Kernel -> Add -> S0ixStandby.kext`
-  3. `Kernel -> Add -> DeepIdleInputWake.kext`
-  Reinicie — o Dell Latitude 7410 volta imediatamente ao ACPI S3 nativo puro (`IOSleepSupported = Yes`).
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
