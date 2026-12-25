@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.4%20(25G429)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.5%20(25G450)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
   <img alt="OpenCore" src="https://img.shields.io/badge/Bootloader-OpenCore-1D1D1F?style=for-the-badge" />
   <img alt="CPU" src="https://img.shields.io/badge/CPU-Intel%20i7--10610U%20(Comet%20Lake--U)-0071C5?style=for-the-badge&logo=intel&logoColor=white" />
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
@@ -64,8 +64,8 @@
 | **Lecteur SD** | Realtek RTS525A PCIe SD Card Reader (`10EC:525A`) | `RealtekCardReader` personnalisée + `RealtekCardReaderFriend` | Pleine Vitesse + PCIe L1.1/L1.2 C-States |
 | **Capteurs / Ventilateur** | Contrôleur Thermique Dell SMM | `SMCDellSensors 1.3.9` personnalisée + `VirtualSMC` | Faible SMI (~75 % moins de SMI) |
 | **Veille / Réveil** | ACPI S3 Natif + S4 Safe Sleep (`HibernateMode = Auto`) | `SSDT-GPRW` + `HibernationFixup` (`PowerTimeoutKernelPanic = False`) | Réveil ~1.08s + S4 Safe Sleep |
-| **VT-d / IOMMU** | Intel VT-d (2× DRHD : `0xFED90000` iGPU + `0xFED91000` PCIe) | `SSDT-DMAR.aml` (sans RMRR) + `DisableIoMapper = False` | `AppleVTD` Natif Actif (0 Fautes) |
-| **macOS Testé** | **macOS Tahoe 26.7.4** (Build `25G429`) | Gardes `MinKernel=25.0.0` / `MaxKernel=25.99.99` | Stable au Quotidien |
+| **VT-d / IOMMU** | Intel VT-d (2× DRHD : `0xFED90000` iGPU + `0xFED91000` PCIe) | `SSDT-DMAR.aml` (`136 o`, `RMRR #1` iGPU conservé) + `DisableIoMapperMapping = True` | `AppleVTD` Natif Actif (0 Fautes) |
+| **macOS Testé** | **macOS Tahoe 26.7.5** (Build `25G450`) | Gardes `MinKernel=25.0.0` / `MaxKernel=25.99.99` | Stable au Quotidien |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -76,12 +76,12 @@
 </p>
 
 - ✅ **Metal, QuickSync & Liquid Glass 60fps** (`WhateverGreen` + `CASyncFix 0.9.0` + `SharedCacheWire 0.1.1`)
-- ✅ **Wi-Fi 6 natif, AirDrop, Handoff, Continuity & Miracast P2P** (`ForbiddenItlwm 0.8.0` + `BTLEAdvFixup 0.9.14`)
+- ✅ **Wi-Fi 6 natif, AirDrop, Handoff, Continuity & Miracast P2P** (`ForbiddenItlwm 0.8.0-alpha.2` + `BTLEAdvFixup 0.9.15`)
 - ✅ **Audio HD 192 kHz MSI/IOC, Dual-ADC ALC295, HDMI post-veille, anti-pop EAPD** (`IOAudioHDA 2.0.0+`)
 - ✅ **Pavé tactile Precision Multi-Touch & Écran tactile direct `ELAN900C`** (`VoodooI2C` + `VoodooI2CHID`)
 - ✅ **Clavier ISO + raccourcis Apple `Fn` (`Insert`/`Menu` → `0x3f`)** (`VoodooPS2`)
 - ✅ **Lecteur SD RTS525A & C-States C8/C10** (`RealtekCardReader` L1SS/CLKREQ fix)
-- ✅ **Intel VT-d natif (`AppleVTD` / IOMMU)** (`SSDT-DMAR.aml` sans RMRR + `DisableIoMapper = False` + `IOAudioHDA` `AppleVTDDeviceMapper` [PR #13](https://github.com/chris1111/IOAudioHDA/pull/13))
+- ✅ **Intel VT-d natif (`AppleVTD` / IOMMU)** (`SSDT-DMAR.aml` `136 o` (`RMRR #1` iGPU) + `DisableIoMapper = False` + `DisableIoMapperMapping = True` + `IOAudioHDA` `AppleVTDDeviceMapper` [PR #13](https://github.com/chris1111/IOAudioHDA/pull/13))
 - ✅ **Veille ACPI S3 native + S4 Safe Sleep** (réveil ~1.08s + audio HDA restauré bit à bit [PR #9](https://github.com/chris1111/IOAudioHDA/pull/9))
 - ⚠️ **DRM Safari (Netflix / Apple TV+)** : limitation matérielle iGPU Intel dans Safari (fonctionne sous Chrome/Firefox via Widevine)
 
@@ -143,13 +143,13 @@ Tous les plugins Lilu utilisent **`LiluAPI::AllowNormal`** et nos kexts IOKit v�
 - **Audio HD (`IOAudioHDA` [PR #9](https://github.com/chris1111/IOAudioHDA/pull/9) · [PR #10](https://github.com/chris1111/IOAudioHDA/pull/10) · [PR #11](https://github.com/chris1111/IOAudioHDA/pull/11) · [PR #12](https://github.com/chris1111/IOAudioHDA/pull/12) · [PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)) :** Interruptions DMA MSI/IOC avec seqlock lock-free, 44.1–192 kHz 16/24-bit + correctif hotplug 24-bit, quirk Dual-ADC Dell ALC295, HDMI post-veille, anti-pop EAPD et debounce 500 ms.
 - **Pavé & Écran tactiles (`VoodooI2C` [PR #604](https://github.com/VoodooI2C/VoodooI2C/pull/604), `VoodooI2CHID` [PR #89](https://github.com/VoodooI2C/VoodooI2CHID/pull/89) · [PR #90](https://github.com/VoodooI2C/VoodooI2CHID/pull/90) · [PR #91](https://github.com/VoodooI2C/VoodooI2CHID/pull/91)) :** APIC matériel direct (`>0x2f`) sans `-vi2c-force-apic` ; `readI2C`/`interruptOccured` via `runAction` ; remplissage à zéro des rapports HID courts jusqu'à `wMaxInputLength - 2` (corrige l'écran tactile ELAN900C `TPL0`) ; balayage de tous les slots tactiles ; correctifs S3/`_PS0`.
 - **Clavier (`VoodooPS2` [PR #70](https://github.com/acidanthera/VoodooPS2/pull/70)) :** Profil ISO (`Insert`/`Menu` → Apple `Fn 0x3f`), combos `Fn+E`, `Fn+Backspace`, `Fn+Flèches`, et 6 correctifs noyau i8042/veille.
-- **Énergie, Graphismes & VT-d :** Correctif L1SS/CLKREQ (`&&` → `||`) dans `RealtekCardReader` ([PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67)) débloquant C8/C10 ; −75 % de SMI dans `SMCDellSensors` ([PR #86](https://github.com/acidanthera/VirtualSMC/pull/86)) ; `CASyncFix` + `SharedCacheWire` ([PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)) ; et **Intel VT-d natif (`AppleVTD`)** via `SSDT-DMAR.aml` (`104 o`, sans RMRR, `DisableIoMapper = False`).
+- **Énergie, Graphismes & VT-d :** Correctif L1SS/CLKREQ (`&&` → `||`) dans `RealtekCardReader` ([PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67)) débloquant C8/C10 ; −75 % de SMI dans `SMCDellSensors` ([PR #86](https://github.com/acidanthera/VirtualSMC/pull/86)) ; `CASyncFix` + `SharedCacheWire` ([PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)) ; et **Intel VT-d natif (`AppleVTD`)** via `SSDT-DMAR.aml` (`136 o`, `RMRR #1` iGPU, `DisableIoMapper = False`, `DisableIoMapperMapping = True`).
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 7. Référence Complète des SSDTs ACPI
 
-`SSDT-DMAR` (`104 o`, sans RMRR pour `AppleVTD`), `SSDT-PLUG`, `SSDT-EC-USBX`, `SSDT-AWAC`, `SSDT-XOSI`, `SSDT-GPI0`, `SSDT-I2C`, `SSDT-PNLF`, `SSDT-SBUS-MCHC`, `SSDT-ALSD`, `SSDT-GPRW`, `SSDT-FixShutdown`, `SSDT-DMAC-XSPI` et `SSDT-XHUB`.
+`SSDT-DMAR` (`136 o`, `RMRR #1` iGPU pour `AppleVTD`), `SSDT-PLUG`, `SSDT-EC-USBX`, `SSDT-AWAC`, `SSDT-XOSI`, `SSDT-GPI0`, `SSDT-I2C`, `SSDT-PNLF`, `SSDT-SBUS-MCHC`, `SSDT-ALSD`, `SSDT-GPRW`, `SSDT-FixShutdown`, `SSDT-DMAC-XSPI` et `SSDT-XHUB`.
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 

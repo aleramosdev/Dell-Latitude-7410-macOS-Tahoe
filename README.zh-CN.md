@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.4%20(25G429)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.5%20(25G450)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
   <img alt="OpenCore" src="https://img.shields.io/badge/Bootloader-OpenCore-1D1D1F?style=for-the-badge" />
   <img alt="CPU" src="https://img.shields.io/badge/CPU-Intel%20i7--10610U%20(Comet%20Lake--U)-0071C5?style=for-the-badge&logo=intel&logoColor=white" />
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
@@ -64,8 +64,8 @@
 | **读卡器** | Realtek RTS525A PCIe SD 读卡器 (`10EC:525A`) | 自定义 `RealtekCardReader` + `RealtekCardReaderFriend` | 全速 + PCIe L1.1/L1.2 C-States |
 | **传感器 / 风扇** | Dell SMM 温度与风扇控制器 | 自定义 `SMCDellSensors 1.3.9` + `VirtualSMC` | 低 SMI 轮询（减少约 75% SMI） |
 | **睡眠 / 唤醒** | 原生 ACPI S3 + S4 安全睡眠 (`HibernateMode = Auto`) | `SSDT-GPRW` + `HibernationFixup` (`PowerTimeoutKernelPanic = False`) | ~1.08s 唤醒 + S4 安全睡眠 |
-| **VT-d / IOMMU** | Intel VT-d (双 DRHD: `0xFED90000` 核显 + `0xFED91000` PCIe) | `SSDT-DMAR.aml`（去除 RMRR）+ `DisableIoMapper = False` | 原生 `AppleVTD` 已启用（0 错误） |
-| **测试系统** | **macOS Tahoe 26.7.4** (Build `25G429`) | `MinKernel=25.0.0` / `MaxKernel=25.99.99` | 日用稳定 |
+| **VT-d / IOMMU** | Intel VT-d (双 DRHD: `0xFED90000` 核显 + `0xFED91000` PCIe) | `SSDT-DMAR.aml`（`136 B`，保留核显 `RMRR #1`）+ `DisableIoMapperMapping = True` | 原生 `AppleVTD` 已启用（0 错误） |
+| **测试系统** | **macOS Tahoe 26.7.5** (Build `25G450`) | `MinKernel=25.0.0` / `MaxKernel=25.99.99` | 日用稳定 |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -76,12 +76,12 @@
 </p>
 
 - ✅ **Metal 加速、QuickSync 与 Liquid Glass 60fps**（`WhateverGreen` + `CASyncFix 0.9.0` + `SharedCacheWire 0.1.1`）
-- ✅ **原生 Wi-Fi 6、隔空投送、接力与 Miracast P2P**（`ForbiddenItlwm 0.8.0` + `BTLEAdvFixup 0.9.14`）
+- ✅ **原生 Wi-Fi 6、隔空投送、接力与 Miracast P2P**（`ForbiddenItlwm 0.8.0-alpha.2` + `BTLEAdvFixup 0.9.15`）
 - ✅ **192 kHz MSI/IOC 高清音频、ALC295 Dual-ADC、唤醒恢复 HDMI、EAPD 防爆音**（`IOAudioHDA 2.0.0+`）
 - ✅ **Precision 触控板多指手势 & ELAN900C 触控屏**（`VoodooI2C` + `VoodooI2CHID`）
 - ✅ **Apple `Fn` 快捷键（`Insert`/`Menu` → `0x3f`）**（`VoodooPS2`）
 - ✅ **SD 读卡器与 CPU 深度节能状态 C8/C10**（`RealtekCardReader` L1SS/CLKREQ 修复）
-- ✅ **原生 Intel VT-d (`AppleVTD` / IOMMU)**（精简 RMRR 的 `SSDT-DMAR.aml` + `DisableIoMapper = False` + `IOAudioHDA` `AppleVTDDeviceMapper` [PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)）
+- ✅ **原生 Intel VT-d (`AppleVTD` / IOMMU)**（`136 B` `SSDT-DMAR.aml`（保留核显 `RMRR #1`）+ `DisableIoMapper = False` + `DisableIoMapperMapping = True` + `IOAudioHDA` `AppleVTDDeviceMapper` [PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)）
 - ✅ **原生 ACPI S3 + S4 安全睡眠**（~1.08s 唤醒 + 唤醒后 HDA 寄存器逐位一致 [PR #9](https://github.com/chris1111/IOAudioHDA/pull/9)）
 - ⚠️ **Safari DRM (Netflix / Apple TV+)**：Intel 核显限制（Chrome/Firefox 通过 Widevine 正常播放）
 
@@ -143,13 +143,13 @@ revpatch=sbvmm darkwake=0
 - **高清音频（`IOAudioHDA` [PR #9](https://github.com/chris1111/IOAudioHDA/pull/9) · [PR #10](https://github.com/chris1111/IOAudioHDA/pull/10) · [PR #11](https://github.com/chris1111/IOAudioHDA/pull/11) · [PR #12](https://github.com/chris1111/IOAudioHDA/pull/12) · [PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)）：** MSI/IOC DMA 硬件中断与无锁 seqlock，44.1–192 kHz 16/24-bit 与 24-bit 热插拔修复，Dell ALC295 Dual-ADC 适配，唤醒恢复 HDMI，EAPD 防爆音与 500 ms 耳机孔防抖。
 - **触控板与触控屏（`VoodooI2C` [PR #604](https://github.com/VoodooI2C/VoodooI2C/pull/604)、`VoodooI2CHID` [PR #89](https://github.com/VoodooI2C/VoodooI2CHID/pull/89) · [PR #90](https://github.com/VoodooI2C/VoodooI2CHID/pull/90) · [PR #91](https://github.com/VoodooI2C/VoodooI2CHID/pull/91)）：** 无需 `-vi2c-force-apic` 直接启用硬件 APIC (`>0x2f`)；`readI2C`/`interruptOccured` 改用 `runAction`；将短 HID 报告补零至 `wMaxInputLength - 2`（彻底修复 ELAN900C `TPL0` 触控屏）；扫描所有触控槽位；S3/`_PS0` 唤醒修复。
 - **键盘（`VoodooPS2` [PR #70](https://github.com/acidanthera/VoodooPS2/pull/70)）：** ISO 布局配置（`Insert`/`Menu` → Apple `Fn 0x3f`），`Fn+E`/`Fn+Backspace`/`Fn+方向键`，以及 6 项 i8042/睡眠内核稳定性修复。
-- **电源管理、图形与 VT-d：** 修复 `RealtekCardReader` 中反转的 L1SS/CLKREQ 条件（`&&` → `||`，[PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67)）解锁 C8/C10；`SMCDellSensors`（[PR #86](https://github.com/acidanthera/VirtualSMC/pull/86)）减少约 75% SMI 并支持 Tahoe；`CASyncFix` + `SharedCacheWire`（[PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)）修复 Liquid Glass 掉帧与 `bluetoothd` 崩溃；通过 `SSDT-DMAR.aml`（`104 B`，无 RMRR，`DisableIoMapper = False`）启用原生 **Intel VT-d (`AppleVTD`)**。
+- **电源管理、图形与 VT-d：** 修复 `RealtekCardReader` 中反转的 L1SS/CLKREQ 条件（`&&` → `||`，[PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67)）解锁 C8/C10；`SMCDellSensors`（[PR #86](https://github.com/acidanthera/VirtualSMC/pull/86)）减少约 75% SMI 并支持 Tahoe；`CASyncFix` + `SharedCacheWire`（[PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)）修复 Liquid Glass 掉帧与 `bluetoothd` 崩溃；通过 `SSDT-DMAR.aml`（`136 B`，保留核显 `RMRR #1`，`DisableIoMapper = False`，`DisableIoMapperMapping = True`）启用原生 **Intel VT-d (`AppleVTD`)**。
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## 7. 完整 ACPI SSDT 参考
 
-`SSDT-DMAR`（`104 B`，精简 RMRR 用于 `AppleVTD`）、`SSDT-PLUG`、`SSDT-EC-USBX`、`SSDT-AWAC`、`SSDT-XOSI`、`SSDT-GPI0`、`SSDT-I2C`、`SSDT-PNLF`、`SSDT-SBUS-MCHC`、`SSDT-ALSD`、`SSDT-GPRW`、`SSDT-FixShutdown`、`SSDT-DMAC-XSPI` 与 `SSDT-XHUB`。
+`SSDT-DMAR`（`136 B`，保留核显 `RMRR #1` 用于 `AppleVTD`）、`SSDT-PLUG`、`SSDT-EC-USBX`、`SSDT-AWAC`、`SSDT-XOSI`、`SSDT-GPI0`、`SSDT-I2C`、`SSDT-PNLF`、`SSDT-SBUS-MCHC`、`SSDT-ALSD`、`SSDT-GPRW`、`SSDT-FixShutdown`、`SSDT-DMAC-XSPI` 与 `SSDT-XHUB`。
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 

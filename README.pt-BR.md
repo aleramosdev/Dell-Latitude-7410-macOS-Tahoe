@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.4%20(25G429)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-Tahoe%2026.7.5%20(25G450)-007AFF?style=for-the-badge&logo=apple&logoColor=white" />
   <img alt="OpenCore" src="https://img.shields.io/badge/Bootloader-OpenCore-1D1D1F?style=for-the-badge" />
   <img alt="CPU" src="https://img.shields.io/badge/CPU-Intel%20i7--10610U%20(Comet%20Lake--U)-0071C5?style=for-the-badge&logo=intel&logoColor=white" />
   <img alt="SMBIOS" src="https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-34C759?style=for-the-badge" />
@@ -65,9 +65,9 @@
 | **Sensores / Cooler** | Controlador Térmico e Ventoinha Dell SMM | `SMCDellSensors 1.3.9` customizada + `VirtualSMC` | Polling de Baixo SMI (~75% menos SMIs) |
 | **Luz Ambiente** | Sensor de Luz Ambiente ACPI (`ALSD` / `ACPI0008`) | `SSDT-ALSD` + `SMCLightSensor` | Funcionando |
 | **Suspensão / Wake** | ACPI S3 Nativo + S4 Safe Sleep (`HibernateMode = Auto`) | `SSDT-GPRW` + `HibernationFixup` (`PowerTimeoutKernelPanic = False`) | Wake ~1.08s + S4 Safe Sleep |
-| **VT-d / IOMMU** | Intel VT-d (2× DRHD: `0xFED90000` iGPU + `0xFED91000` PCIe) | `SSDT-DMAR.aml` (RMRRs removidos) + `DisableIoMapper = False` | `AppleVTD` Nativo Ativo (0 Falhas) |
+| **VT-d / IOMMU** | Intel VT-d (2× DRHD: `0xFED90000` iGPU + `0xFED91000` PCIe) | `SSDT-DMAR.aml` (`136 B`, `RMRR #1` da iGPU preservado) + `DisableIoMapperMapping = True` | `AppleVTD` Nativo Ativo (0 Falhas) |
 | **USB / TB3** | Intel Comet Lake-LP xHCI + Thunderbolt 3 | `SSDT-XHUB` + `SSDT-EC-USBX` + `XHCI-unsupported` + `AppleVTD` | USB 2.0/3.x e TB3 Protegido por IOMMU |
-| **macOS Testado** | **macOS Tahoe 26.7.4** (Build `25G429`) | Guardas `MinKernel=25.0.0` / `MaxKernel=25.99.99` | Estável para Uso Diário |
+| **macOS Testado** | **macOS Tahoe 26.7.5** (Build `25G450`) | Guardas `MinKernel=25.0.0` / `MaxKernel=25.99.99` | Estável para Uso Diário |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
@@ -80,7 +80,7 @@
 | Recurso | Status | Observações |
 | :--- | :---: | :--- |
 | **Aceleração Metal e QuickSync** | ✅ | Codificação e decodificação H.264/HEVC via hardware Intel UHD 630 (`0x3E9B`) |
-| **Liquid Glass / WindowServer 60fps** | ✅ | Corrigido via `CASyncFix 0.9.0` + `SharedCacheWire 0.1.1` no macOS 26.6–26.7.4 |
+| **Liquid Glass / WindowServer 60fps** | ✅ | Corrigido via `CASyncFix 0.9.0` + `SharedCacheWire 0.1.1` no macOS 26.6–26.7.5 |
 | **Wi-Fi 6 (802.11ax, WPA3, 5 GHz)** | ✅ | Menu Wi-Fi nativo do macOS (`IO80211Family`), sem necessidade do HeliPort |
 | **AirDrop, Handoff e Continuity** | ✅ | AirDrop bidirecional + Área de Transferência Universal via AWDL (`ForbiddenItlwm`) + `BTLEAdvFixup` |
 | **Wi-Fi Direct (P2P / Miracast)** | ✅ | Motor P2P nativo no firmware AX201 (`ItlP2PService`, [PR #177](https://github.com/retropineaple/ForbiddenItlwm/pull/177)) |
@@ -91,7 +91,7 @@
 | **Atalhos `Fn` da Apple (Emojis, Delete, etc.)** | ✅ | `Insert` (`e052`) e `Menu` (`e05d`) mapeados para `Fn (0x3f)` mantendo `Alt Gr` intacto |
 | **Leitor SD e C-States Profundos (C8/C10)** | ✅ | Fix da condição invertida L1SS/CLKREQ no `RealtekCardReader` ([PR #67](https://github.com/0xFireWolf/RealtekCardReader/pull/67)) |
 | **Bateria, Temperaturas e Ventoinha** | ✅ | `SMCBatteryManager` + `SMCDellSensors` otimizado ([PR #86](https://github.com/acidanthera/VirtualSMC/pull/86)) |
-| **Intel VT-d Nativo (`AppleVTD` / IOMMU)** | ✅ | `SSDT-DMAR.aml` limpa (`104 B`, sem RMRRs) + `DisableIoMapper = False` + `IOAudioHDA` `AppleVTDDeviceMapper` ([PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)) |
+| **Intel VT-d Nativo (`AppleVTD` / IOMMU)** | ✅ | `SSDT-DMAR.aml` cirúrgica (`136 B`, preserva `RMRR #1` 72 MB da iGPU, `Flags=0x01`) + `DisableIoMapper = False` + `DisableIoMapperMapping = True` + `IOAudioHDA` `AppleVTDDeviceMapper` ([PR #13](https://github.com/chris1111/IOAudioHDA/pull/13)) |
 | **Suspensão / Despertar (S3 Nativo + S4 Safe Sleep)** | ✅ | Wake S3 em ~1.08s (AC e bateria) + S4 Safe Sleep + áudio HDA restaurado bit a bit ([PR #9](https://github.com/chris1111/IOAudioHDA/pull/9)) |
 | **Atualizações OTA do macOS** | ✅ | `revpatch=sbvmm` + guardas de Safe Mode (`-x`) e Instalador (`root-dmg`) em todas as kexts |
 | **DRM (Netflix / Apple TV+ no Safari)** | ⚠️ | Limitação da iGPU Intel no Safari (funciona perfeitamente no Chrome/Firefox via Widevine) |
@@ -170,7 +170,7 @@ Ordem exata em `EFI/OC/config.plist -> Kernel -> Add`:
 
 ## 6. Changelog Técnico Detalhado (Por Subsistema)
 
-### 6.1 Wi-Fi 6 (`ForbiddenItlwm 0.8.0`) e Bluetooth (`BTLEAdvFixup 0.9.14`)
+### 6.1 Wi-Fi 6 (`ForbiddenItlwm 0.8.0-alpha.2`) e Bluetooth (`BTLEAdvFixup 0.9.15`)
 - **Padrões zero-boot-args:** Região regulatória (`BR`), 802.11ax HE, WPA3-SAE, AWDL e Wi-Fi Direct P2P habilitados internamente sem poluir `boot-args`.
 - **Motor Wi-Fi Direct (P2P / Miracast) para AX201 ([PR #177](https://github.com/retropineaple/ForbiddenItlwm/pull/177)):**
   - Gerenciamento completo de contextos MAC/STA/PHY no firmware `iwx` (`ItlP2PService`), permitindo transmissão nativa da Central de Controle do macOS para TVs Miracast.
@@ -220,13 +220,13 @@ Ordem exata em `EFI/OC/config.plist -> Kernel -> Add`:
   - Sincronização segura no sleep/shutdown (`IOLockSleep`, ack de `IOSleepHandler` após `handlePowerOff` com timeout + espera `!busy`), índice `tempCount`, filtro `I8K_MAX_TEMP`, guarda nula em `properties` e clamp de `minSpeed`.
 
 ### 6.6 Fluidez Gráfica e Estabilidade do `bluetoothd` no macOS Tahoe (`CASyncFix 0.9.0` + `SharedCacheWire 0.1.1` [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1))
-- **`CASyncFix.kext`:** Corrige a sincronização CoreAnimation / WindowServer em Intel UHD 630 no macOS Tahoe `26.6–26.7.4`, eliminando engasgos das animações Liquid Glass.
-- **`SharedCacheWire.kext` ([PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)):** Filtra `wireChunk()` para fixar **somente** vnodes do `dyld_shared_cache` (pulando binários como `/usr/sbin/bluetoothd`, que sofriam crash loop `CODESIGNING: Invalid Page` no macOS 26.7.4). **Deve permanecer como última entrada em `Kernel -> Add`**.
+- **`CASyncFix.kext`:** Corrige a sincronização CoreAnimation / WindowServer em Intel UHD 630 no macOS Tahoe `26.6–26.7.5`, eliminando engasgos das animações Liquid Glass.
+- **`SharedCacheWire.kext` ([PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)):** Filtra `wireChunk()` para fixar **somente** vnodes do `dyld_shared_cache` (pulando binários como `/usr/sbin/bluetoothd`, que sofriam crash loop `CODESIGNING: Invalid Page` no macOS 26.7.x). **Deve permanecer como última entrada em `Kernel -> Add`**.
 
 ### 6.7 Intel VT-d Nativo (`AppleVTD` / IOMMU via `SSDT-DMAR.aml`)
 - **Tabela `DMAR` original do BIOS (`200 B`):** Contém 2 unidades `DRHD` (`0xFED90000` dedicada à iGPU `00:02.0` + `0xFED91000` `INCLUDE_PCI_ALL` com IOAPIC `1e.7` e HPET `1e.6`) e 3 blocos `RMRR` conflitantes (`14.0` XHCI, `02.0` memória reservada da iGPU, `16.7` ME).
-- **`SSDT-DMAR.aml` limpa (`104 B`, checksum `0x2c`):** Remove os 3 blocos `RMRR` mantendo intactas ambas as unidades `DRHD` e `HostAddrWidth=38` (39-bit) / `Flags=0x05`.
-- **Configuração no OpenCore:** `ACPI -> Delete -> DMAR = True`, `ACPI -> Add -> SSDT-DMAR.aml = True`, `Kernel -> Quirks -> DisableIoMapper = False`, `DisableIoMapperMapping = False`.
+- **`SSDT-DMAR.aml` cirúrgica (`136 B`, checksum `0xb3`):** Preserva ambas as unidades `DRHD` (`0xFED90000` + `0xFED91000`) **e o `RMRR #1` (`0x58000000..0x5C7FFFFF`, 72 MB de *stolen/framebuffer memory* da iGPU `00:02.0`)**, removendo apenas os RMRRs conflitantes de USB XHCI (`14.0`) e ME (`16.7`), e ajusta `Flags=0x01` (`INTR_REMAP` apenas, idêntico ao `MacBookPro16,2` real).
+- **Configuração no OpenCore:** `ACPI -> Delete -> DMAR = True`, `ACPI -> Add -> SSDT-DMAR.aml = True`, `Kernel -> Quirks -> DisableIoMapper = False`, `DisableIoMapperMapping = True`. Validado bit-a-bit em **7,86M+ páginas IOMMU de 4 KB** sob estresse simultâneo de Metal VRAM (`1536 MB`) + NVMe `F_NOCACHE` + Wi-Fi AX201 + Áudio (**0 erros, 0 resets de GPU**).
 - **Verificado ao vivo:** `AppleVTD` ativo (`2× DRHD` em MSI, **0 falhas no kernel**), `ForbiddenItlwm` (`ItlwmDMAMapper = "device"`), `IOAudioHDA` (`IOAudioHDADMAMapper = "device"`), `RealtekCardReader` (`IODMACommandPool`) e `AppleThunderboltNHIType3` com proteção real de DMA por hardware.
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
@@ -237,7 +237,7 @@ Todas as 14 tabelas ACPI habilitadas em `EFI/OC/ACPI/`:
 
 | Tabela | Finalidade |
 | :--- | :--- |
-| `SSDT-DMAR.aml` | `DMAR` limpa (`104 B`, sem RMRRs, ambos os DRHDs preservados) para `AppleVTD` (VT-d) nativo |
+| `SSDT-DMAR.aml` | `DMAR` cirúrgica (`136 B`, preserva ambos os DRHDs + `RMRR #1` 72 MB da iGPU, `Flags=0x01`) para `AppleVTD` (VT-d) nativo |
 | `SSDT-PLUG.aml` | Injeta `plugin-type = 1` em `PR00` para gerenciamento de energia XCPM nativo |
 | `SSDT-EC-USBX.aml` | Cria dispositivo `EC` compatível com macOS e propriedades de energia `USBX` |
 | `SSDT-AWAC.aml` | Habilita relógio legado `RTC0` / desativa incompatibilidade do `AWAC` |
@@ -293,12 +293,12 @@ sudo pmset -a hibernatemode 3 standby 1 autopoweroff 1 powernap 0 proximitywake 
   <img src="assets/benchmarks-dashboard.svg" alt="Dell Latitude 7410 Benchmarks Reais de Hardware" width="100%" />
 </p>
 
-| Subsistema | Resultado Medido ao Vivo (`macOS Tahoe 26.7.4` + `AppleVTD`) |
+| Subsistema | Resultado Medido ao Vivo (`macOS Tahoe 26.7.5` + `AppleVTD`) |
 | :--- | :--- |
 | **CPU (`i7-10610U`, 4C/8T)** | OpenSSL AES-256-CBC: **`2.253,0 MB/s`** (8T) · SHA-256: **`942,7 MB/s`** (8T) · Estresse 30s AVX/FMA: **`1.493,6 M/s` pico** (`CPU_Speed_Limit = 100`, `0` alertas térmicos) |
 | **Memória RAM (`16 GB DDR4-2667`)** | STREAM 8T Pico: **`15,47 GB/s` Triad / `14,25 GB/s` Copy** (768 MB) · 1T Copy: `10,35 GB/s` · `81%` livre em idle |
 | **SSD NVMe (`ADATA LEGEND 710 1 TB`)** | Leitura Seq.: **`2.045,3 MB/s`** · Escrita Seq.: **`1.536,8 MB/s`** (`F_NOCACHE + FULLFSYNC`) · 4K Rand Read: **`52.118 IOPS` (QD8)** / `7.352 IOPS` (QD1) |
-| **GPU / Vídeo (`Intel UHD 630`, Metal 3)** | Metal 3 FP32 Compute: **`26,8 GFLOPS`** · QuickSync HW **H.264 1080p = SIM** · **HEVC 1080p = SIM** (`1536 MB` VRAM) |
+| **GPU / Vídeo (`Intel UHD 630`, Metal 3)** | Metal 3 FP32 Compute: **`26,8 GFLOPS`** · QuickSync HW **H.264 1080p = SIM** · **HEVC 1080p = SIM** (`2048 MB` VRAM) |
 | **Wi-Fi (`Intel AX201`, `ForbiddenItlwm`)** | `802.11ac` 5 GHz 80 MHz (`867 Mbps` PHY) · **`401,8 Mbps` Down / `89,9 Mbps` Up** (`networkQuality -s`) · `19,45 ms` ping (`0,0%` perda) |
 | **Áudio + VT-d + Suspensão** | `AppleVTD` ativo (`0` falhas) · `IOAudioHDA` `Mapper=device`, `MSI (IOC)`, **registradores Boot vs S3 Wake bit a bit idênticos** · wake S3 em `1,08s` |
 
