@@ -91,7 +91,7 @@
 
 ```mermaid
 flowchart LR
-    OC["OpenCore"] --> ACPI["14 SSDTs ACPI<br/>(DMAR, PLUG, EC-USBX, I2C, XHUB)"]
+    OC["OpenCore"] --> ACPI["15 SSDTs ACPI<br/>(DMAR, TB3, PLUG, EC-USBX, I2C, XHUB)"]
     ACPI --> LILU["[00] Lilu.kext"]
     LILU --> SMC["[01-08] CPUFriend & VirtualSMC<br/>(+ SMCDellSensors Custom)"]
     SMC --> GFX["[09-10] WhateverGreen<br/>+ CASyncFix (Tahoe)"]

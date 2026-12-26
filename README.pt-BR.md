@@ -66,7 +66,7 @@
 | **Luz Ambiente** | Sensor de Luz Ambiente ACPI (`ALSD` / `ACPI0008`) | `SSDT-ALSD` + `SMCLightSensor` | Funcionando |
 | **Suspensão / Wake** | ACPI S3 Nativo + S4 Safe Sleep (`HibernateMode = Auto`) | `SSDT-GPRW` + `HibernationFixup` (`PowerTimeoutKernelPanic = False`) | Wake ~1.08s + S4 Safe Sleep |
 | **VT-d / IOMMU** | Intel VT-d (2× DRHD: `0xFED90000` iGPU + `0xFED91000` PCIe) | `SSDT-DMAR.aml` (`136 B`, `RMRR #1` da iGPU preservado) + `DisableIoMapperMapping = True` | `AppleVTD` Nativo Ativo (0 Falhas) |
-| **USB / TB3** | Intel Comet Lake-LP xHCI + Thunderbolt 3 | `SSDT-XHUB` + `SSDT-EC-USBX` + `XHCI-unsupported` + `AppleVTD` | USB 2.0/3.x e TB3 Protegido por IOMMU |
+| **USB / TB3** | Intel Comet Lake-LP xHCI + Intel JHL7540 Titan Ridge TB3 | `SSDT-XHUB` + `SSDT-EC-USBX` + `SSDT-TB3-TitanRidge` + `DeviceProperties` `RP05`/`PXSX` + `AppleVTD` | USB 2.0/3.x Mapeado e TB3 Nativo (`AppleThunderboltNHIType3`, Hot-Plug USB-C Validado) |
 | **macOS Testado** | **macOS Tahoe 26.7.5** (Build `25G450`) | Guardas `MinKernel=25.0.0` / `MaxKernel=25.99.99` | Estável para Uso Diário |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
@@ -102,7 +102,7 @@
 
 ```mermaid
 flowchart LR
-    OC["Bootloader OpenCore"] --> ACPI["14 SSDTs ACPI<br/>(DMAR, PLUG, EC-USBX, I2C, XHUB)"]
+    OC["Bootloader OpenCore"] --> ACPI["15 SSDTs ACPI<br/>(DMAR, TB3, PLUG, EC-USBX, I2C, XHUB)"]
     ACPI --> LILU["[00] Lilu.kext"]
     LILU --> SMC["[01-08] CPUFriend & VirtualSMC<br/>(+ SMCDellSensors Custom)"]
     SMC --> GFX["[09-10] WhateverGreen<br/>+ CASyncFix (Tahoe)"]
@@ -233,7 +233,7 @@ Ordem exata em `EFI/OC/config.plist -> Kernel -> Add`:
 
 ## 7. Referência Completa de SSDTs ACPI
 
-Todas as 14 tabelas ACPI habilitadas em `EFI/OC/ACPI/`:
+Todas as 15 tabelas ACPI habilitadas em `EFI/OC/ACPI/`:
 
 | Tabela | Finalidade |
 | :--- | :--- |
@@ -251,6 +251,7 @@ Todas as 14 tabelas ACPI habilitadas em `EFI/OC/ACPI/`:
 | `SSDT-FixShutdown.aml` | Garante desligamento limpo sem reiniciar o notebook ao desligar |
 | `SSDT-DMAC-XSPI.aml` | Alinha propriedades do controlador DMA e SPI para Comet Lake-LP |
 | `SSDT-XHUB.aml` | Mapeamento completo das portas USB 2.0 / 3.x / Type-C do Dell Latitude 7410 |
+| `SSDT-TB3-TitanRidge.aml` | Topologia ACPI do Thunderbolt 3 Intel JHL7540 Titan Ridge (`601 B`, protegido por `_OSI("Darwin")`: `RP05.PXSX` → `DSB0/NHI0`, `DSB1`, `DSB4`; combinado com `DeviceProperties` em `RP05`/`PXSX`, 0 colisões ACPI) |
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
