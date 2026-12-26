@@ -80,7 +80,7 @@
 | Recurso | Status | Observações |
 | :--- | :---: | :--- |
 | **Aceleração Metal e QuickSync** | ✅ | Codificação e decodificação H.264/HEVC via hardware Intel UHD 630 (`0x3E9B`) |
-| **Liquid Glass / WindowServer 60fps** | ✅ | Corrigido via `CASyncFix 0.9.0` + `SharedCacheWire 0.1.1` no macOS 26.6–26.7.5 |
+| **Liquid Glass / WindowServer 60fps** | ✅ | `CASyncFix 0.9.1` (perfil SkyLight `26.7.5 / 25G450`) + `WhateverGreen 1.7.2 + PR #131` (Comet Lake Force Wake) + `igfxfw=2` + `rps-control` + `SharedCacheWire 0.1.1` |
 | **Wi-Fi 6 (802.11ax, WPA3, 5 GHz)** | ✅ | Menu Wi-Fi nativo do macOS (`IO80211Family`), sem necessidade do HeliPort |
 | **AirDrop, Handoff e Continuity** | ✅ | AirDrop bidirecional + Área de Transferência Universal via AWDL (`ForbiddenItlwm`) + `BTLEAdvFixup` |
 | **Wi-Fi Direct (P2P / Miracast)** | ✅ | Motor P2P nativo no firmware AX201 (`ItlP2PService`, [PR #177](https://github.com/retropineaple/ForbiddenItlwm/pull/177)) |
@@ -308,7 +308,7 @@ sudo pmset -a hibernatemode 3 standby 1 autopoweroff 1 powernap 0 proximitywake 
 | **CPU (`i7-10610U`, 4C/8T)** | OpenSSL AES-256-CBC: **`2.253,0 MB/s`** (8T) · SHA-256: **`942,7 MB/s`** (8T) · Estresse 30s AVX/FMA: **`1.493,6 M/s` pico** (`CPU_Speed_Limit = 100`, `0` alertas térmicos) |
 | **Memória RAM (`16 GB DDR4-2667`)** | STREAM 8T Pico: **`15,47 GB/s` Triad / `14,25 GB/s` Copy** (768 MB) · 1T Copy: `10,35 GB/s` · `81%` livre em idle |
 | **SSD NVMe (`ADATA LEGEND 710 1 TB`)** | Leitura Seq.: **`2.045,3 MB/s`** · Escrita Seq.: **`1.536,8 MB/s`** (`F_NOCACHE + FULLFSYNC`) · 4K Rand Read: **`52.118 IOPS` (QD8)** / `7.352 IOPS` (QD1) |
-| **GPU / Vídeo (`Intel UHD 630`, Metal 3)** | Metal 3 FP32 Compute: **`74,4 GFLOPS`** (`igfxfw=2` GuC) · QuickSync HW **H.264 1080p = SIM** · **HEVC 1080p = SIM** (`2048 MB` VRAM) |
+| **GPU / Vídeo (`Intel UHD 630`, Metal 3)** | Metal 3 FP32 Compute: **`96,4 GFLOPS`** (`igfxfw=2` GuC + `rps-control`) · **Tela Retina Nativa `2.00x` (`1920×1080 HiDPI`)** · QuickSync HW **H.264/HEVC = SIM** (`2048 MB` VRAM) |
 | **Wi-Fi (`Intel AX201`, `ForbiddenItlwm`)** | `802.11ac` 5 GHz 80 MHz (`867 Mbps` PHY) · **`401,8 Mbps` Down / `89,9 Mbps` Up** (`networkQuality -s`) · `19,45 ms` ping (`0,0%` perda) |
 | **Áudio + VT-d + Suspensão** | `AppleVTD` ativo (`0` falhas) · `IOAudioHDA` `Mapper=device`, `MSI (IOC)`, **registradores Boot vs S3 Wake bit a bit idênticos** · wake S3 em `1,08s` |
 

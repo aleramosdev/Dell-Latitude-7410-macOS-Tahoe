@@ -16,7 +16,7 @@ All measurements below were collected live on the real **Dell Latitude 7410** ru
 | **CPU** | Intel Core i7-10610U @ 2.30 GHz Base / 4.90 GHz Turbo (Comet Lake-U, 4 Cores / 8 Threads, XCPM native) |
 | **Memory (RAM)** | 16 GB DDR4 @ 2667 MT/s (`2 × 8 GB` Dual-Channel) |
 | **NVMe SSD** | ADATA LEGEND 710 — `1.02 TB` (`PCIe Gen3 x4`, `8.0 GT/s`, unified single `APFS` container, TRIM enabled) |
-| **GPU / Display** | Intel UHD Graphics 630 (`0x3E9B`, `24 CUs @ 1150 MHz`, **`2048 MB` Dynamic VRAM**, **Metal 3**, `igfxfw=2` Apple GuC, `CASyncFix 0.9.1`, `WhateverGreen 1.7.2 + PR #131`) · `1920 × 1080` eDP |
+| **GPU / Display** | Intel UHD Graphics 630 (`0x3E9B`, `24 CUs @ 1150 MHz`, **`2048 MB` Dynamic VRAM**, **Metal 3**, `igfxfw=2` Apple GuC, `rps-control`, `enable-hdmi20`, `CASyncFix 0.9.1`, `WhateverGreen 1.7.2 + PR #131`) · **Native `1920 × 1080` Retina `2.00x` (`3840 × 2160` HiDPI)** via `AAPL00,override-no-connect` |
 | **Wi-Fi / BT** | Intel Wi-Fi 6 AX201 (`8086:02f0` / `0x4070`, `ForbiddenItlwm 0.8.0-alpha.2`) + Intel BT 5.1 (`8087:0026`, `BTLEAdvFixup 0.9.15`) |
 | **Audio** | Intel Comet Lake-U HDA (`8086:02c8`) + Realtek ALC295 (`0x10ec0295`, `0x1028:09be`) + Intel HDMI (`8086:280b`) via `IOAudioHDA 2.0.0` |
 | **Thunderbolt 3** | Intel JHL7540 Titan Ridge 4C (`8086:15EA`/`15EB`) · `SSDT-TB3-TitanRidge.aml` (`601 B`) + `RP05`/`PXSX` `DeviceProperties` + `AppleThunderboltNHIType3` |
@@ -142,8 +142,9 @@ Measured via native Objective-C **Metal 3** compute shader (`1,048,576` threads 
 
 | Metric | Verified Result |
 | :--- | :--- |
-| **Metal Device** | `Intel(R) UHD Graphics 630` (**Metal 3**, Unified Memory = `YES`, **`2048 MB`** Max Working Set, **`igfxfw=2`** Apple GuC) |
-| **Metal 3 FP32 Compute (`saxpy` FMA64)** | **`74.4 GFLOPS`** (`1.80 ms` per 1M-thread dispatch — **2.78×** faster than `26.8 GFLOPS` pre-GuC) |
+| **Metal Device** | `Intel(R) UHD Graphics 630` (**Metal 3**, Unified Memory = `YES`, **`2048 MB`** Max Working Set, **`igfxfw=2`** Apple GuC + **`rps-control`**) |
+| **Metal 3 FP32 Compute (`saxpy` FMA64)** | **`96.4 GFLOPS`** (`1.39 ms` per 1M-thread dispatch — **3.60×** faster than `26.8 GFLOPS` baseline) |
+| **4K Retina Blit (`60× 3840×2160 BGRA8`, `1.85 GB`)** | **`8.26 ms/frame`** (`3.74 GB/s`, 0 GPU recoveries, 0 bit errors across 512 MB IOMMU DMA) |
 | **VideoToolbox QuickSync H.264 (1080p)** | **`hw_quicksync = YES`** (Hardware Accelerated) |
 | **VideoToolbox QuickSync HEVC / H.265 (1080p)** | **`hw_quicksync = YES`** (Hardware Accelerated) |
 | **Internal eDP Panel** | `1920 × 1080` FHD + native `PNLF` brightness + `CASyncFix` Liquid Glass smoothness |
