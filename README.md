@@ -294,6 +294,15 @@ sudo pmset -a hibernatemode 3 standby 1 autopoweroff 1 powernap 0 proximitywake 
   <img src="assets/benchmarks-dashboard.svg" alt="Dell Latitude 7410 Live Hardware Benchmarks Dashboard" width="100%" />
 </p>
 
+### Official Geekbench 7.1.2 Verified Results (macOS Tahoe `26.7.5`, `25G450`)
+
+| Test | Score | Official Verified Link |
+| :--- | :---: | :--- |
+| **CPU Single-Core** (`i7-10610U`) | **`1,354`** | [browser.geekbench.com/v7/cpu/1182548](https://browser.geekbench.com/v7/cpu/1182548) |
+| **CPU Multi-Core** (`i7-10610U`, 4C/8T) | **`3,389`** | [browser.geekbench.com/v7/cpu/1182548](https://browser.geekbench.com/v7/cpu/1182548) |
+| **GPU Metal** (`UHD 630`, `2048 MB` VRAM) | **`4,514`** | [browser.geekbench.com/v7/gpu/547188](https://browser.geekbench.com/v7/gpu/547188) |
+| **GPU OpenCL** (`UHD 630`, `24 CUs @ 1150 MHz`) | **`3,413`** | [browser.geekbench.com/v7/gpu/547209](https://browser.geekbench.com/v7/gpu/547209) |
+
 | Subsystem | Measured Live Result (`macOS Tahoe 26.7.5` + `AppleVTD`) |
 | :--- | :--- |
 | **CPU (`i7-10610U`, 4C/8T)** | OpenSSL AES-256-CBC: **`2,253.0 MB/s`** (8T) · SHA-256: **`942.7 MB/s`** (8T) · 30s AVX/FMA Stress: **`1,493.6 M/s` peak** (`CPU_Speed_Limit = 100`, `0` thermal warnings) |

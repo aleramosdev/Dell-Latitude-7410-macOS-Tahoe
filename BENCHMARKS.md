@@ -4,7 +4,7 @@
   <img src="assets/benchmarks-dashboard.svg" alt="Dell Latitude 7410 Live Benchmarks Dashboard" width="100%" />
 </p>
 
-All measurements below were collected live on the real **Dell Latitude 7410** running **macOS Tahoe 26.7.4 (`Build 25G429`)** with **OpenCore 1.0.9 (`REL-109-2026-12-03`)**, **Native Intel VT-d (`AppleVTD`) enabled**, and the exact **`v1.0.2`** EFI published in [GitHub Releases](../../releases).
+All measurements below were collected live on the real **Dell Latitude 7410** running **macOS Tahoe 26.7.5 (`Build 25G450`)** with **OpenCore 1.0.9 (`REL-109-2026-12-03`)**, **Native Intel VT-d (`AppleVTD`) enabled**, and the EFI published in [GitHub Releases](../../releases).
 
 ---
 
@@ -13,18 +13,71 @@ All measurements below were collected live on the real **Dell Latitude 7410** ru
 | Component | Exact Verified Hardware / Software |
 | :--- | :--- |
 | **Laptop** | Dell Latitude 7410 (`MacBookPro16,2` SMBIOS) |
-| **CPU** | Intel Core i7-10610U @ 1.80 GHz (Comet Lake-U, 4 Cores / 8 Threads, XCPM native) |
-| **Memory (RAM)** | 16 GB DDR4 @ 2667 MHz (`2 × 8 GB` Dual-Channel) |
-| **NVMe SSD** | ADATA LEGEND 710 — `1.02 TB` (`PCIe Gen3 x4`, `8.0 GT/s`, unified single `APFS` container) |
-| **GPU / Display** | Intel UHD Graphics 630 (`0x3E9B`, `1536 MB` Dynamic VRAM, **Metal 3**) · `1920 × 1080` eDP |
-| **Wi-Fi / BT** | Intel Wi-Fi 6 AX201 (`8086:02f0` / `0x4070`, `ForbiddenItlwm`) + Intel BT 5.1 (`8087:0026`, `BTLEAdvFixup`) |
-| **Audio** | Intel Comet Lake-U HDA (`8086:02c8`) + Realtek ALC295 (`0x10ec0295`, `0x1028:09be`) + Intel HDMI (`8086:280b`) via `IOAudioHDA 2.0.0+` |
-| **IOMMU / VT-d** | **Native `AppleVTD` Active** (`SSDT-DMAR.aml` `104 B`, RMRRs stripped, `DisableIoMapper = False`, `DisableIoMapperMapping = False`) |
-| **macOS / OpenCore** | **macOS Tahoe 26.7.4** (`25G429`) · **OpenCore 1.0.9** (`REL-109-2026-12-03`) · `boot-args: revpatch=sbvmm darkwake=0` |
+| **CPU** | Intel Core i7-10610U @ 2.30 GHz Base / 4.90 GHz Turbo (Comet Lake-U, 4 Cores / 8 Threads, XCPM native) |
+| **Memory (RAM)** | 16 GB DDR4 @ 2667 MT/s (`2 × 8 GB` Dual-Channel) |
+| **NVMe SSD** | ADATA LEGEND 710 — `1.02 TB` (`PCIe Gen3 x4`, `8.0 GT/s`, unified single `APFS` container, TRIM enabled) |
+| **GPU / Display** | Intel UHD Graphics 630 (`0x3E9B`, `24 CUs @ 1150 MHz`, **`2048 MB` Dynamic VRAM**, **Metal 3**, `igfxfw=2` Apple GuC, `CASyncFix 0.9.1`, `WhateverGreen 1.7.2 + PR #131`) · `1920 × 1080` eDP |
+| **Wi-Fi / BT** | Intel Wi-Fi 6 AX201 (`8086:02f0` / `0x4070`, `ForbiddenItlwm 0.8.0-alpha.2`) + Intel BT 5.1 (`8087:0026`, `BTLEAdvFixup 0.9.15`) |
+| **Audio** | Intel Comet Lake-U HDA (`8086:02c8`) + Realtek ALC295 (`0x10ec0295`, `0x1028:09be`) + Intel HDMI (`8086:280b`) via `IOAudioHDA 2.0.0` |
+| **Thunderbolt 3** | Intel JHL7540 Titan Ridge 4C (`8086:15EA`/`15EB`) · `SSDT-TB3-TitanRidge.aml` (`601 B`) + `RP05`/`PXSX` `DeviceProperties` + `AppleThunderboltNHIType3` |
+| **IOMMU / VT-d** | **Native `AppleVTD` Active** (`SSDT-DMAR.aml` `136 B`, iGPU `RMRR #1` 72 MB preserved, `Flags=0x01`, `DisableIoMapper = False`, `DisableIoMapperMapping = True`) |
+| **macOS / OpenCore** | **macOS Tahoe 26.7.5** (`25G450`) · **OpenCore 1.0.9** (`REL-109-2026-12-03`) · `boot-args: revpatch=sbvmm darkwake=0` |
 
 ---
 
-## 2. CPU Benchmarks (`Intel Core i7-10610U`, 4C / 8T)
+## 2. Official Geekbench 7.1.2 Benchmarks (Verified Online Results)
+
+All three official **Geekbench 7.1.2 for macOS AVX2** runs were uploaded directly from this **Dell Latitude 7410** running **macOS Tahoe 26.7.5 (`25G450`)** on December 26, 2026:
+
+| Benchmark | Score | Hardware / API | Official Verified Link |
+| :--- | :---: | :--- | :--- |
+| **Geekbench 7 CPU — Single-Core** | **`1,354`** | Intel Core i7-10610U (4C/8T, AVX2/FMA3/AES-NI) | [browser.geekbench.com/v7/cpu/1182548](https://browser.geekbench.com/v7/cpu/1182548) |
+| **Geekbench 7 CPU — Multi-Core** | **`3,389`** | Intel Core i7-10610U (`2.50×` 15W U-series scaling) | [browser.geekbench.com/v7/cpu/1182548](https://browser.geekbench.com/v7/cpu/1182548) |
+| **Geekbench 7 GPU — Metal** | **`4,514`** | Intel UHD Graphics 630 (`2.00 GB` VRAM, Metal 3) | [browser.geekbench.com/v7/gpu/547188](https://browser.geekbench.com/v7/gpu/547188) |
+| **Geekbench 7 GPU — OpenCL** | **`3,413`** | Intel UHD Graphics 630 (`24 CUs @ 1150 MHz`, `2.00 GB`) | [browser.geekbench.com/v7/gpu/547209](https://browser.geekbench.com/v7/gpu/547209) |
+
+### Geekbench 7.1.2 — CPU Sub-Scores (`#1182548`)
+
+| Workload | Single-Core | Multi-Core |
+| :--- | ---: | ---: |
+| **Navigation** | `1,863` (`10.3 routes/sec`) | — |
+| **Ray Tracer** | `1,563` (`438.9 Ksamples/sec`) | **`5,056`** (`1.42 Msamples/sec`) |
+| **Structure from Motion** | `1,559` (`28.2 Kpixels/sec`) | — |
+| **Video Player** | `1,478` (`156.2 FPS`) | — |
+| **Audio Encoder** | `1,460` (`2.03 Msamples/sec`) | — |
+| **PDF Viewer** | `1,435` (`64.4 Mpixels/sec`) | — |
+| **Video Encoder** | `1,391` (`50.6 FPS`) | — |
+| **Photo Editor** | `1,380` (`25.4 images/sec`) | `2,868` (`52.7 images/sec`) |
+| **Game Physics** | `1,374` (`55.6 FPS`) | — |
+| **Clang** | `1,312` (`7.10 Klines/sec`) | **`3,820`** (`20.7 Klines/sec`) |
+| **File Compression** | `1,228` (`174.7 MB/sec`) | `3,374` (`480.1 MB/sec`) |
+| **Text Processing** | `1,210` (`71.4 pages/sec`) | `3,277` (`193.4 pages/sec`) |
+| **HDR** | `1,185` (`71.6 Mpixels/sec`) | `2,501` (`151.1 Mpixels/sec`) |
+| **Asset Compression** | `1,169` (`26.0 MB/sec`) | `3,031` (`67.3 MB/sec`) |
+| **HTML5 Browser** | `1,167` (`14.6 pages/sec`) | — |
+| **Photo Library** | `1,092` (`3.74 images/sec`) | **`3,745`** (`12.8 images/sec`) |
+
+### Geekbench 7.1.2 — GPU Sub-Scores (`Metal #547188` vs. `OpenCL #547209`)
+
+| Workload | Metal (`4,514`) | OpenCL (`3,413`) |
+| :--- | ---: | ---: |
+| **Super Resolution** | **`9,002`** (`16.6 Kimages/sec`) | `4,282` (`7.90 Kimages/sec`) |
+| **Background Blur** | **`7,073`** (`18.3 images/sec`) | `3,866` (`9.98 images/sec`) |
+| **Face Tracking** | **`7,062`** (`8.76 images/sec`) | `2,999` (`3.72 images/sec`) |
+| **Photo Filter** | **`6,203`** (`101.8 pixels/sec`) | `3,078` (`50.5 pixels/sec`) |
+| **RAW** | **`5,678`** (`229.5 Mpixels/sec`) | `3,943` (`159.4 Mpixels/sec`) |
+| **Horizon Detection** | **`5,131`** (`197.8 Mpixels/sec`) | `4,311` (`166.2 Mpixels/sec`) |
+| **Path Tracer** | `3,637` (`6.51 Mpixels/sec`) | **`3,995`** (`7.16 Mpixels/sec`) |
+| **Video Filter** | `3,412` (`924.8 Mpixels/sec`) | `3,159` (`856.4 Mpixels/sec`) |
+| **Feature Matching** | `3,390` (`6.40 Mpixels/sec`) | `2,854` (`5.39 Mpixels/sec`) |
+| **Particle Physics** | `2,237` (`401.1 FPS`) | **`3,127`** (`560.6 FPS`) |
+| **Fluid Simulation** | `2,072` (`30.5 FPS`) | **`2,500`** (`36.8 FPS`) |
+
+> **Key Takeaway:** On Intel UHD 630 (`24 CUs @ 1150 MHz`, `2048 MB` VRAM), **Metal 3 outperforms OpenCL by +32.3%** (`4,514` vs `3,413`), with more than **2× throughput** in *Super Resolution*, *Face Tracking*, and *Photo Filter*.
+
+---
+
+## 3. Low-Level CPU Benchmarks (`Intel Core i7-10610U`, 4C / 8T)
 
 ### OpenSSL 3.6.5 Hardware-Accelerated Crypto (`openssl speed -seconds 2 -multi 8`)
 
@@ -89,8 +142,8 @@ Measured via native Objective-C **Metal 3** compute shader (`1,048,576` threads 
 
 | Metric | Verified Result |
 | :--- | :--- |
-| **Metal Device** | `Intel(R) UHD Graphics 630` (**Metal 3**, Unified Memory = `YES`, `1536 MB` Max Working Set) |
-| **Metal 3 FP32 Compute (`saxpy` FMA64)** | **`26.8 GFLOPS`** (`5.00 ms` per 1M-thread dispatch) |
+| **Metal Device** | `Intel(R) UHD Graphics 630` (**Metal 3**, Unified Memory = `YES`, **`2048 MB`** Max Working Set, **`igfxfw=2`** Apple GuC) |
+| **Metal 3 FP32 Compute (`saxpy` FMA64)** | **`74.4 GFLOPS`** (`1.80 ms` per 1M-thread dispatch — **2.78×** faster than `26.8 GFLOPS` pre-GuC) |
 | **VideoToolbox QuickSync H.264 (1080p)** | **`hw_quicksync = YES`** (Hardware Accelerated) |
 | **VideoToolbox QuickSync HEVC / H.265 (1080p)** | **`hw_quicksync = YES`** (Hardware Accelerated) |
 | **Internal eDP Panel** | `1920 × 1080` FHD + native `PNLF` brightness + `CASyncFix` Liquid Glass smoothness |

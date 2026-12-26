@@ -294,12 +294,21 @@ sudo pmset -a hibernatemode 3 standby 1 autopoweroff 1 powernap 0 proximitywake 
   <img src="assets/benchmarks-dashboard.svg" alt="Dell Latitude 7410 Benchmarks Reais de Hardware" width="100%" />
 </p>
 
+### Resultados Oficiais Verificados — Geekbench 7.1.2 (macOS Tahoe `26.7.5`, `25G450`)
+
+| Teste | Pontuação | Link Oficial Verificado |
+| :--- | :---: | :--- |
+| **CPU Single-Core** (`i7-10610U`) | **`1.354`** | [browser.geekbench.com/v7/cpu/1182548](https://browser.geekbench.com/v7/cpu/1182548) |
+| **CPU Multi-Core** (`i7-10610U`, 4C/8T) | **`3.389`** | [browser.geekbench.com/v7/cpu/1182548](https://browser.geekbench.com/v7/cpu/1182548) |
+| **GPU Metal** (`UHD 630`, `2048 MB` VRAM) | **`4.514`** | [browser.geekbench.com/v7/gpu/547188](https://browser.geekbench.com/v7/gpu/547188) |
+| **GPU OpenCL** (`UHD 630`, `24 CUs @ 1150 MHz`) | **`3.413`** | [browser.geekbench.com/v7/gpu/547209](https://browser.geekbench.com/v7/gpu/547209) |
+
 | Subsistema | Resultado Medido ao Vivo (`macOS Tahoe 26.7.5` + `AppleVTD`) |
 | :--- | :--- |
 | **CPU (`i7-10610U`, 4C/8T)** | OpenSSL AES-256-CBC: **`2.253,0 MB/s`** (8T) · SHA-256: **`942,7 MB/s`** (8T) · Estresse 30s AVX/FMA: **`1.493,6 M/s` pico** (`CPU_Speed_Limit = 100`, `0` alertas térmicos) |
 | **Memória RAM (`16 GB DDR4-2667`)** | STREAM 8T Pico: **`15,47 GB/s` Triad / `14,25 GB/s` Copy** (768 MB) · 1T Copy: `10,35 GB/s` · `81%` livre em idle |
 | **SSD NVMe (`ADATA LEGEND 710 1 TB`)** | Leitura Seq.: **`2.045,3 MB/s`** · Escrita Seq.: **`1.536,8 MB/s`** (`F_NOCACHE + FULLFSYNC`) · 4K Rand Read: **`52.118 IOPS` (QD8)** / `7.352 IOPS` (QD1) |
-| **GPU / Vídeo (`Intel UHD 630`, Metal 3)** | Metal 3 FP32 Compute: **`26,8 GFLOPS`** · QuickSync HW **H.264 1080p = SIM** · **HEVC 1080p = SIM** (`2048 MB` VRAM) |
+| **GPU / Vídeo (`Intel UHD 630`, Metal 3)** | Metal 3 FP32 Compute: **`74,4 GFLOPS`** (`igfxfw=2` GuC) · QuickSync HW **H.264 1080p = SIM** · **HEVC 1080p = SIM** (`2048 MB` VRAM) |
 | **Wi-Fi (`Intel AX201`, `ForbiddenItlwm`)** | `802.11ac` 5 GHz 80 MHz (`867 Mbps` PHY) · **`401,8 Mbps` Down / `89,9 Mbps` Up** (`networkQuality -s`) · `19,45 ms` ping (`0,0%` perda) |
 | **Áudio + VT-d + Suspensão** | `AppleVTD` ativo (`0` falhas) · `IOAudioHDA` `Mapper=device`, `MSI (IOC)`, **registradores Boot vs S3 Wake bit a bit idênticos** · wake S3 em `1,08s` |
 
