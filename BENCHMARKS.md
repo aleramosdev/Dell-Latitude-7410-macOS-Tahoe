@@ -16,12 +16,12 @@ All measurements below were collected live on the real **Dell Latitude 7410** ru
 | **CPU** | Intel Core i7-10610U @ 2.30 GHz Base / 4.90 GHz Turbo (Comet Lake-U, 4 Cores / 8 Threads, XCPM native) |
 | **Memory (RAM)** | 16 GB DDR4 @ 2667 MT/s (`2 × 8 GB` Dual-Channel) |
 | **NVMe SSD** | ADATA LEGEND 710 — `1.02 TB` (`PCIe Gen3 x4`, `8.0 GT/s`, unified single `APFS` container, TRIM enabled) |
-| **GPU / Display** | Intel UHD Graphics 630 (`0x3E9B`, `24 CUs @ 1150 MHz`, **`2048 MB` Dynamic VRAM**, **Metal 3**, `igfxfw=2` Apple GuC, `rps-control`, `enable-hdmi20`, `CASyncFix 0.9.1`, `WhateverGreen 1.7.2 + PR #131`) · **Native `1920 × 1080` Retina `2.00x` (`3840 × 2160` HiDPI)** via `AAPL00,override-no-connect` |
+| **GPU / Display** | Intel UHD Graphics 630 (`0x3E9B`, `24 CUs @ 1150 MHz`, **`2048 MB` Dynamic VRAM**, **Metal 3**, `igfxfw=2` Apple GuC, `rps-control`, `enable-hdmi20`, `Skalea v1.0.46`, `CASyncFix 0.9.1`, `WhateverGreen 1.7.2 + PR #131`) · **Native `1:1` Fractional HiDPI (`1.125×`–`1.875×`) + Retina `2.00x` EDID** |
+| **macOS / OpenCore** | **macOS Tahoe 26.7.5** (`25G450`) · **OpenCore 1.0.9** (`REL-109-2026-12-03`) · `boot-args: revpatch=sbvmm darkwake=0 casyncflush=0 casyncfreeze=2` |
 | **Wi-Fi / BT** | Intel Wi-Fi 6 AX201 (`8086:02f0` / `0x4070`, `ForbiddenItlwm 0.8.0-alpha.2`) + Intel BT 5.1 (`8087:0026`, `BTLEAdvFixup 0.9.15`) |
 | **Audio** | Intel Comet Lake-U HDA (`8086:02c8`) + Realtek ALC295 (`0x10ec0295`, `0x1028:09be`) + Intel HDMI (`8086:280b`) via `IOAudioHDA 2.0.0` |
 | **Thunderbolt 3** | Intel JHL7540 Titan Ridge 4C (`8086:15EA`/`15EB`) · `SSDT-TB3-TitanRidge.aml` (`601 B`) + `RP05`/`PXSX` `DeviceProperties` + `AppleThunderboltNHIType3` |
 | **IOMMU / VT-d** | **Native `AppleVTD` Active** (`SSDT-DMAR.aml` `136 B`, iGPU `RMRR #1` 72 MB preserved, `Flags=0x01`, `DisableIoMapper = False`, `DisableIoMapperMapping = True`) |
-| **macOS / OpenCore** | **macOS Tahoe 26.7.5** (`25G450`) · **OpenCore 1.0.9** (`REL-109-2026-12-03`) · `boot-args: revpatch=sbvmm darkwake=0` |
 
 ---
 

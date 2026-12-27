@@ -80,7 +80,7 @@
 | Feature | Status | Notes |
 | :--- | :---: | :--- |
 | **Metal Acceleration & QuickSync** | ✅ | Hardware H.264/HEVC encode & decode via Intel UHD 630 (`0x3E9B`) |
-| **Liquid Glass / WindowServer 60fps** | ✅ | `CASyncFix 0.9.1` (Tahoe `26.7.5 / 25G450` SkyLight profile) + `WhateverGreen 1.7.2 + PR #131` (Comet Lake Force Wake) + `igfxfw=2` + `rps-control` + `SharedCacheWire 0.1.1` |
+| **Liquid Glass / WindowServer 60fps** | ✅ | `Skalea v1.0.46` (`30` patches: 1:1 fractional HiDPI, `QcLayerCull`, `QcBgSub`, `QcMaskEdge`, `AkBaseline`) + `CASyncFix 0.9.1` (`casyncflush=0 casyncfreeze=2`) + `WhateverGreen 1.7.2 + PR #131` + `igfxfw=2` + `rps-control` + `SharedCacheWire 0.1.1` |
 | **Wi-Fi 6 (802.11ax, WPA3, 5 GHz)** | ✅ | Native macOS Wi-Fi menu (`IO80211Family`), zero HeliPort needed |
 | **AirDrop, Handoff & Continuity** | ✅ | Bidirectional AirDrop + Universal Clipboard via `ForbiddenItlwm` AWDL + `BTLEAdvFixup` |
 | **Wi-Fi Direct (P2P / Miracast)** | ✅ | Native AX201 P2P firmware engine (`ItlP2PService`, [PR #177](https://github.com/retropineaple/ForbiddenItlwm/pull/177)) |

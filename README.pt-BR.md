@@ -80,7 +80,7 @@
 | Recurso | Status | Observações |
 | :--- | :---: | :--- |
 | **Aceleração Metal e QuickSync** | ✅ | Codificação e decodificação H.264/HEVC via hardware Intel UHD 630 (`0x3E9B`) |
-| **Liquid Glass / WindowServer 60fps** | ✅ | `CASyncFix 0.9.1` (perfil SkyLight `26.7.5 / 25G450`) + `WhateverGreen 1.7.2 + PR #131` (Comet Lake Force Wake) + `igfxfw=2` + `rps-control` + `SharedCacheWire 0.1.1` |
+| **Liquid Glass / WindowServer 60fps** | ✅ | `Skalea v1.0.46` (`30` patches: HiDPI 1:1 fracionário, `QcLayerCull`, `QcBgSub`, `QcMaskEdge`, `AkBaseline`) + `CASyncFix 0.9.1` (`casyncflush=0 casyncfreeze=2`) + `WhateverGreen 1.7.2 + PR #131` + `igfxfw=2` + `rps-control` + `SharedCacheWire 0.1.1` |
 | **Wi-Fi 6 (802.11ax, WPA3, 5 GHz)** | ✅ | Menu Wi-Fi nativo do macOS (`IO80211Family`), sem necessidade do HeliPort |
 | **AirDrop, Handoff e Continuity** | ✅ | AirDrop bidirecional + Área de Transferência Universal via AWDL (`ForbiddenItlwm`) + `BTLEAdvFixup` |
 | **Wi-Fi Direct (P2P / Miracast)** | ✅ | Motor P2P nativo no firmware AX201 (`ItlP2PService`, [PR #177](https://github.com/retropineaple/ForbiddenItlwm/pull/177)) |
