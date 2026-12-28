@@ -75,7 +75,7 @@
   <img src="assets/architecture-cards.svg" alt="Engineering Highlights" width="100%" />
 </p>
 
-- ✅ **Metal 加速、QuickSync 与 Liquid Glass 60fps**（`WhateverGreen` + `CASyncFix 0.9.0` + `SharedCacheWire 0.1.1`）
+- ✅ **Metal 加速、QuickSync 与 Liquid Glass 60fps**（`WhateverGreen` + `CASyncFix 0.9.1` + `SharedCacheWire 0.1.1`）
 - ✅ **原生 Wi-Fi 6、隔空投送、接力与 Miracast P2P**（`ForbiddenItlwm 0.8.0-alpha.2` + `BTLEAdvFixup 0.9.15`）
 - ✅ **192 kHz MSI/IOC 高清音频、ALC295 Dual-ADC、唤醒恢复 HDMI、EAPD 防爆音**（`IOAudioHDA 2.0.0+`）
 - ✅ **Precision 触控板多指手势 & ELAN900C 触控屏**（`VoodooI2C` + `VoodooI2CHID`）

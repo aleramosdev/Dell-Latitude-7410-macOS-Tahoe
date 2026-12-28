@@ -80,7 +80,7 @@
 | Feature | Status | Notes |
 | :--- | :---: | :--- |
 | **Metal Acceleration & QuickSync** | ✅ | Hardware H.264/HEVC encode & decode via Intel UHD 630 (`0x3E9B`) |
-| **Liquid Glass / WindowServer 60fps** | ✅ | `Skalea v1.0.46` (`30` patches: 1:1 fractional HiDPI, `QcLayerCull`, `QcBgSub`, `QcMaskEdge`, `AkBaseline`) + `CASyncFix 0.9.1` (`casyncflush=0 casyncfreeze=2`) + `WhateverGreen 1.7.2 + PR #131` + `igfxfw=2` + `rps-control` + `SharedCacheWire 0.1.1` |
+| **Liquid Glass / WindowServer 60fps** | ✅ | `Skalea v1.0.46` (`30` patches: 1:1 fractional HiDPI, `QcLayerCull`, `QcBgSub`, `QcMaskEdge`, `AkBaseline`) + `CASyncFix 0.9.1` (default async flush) + `WhateverGreen 1.7.2 + PR #131` + `igfxfw=2` + `rps-control` + `SharedCacheWire 0.1.1` |
 | **Wi-Fi 6 (802.11ax, WPA3, 5 GHz)** | ✅ | Native macOS Wi-Fi menu (`IO80211Family`), zero HeliPort needed |
 | **AirDrop, Handoff & Continuity** | ✅ | Bidirectional AirDrop + Universal Clipboard via `ForbiddenItlwm` AWDL + `BTLEAdvFixup` |
 | **Wi-Fi Direct (P2P / Miracast)** | ✅ | Native AX201 P2P firmware engine (`ItlP2PService`, [PR #177](https://github.com/retropineaple/ForbiddenItlwm/pull/177)) |
@@ -219,14 +219,14 @@ Exact load order in `EFI/OC/config.plist -> Kernel -> Add`:
   - Skipped redundant `TempInfo::CPU` SMM polling (already handled lock-free via MSRs in `SMCProcessor`) and increased interval to `1000 ms`, cutting costly Dell SMM interrupts (SMIs) by **~75%**.
   - Fixed sleep/shutdown synchronization (`IOLockSleep`, deferred `IOSleepHandler` ack after `handlePowerOff` with timeout + `!busy` wait), `tempCount` indexing, `I8K_MAX_TEMP` filter, `properties` null check, and `minSpeed` clamp.
 
-### 6.6 Graphics Smoothness & `bluetoothd` Stability on macOS Tahoe (`CASyncFix 0.9.0` + `SharedCacheWire 0.1.1` [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1))
+### 6.6 Graphics Smoothness & `bluetoothd` Stability on macOS Tahoe (`CASyncFix 0.9.1` + `SharedCacheWire 0.1.1` [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1))
 - **`CASyncFix.kext`:** Patches CoreAnimation / WindowServer synchronization on Intel UHD 630 under macOS Tahoe `26.6–26.7.5`, eliminating Liquid Glass UI animation stutters.
 - **`SharedCacheWire.kext` ([PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)):** Filtered `wireChunk()` to wire **only** `dyld_shared_cache` vnodes (skipping user binaries like `/usr/sbin/bluetoothd`, which previously hit `CODESIGNING: Invalid Page` crash loops on macOS 26.7.x). **Must remain the last entry in `Kernel -> Add`**.
 
 ### 6.7 Native Intel VT-d (`AppleVTD` / IOMMU via `SSDT-DMAR.aml`)
 - **OEM BIOS `DMAR` (`200 B`):** Contains 2 `DRHD` units (`0xFED90000` scoped to iGPU `00:02.0` + `0xFED91000` `INCLUDE_PCI_ALL` with IOAPIC `1e.7` & HPET `1e.6`) plus 3 conflicting `RMRR` blocks (`14.0` XHCI, `02.0` iGPU stolen memory, `16.7` ME).
 - **Patched `SSDT-DMAR.aml` (`136 B`, checksum `0xb3`):** Preserves both `DRHD` units (`0xFED90000` + `0xFED91000`) **and `RMRR #1` (`0x58000000..0x5C7FFFFF`, 72 MB iGPU stolen/framebuffer memory for `00:02.0`)** while stripping only the conflicting USB XHCI (`14.0`) and ME (`16.7`) RMRRs, and sets `Flags=0x01` (`INTR_REMAP` only, matching real `MacBookPro16,2`).
-- **OpenCore Configuration:** `ACPI -> Delete -> DMAR = True`, `ACPI -> Add -> SSDT-DMAR.aml = True`, `Kernel -> Quirks -> DisableIoMapper = False`, `DisableIoMapperMapping = True`. Verified bit-exact across **7.86M+ 4 KB IOMMU pages** under concurrent Metal VRAM (`1536 MB`) + NVMe `F_NOCACHE` + Wi-Fi AX201 + Audio DMA stress (**0 errors, 0 GPU recoveries**).
+- **OpenCore Configuration:** `ACPI -> Delete -> DMAR = True`, `ACPI -> Add -> SSDT-DMAR.aml = True`, `Kernel -> Quirks -> DisableIoMapper = False`, `DisableIoMapperMapping = True`. Verified bit-exact across **7.86M+ 4 KB IOMMU pages** under concurrent Metal VRAM (`2048 MB`) + NVMe `F_NOCACHE` + Wi-Fi AX201 + Audio DMA stress (**0 errors, 0 GPU recoveries**).
 - **Verified Live:** `AppleVTD` active (`2× DRHD` in MSI, **0 kernel faults**), `ForbiddenItlwm` (`ItlwmDMAMapper = "device"`), `IOAudioHDA` (`IOAudioHDADMAMapper = "device"`), `RealtekCardReader` (`IODMACommandPool`), and `AppleThunderboltNHIType3` with real hardware IOMMU DMA protection.
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>

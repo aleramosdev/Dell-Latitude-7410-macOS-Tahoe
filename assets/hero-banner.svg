@@ -69,13 +69,13 @@
     <!-- Eyebrow Pill -->
     <rect x="0" y="0" width="278" height="30" rx="15" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
     <circle cx="16" cy="15" r="5" fill="#30D158"/>
-    <text x="30" y="19.5" fill="#E5F2FF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.4">MACOS TAHOE 26.7.4 • BUILD 25G429</text>
+    <text x="30" y="19.5" fill="#E5F2FF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.4">MACOS TAHOE 26.7.5 • BUILD 25G450</text>
 
     <!-- Main Title -->
     <text x="0" y="92" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">Dell Latitude 7410</text>
 
     <!-- Subtitle -->
-    <text x="2" y="130" fill="#A6C1DF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="500">Custom-Engineered OpenCore EFI • Zero-Boot-Args • 8 Upstream PRs</text>
+    <text x="2" y="130" fill="#A6C1DF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="500">OpenCore 1.0.9 • Native AppleVTD • Skalea Retina • TB3 Titan Ridge</text>
 
     <!-- Feature Pills Row 1 -->
     <g transform="translate(0, 162)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600">
@@ -83,7 +83,7 @@
       <text x="71" y="19.5" text-anchor="middle" fill="#D8EEFF">Intel i7-10610U</text>
 
       <rect x="152" y="0" width="150" height="30" rx="10" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
-      <text x="227" y="19.5" text-anchor="middle" fill="#70D6FF">Liquid Glass 60fps</text>
+      <text x="227" y="19.5" text-anchor="middle" fill="#70D6FF">Skalea Retina 60fps</text>
 
       <rect x="312" y="0" width="178" height="30" rx="10" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="1"/>
       <text x="401" y="19.5" text-anchor="middle" fill="#A8F0C6">AX201 Wi-Fi 6 + P2P</text>

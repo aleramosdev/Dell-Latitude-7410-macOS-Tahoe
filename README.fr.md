@@ -75,7 +75,7 @@
   <img src="assets/architecture-cards.svg" alt="Engineering Highlights" width="100%" />
 </p>
 
-- ✅ **Metal, QuickSync & Liquid Glass 60fps** (`WhateverGreen` + `CASyncFix 0.9.0` + `SharedCacheWire 0.1.1`)
+- ✅ **Metal, QuickSync & Liquid Glass 60fps** (`WhateverGreen` + `CASyncFix 0.9.1` + `SharedCacheWire 0.1.1`)
 - ✅ **Wi-Fi 6 natif, AirDrop, Handoff, Continuity & Miracast P2P** (`ForbiddenItlwm 0.8.0-alpha.2` + `BTLEAdvFixup 0.9.15`)
 - ✅ **Audio HD 192 kHz MSI/IOC, Dual-ADC ALC295, HDMI post-veille, anti-pop EAPD** (`IOAudioHDA 2.0.0+`)
 - ✅ **Pavé tactile Precision Multi-Touch & Écran tactile direct `ELAN900C`** (`VoodooI2C` + `VoodooI2CHID`)

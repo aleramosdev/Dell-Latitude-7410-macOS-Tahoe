@@ -80,7 +80,7 @@
 | Recurso | Status | Observações |
 | :--- | :---: | :--- |
 | **Aceleração Metal e QuickSync** | ✅ | Codificação e decodificação H.264/HEVC via hardware Intel UHD 630 (`0x3E9B`) |
-| **Liquid Glass / WindowServer 60fps** | ✅ | `Skalea v1.0.46` (`30` patches: HiDPI 1:1 fracionário, `QcLayerCull`, `QcBgSub`, `QcMaskEdge`, `AkBaseline`) + `CASyncFix 0.9.1` (`casyncflush=0 casyncfreeze=2`) + `WhateverGreen 1.7.2 + PR #131` + `igfxfw=2` + `rps-control` + `SharedCacheWire 0.1.1` |
+| **Liquid Glass / WindowServer 60fps** | ✅ | `Skalea v1.0.46` (`30` patches: HiDPI 1:1 fracionário, `QcLayerCull`, `QcBgSub`, `QcMaskEdge`, `AkBaseline`) + `CASyncFix 0.9.1` (default async flush) + `WhateverGreen 1.7.2 + PR #131` + `igfxfw=2` + `rps-control` + `SharedCacheWire 0.1.1` |
 | **Wi-Fi 6 (802.11ax, WPA3, 5 GHz)** | ✅ | Menu Wi-Fi nativo do macOS (`IO80211Family`), sem necessidade do HeliPort |
 | **AirDrop, Handoff e Continuity** | ✅ | AirDrop bidirecional + Área de Transferência Universal via AWDL (`ForbiddenItlwm`) + `BTLEAdvFixup` |
 | **Wi-Fi Direct (P2P / Miracast)** | ✅ | Motor P2P nativo no firmware AX201 (`ItlP2PService`, [PR #177](https://github.com/retropineaple/ForbiddenItlwm/pull/177)) |
@@ -219,14 +219,14 @@ Ordem exata em `EFI/OC/config.plist -> Kernel -> Add`:
   - Removido polling redundante de `TempInfo::CPU` via SMM (já lido sem bloqueio via MSRs pelo `SMCProcessor`) e intervalo ajustado para `1000 ms`, reduzindo interrupções SMM (SMIs) em **~75%**.
   - Sincronização segura no sleep/shutdown (`IOLockSleep`, ack de `IOSleepHandler` após `handlePowerOff` com timeout + espera `!busy`), índice `tempCount`, filtro `I8K_MAX_TEMP`, guarda nula em `properties` e clamp de `minSpeed`.
 
-### 6.6 Fluidez Gráfica e Estabilidade do `bluetoothd` no macOS Tahoe (`CASyncFix 0.9.0` + `SharedCacheWire 0.1.1` [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1))
+### 6.6 Fluidez Gráfica e Estabilidade do `bluetoothd` no macOS Tahoe (`CASyncFix 0.9.1` + `SharedCacheWire 0.1.1` [PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1))
 - **`CASyncFix.kext`:** Corrige a sincronização CoreAnimation / WindowServer em Intel UHD 630 no macOS Tahoe `26.6–26.7.5`, eliminando engasgos das animações Liquid Glass.
 - **`SharedCacheWire.kext` ([PR #1](https://github.com/trungkiengrxer/SharedCacheWire/pull/1)):** Filtra `wireChunk()` para fixar **somente** vnodes do `dyld_shared_cache` (pulando binários como `/usr/sbin/bluetoothd`, que sofriam crash loop `CODESIGNING: Invalid Page` no macOS 26.7.x). **Deve permanecer como última entrada em `Kernel -> Add`**.
 
 ### 6.7 Intel VT-d Nativo (`AppleVTD` / IOMMU via `SSDT-DMAR.aml`)
 - **Tabela `DMAR` original do BIOS (`200 B`):** Contém 2 unidades `DRHD` (`0xFED90000` dedicada à iGPU `00:02.0` + `0xFED91000` `INCLUDE_PCI_ALL` com IOAPIC `1e.7` e HPET `1e.6`) e 3 blocos `RMRR` conflitantes (`14.0` XHCI, `02.0` memória reservada da iGPU, `16.7` ME).
 - **`SSDT-DMAR.aml` cirúrgica (`136 B`, checksum `0xb3`):** Preserva ambas as unidades `DRHD` (`0xFED90000` + `0xFED91000`) **e o `RMRR #1` (`0x58000000..0x5C7FFFFF`, 72 MB de *stolen/framebuffer memory* da iGPU `00:02.0`)**, removendo apenas os RMRRs conflitantes de USB XHCI (`14.0`) e ME (`16.7`), e ajusta `Flags=0x01` (`INTR_REMAP` apenas, idêntico ao `MacBookPro16,2` real).
-- **Configuração no OpenCore:** `ACPI -> Delete -> DMAR = True`, `ACPI -> Add -> SSDT-DMAR.aml = True`, `Kernel -> Quirks -> DisableIoMapper = False`, `DisableIoMapperMapping = True`. Validado bit-a-bit em **7,86M+ páginas IOMMU de 4 KB** sob estresse simultâneo de Metal VRAM (`1536 MB`) + NVMe `F_NOCACHE` + Wi-Fi AX201 + Áudio (**0 erros, 0 resets de GPU**).
+- **Configuração no OpenCore:** `ACPI -> Delete -> DMAR = True`, `ACPI -> Add -> SSDT-DMAR.aml = True`, `Kernel -> Quirks -> DisableIoMapper = False`, `DisableIoMapperMapping = True`. Validado bit-a-bit em **7,86M+ páginas IOMMU de 4 KB** sob estresse simultâneo de Metal VRAM (`2048 MB`) + NVMe `F_NOCACHE` + Wi-Fi AX201 + Áudio (**0 erros, 0 resets de GPU**).
 - **Verificado ao vivo:** `AppleVTD` ativo (`2× DRHD` em MSI, **0 falhas no kernel**), `ForbiddenItlwm` (`ItlwmDMAMapper = "device"`), `IOAudioHDA` (`IOAudioHDADMAMapper = "device"`), `RealtekCardReader` (`IODMACommandPool`) e `AppleThunderboltNHIType3` com proteção real de DMA por hardware.
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>

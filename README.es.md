@@ -79,7 +79,7 @@
 | Función | Estado | Detalles |
 | :--- | :---: | :--- |
 | **Aceleración Metal y QuickSync** | ✅ | Codificación/decodificación H.264/HEVC por hardware Intel UHD 630 (`0x3E9B`) |
-| **Liquid Glass / WindowServer 60fps** | ✅ | Corregido con `CASyncFix 0.9.0` + `SharedCacheWire 0.1.1` en macOS 26.6–26.7.5 |
+| **Liquid Glass / WindowServer 60fps** | ✅ | Corregido con `CASyncFix 0.9.1` + `SharedCacheWire 0.1.1` en macOS 26.6–26.7.5 |
 | **Wi-Fi 6 (802.11ax, WPA3, 5 GHz)** | ✅ | Menú Wi-Fi nativo de macOS (`IO80211Family`), sin HeliPort |
 | **AirDrop, Handoff y Continuity** | ✅ | AirDrop bidireccional + Portapapeles Universal vía AWDL + `BTLEAdvFixup` |
 | **Wi-Fi Direct (P2P / Miracast)** | ✅ | Motor P2P nativo en firmware AX201 ([PR #177](https://github.com/retropineaple/ForbiddenItlwm/pull/177)) |

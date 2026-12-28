@@ -16,11 +16,11 @@
       <rect width="384" height="148" rx="18" fill="url(#cardBg)" stroke="url(#stroke)" stroke-width="1.2"/>
       <rect x="20" y="20" width="40" height="40" rx="12" fill="#0A84FF" fill-opacity="0.18" stroke="#0A84FF" stroke-opacity="0.5"/>
       <text x="40" y="46" text-anchor="middle" fill="#64D2FF" font-size="18" font-weight="700">60</text>
-      <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">Liquid Glass 60fps</text>
-      <text x="74" y="55" fill="#64D2FF" font-size="12" font-weight="600">CASyncFix + SharedCacheWire PR #1</text>
-      <text x="20" y="88" fill="#A8B8D0" font-size="13">Eliminates WindowServer &amp; CoreAnimation</text>
-      <text x="20" y="108" fill="#A8B8D0" font-size="13">stutters on Intel UHD 630 (0x3E9B) under</text>
-      <text x="20" y="128" fill="#D5E5F7" font-size="13" font-weight="600">macOS Tahoe 26.6 – 26.7.4 (Metal + QuickSync)</text>
+      <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">Skalea Retina + 96.4 GFLOPS</text>
+      <text x="74" y="55" fill="#64D2FF" font-size="12" font-weight="600">Skalea v1.0.46 + CASyncFix 0.9.1 + igfxfw=2</text>
+      <text x="20" y="88" fill="#A8B8D0" font-size="13">1:1 fractional HiDPI + WindowServer 60fps</text>
+      <text x="20" y="108" fill="#A8B8D0" font-size="13">on Intel UHD 630 (2048 MB VRAM, Metal 3)</text>
+      <text x="20" y="128" fill="#D5E5F7" font-size="13" font-weight="600">macOS Tahoe 26.7.5 (25G450) · SharedCacheWire</text>
     </g>
 
     <!-- Row 1, Card 2: Wi-Fi & BT -->
@@ -75,9 +75,9 @@
     <g transform="translate(808, 174)">
       <rect width="384" height="148" rx="18" fill="url(#cardBg)" stroke="url(#stroke)" stroke-width="1.2"/>
       <rect x="20" y="20" width="40" height="40" rx="12" fill="#FF375F" fill-opacity="0.18" stroke="#FF375F" stroke-opacity="0.5"/>
-      <text x="40" y="46" text-anchor="middle" fill="#FF6482" font-size="15" font-weight="700">S0ix</text>
-      <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">S3 / S4 + Apple Fn Keys</text>
-      <text x="74" y="55" fill="#FF6482" font-size="12" font-weight="600">HibernationFixup S3/S4 + VoodooPS2 PR #70</text>
+      <text x="40" y="46" text-anchor="middle" fill="#FF6482" font-size="15" font-weight="700">S3/TB</text>
+      <text x="74" y="37" fill="#FFFFFF" font-size="17" font-weight="700">S3/S4 + TB3 Titan Ridge</text>
+      <text x="74" y="55" fill="#FF6482" font-size="12" font-weight="600">SSDT-TB3-TitanRidge + VoodooPS2 PR #70</text>
       <text x="20" y="88" fill="#A8B8D0" font-size="13">Native ACPI S3 (1.08s wake) &amp; S4 Safe Sleep</text>
       <text x="20" y="108" fill="#A8B8D0" font-size="13">via OpenCore HibernateMode=Auto + ABNT2 ISO</text>
       <text x="20" y="128" fill="#D5E5F7" font-size="13" font-weight="600">with native Fn+E Emoji &amp; Fn+Arrows combos</text>
